@@ -222,6 +222,87 @@ components:
     typography: "{typography.caption}"
     rounded: "{rounded.sm}"
     padding: "{spacing.sm}"
+  switch:
+    backgroundColor: "{colors.surface-container}"
+    textColor: "{colors.on-surface}"
+    rounded: "{rounded.full}"
+    size: 20px
+    height: "{spacing.target}"
+  switch-checked:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+  switch-disabled:
+    backgroundColor: "{colors.disabled-surface}"
+    textColor: "{colors.disabled-on-surface}"
+  dialog:
+    backgroundColor: "{colors.surface-container}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.lg}"
+  tabs:
+    backgroundColor: "{colors.surface-container}"
+    textColor: "{colors.on-surface-variant}"
+    typography: "{typography.label-lg}"
+    padding: "{spacing.sm}"
+    height: "{spacing.target}"
+  tabs-selected:
+    backgroundColor: "{colors.surface-container}"
+    textColor: "{colors.primary}"
+  icon-button:
+    backgroundColor: "{colors.surface-container}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.label-lg}"
+    rounded: "{rounded.md}"
+    size: "{spacing.target}"
+  icon-button-hover:
+    backgroundColor: "{colors.surface}"
+  icon-button-pressed:
+    backgroundColor: "{colors.surface}"
+  icon-button-disabled:
+    backgroundColor: "{colors.disabled-surface}"
+    textColor: "{colors.disabled-on-surface}"
+  link:
+    backgroundColor: "#00000000"
+    textColor: "{colors.primary}"
+    typography: "{typography.body-md}"
+  link-hover:
+    backgroundColor: "{colors.surface}"
+  link-visited:
+    textColor: "{colors.secondary}"
+  link-disabled:
+    textColor: "{colors.disabled-on-surface}"
+  banner:
+    backgroundColor: "{colors.surface-container}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.md}"
+  banner-info:
+    backgroundColor: "{colors.surface-container}"
+    textColor: "{colors.on-surface}"
+  banner-success:
+    backgroundColor: "{colors.success}"
+    textColor: "{colors.on-success}"
+  banner-warning:
+    backgroundColor: "{colors.warning}"
+    textColor: "{colors.on-warning}"
+  banner-error:
+    backgroundColor: "{colors.error}"
+    textColor: "{colors.on-error}"
+  pagination:
+    backgroundColor: "{colors.surface-container}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.label-lg}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.xs}"
+    size: "{spacing.target}"
+  pagination-current:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+  pagination-disabled:
+    backgroundColor: "{colors.disabled-surface}"
+    textColor: "{colors.disabled-on-surface}"
 ---
 
 # Lumen (reference)
@@ -286,7 +367,9 @@ OEMs may retune the `rounded` scale (see `oem-warm`). Do not mix sharp and fully
 
 ## Components
 
-Atoms below match YAML keys. Behavior, keyboard, and ARIA live in `specs/07-components.md`. Variants inherit unspecified properties from the base key.
+Atoms below match YAML keys. Behavior, keyboard, and ARIA live in the
+individual specs under `specs/components/`, indexed by `specs/07-components.md`.
+Variants inherit unspecified properties from the base key.
 
 - **Buttons:** Primary = filled brand. Secondary = outlined container (implementations draw `outline` even if the token schema has no `borderColor`). Tertiary = text/ghost. One primary per region. Height 44px.
 - **Input:** Container fill, 8px padding, 44px height. Focus uses `focus-ring` (2px offset). Error uses `error` border plus helper text in `on-error-container` on `error-container` — not color-only.
@@ -295,6 +378,13 @@ Atoms below match YAML keys. Behavior, keyboard, and ARIA live in `specs/07-comp
 - **Card:** Surface-container, 24px padding, lg radius.
 - **List item:** Minimum 44px row. Selected is tonal, not a loud fill.
 - **Tooltip:** Inverse surface; never the only way to get essential information.
+- **Switch:** Native switch semantics; show both track and thumb state.
+- **Dialog:** Modal surface with a scrim, managed focus, and an explicit dismiss path.
+- **Tabs:** Peer panels with selected state and keyboard navigation.
+- **Icon button:** 44px target with a programmatic accessible name.
+- **Link:** Navigation semantics, with a non-color distinction.
+- **Banner:** Status text and icon; never communicate status by color alone.
+- **Pagination:** Named navigation, current-page state, and 44px targets.
 
 Disabled controls do not receive pointer or keyboard activation. Focus must still be programmatically possible only when the control remains in tab order (usually it should not).
 

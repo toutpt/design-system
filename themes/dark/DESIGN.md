@@ -222,6 +222,87 @@ components:
     typography: "{typography.caption}"
     rounded: "{rounded.sm}"
     padding: "{spacing.sm}"
+  switch:
+    backgroundColor: "{colors.surface-container}"
+    textColor: "{colors.on-surface}"
+    rounded: "{rounded.full}"
+    size: 20px
+    height: "{spacing.target}"
+  switch-checked:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+  switch-disabled:
+    backgroundColor: "{colors.disabled-surface}"
+    textColor: "{colors.disabled-on-surface}"
+  dialog:
+    backgroundColor: "{colors.surface-container}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.lg}"
+  tabs:
+    backgroundColor: "{colors.surface-container}"
+    textColor: "{colors.on-surface-variant}"
+    typography: "{typography.label-lg}"
+    padding: "{spacing.sm}"
+    height: "{spacing.target}"
+  tabs-selected:
+    backgroundColor: "{colors.surface-container}"
+    textColor: "{colors.primary}"
+  icon-button:
+    backgroundColor: "{colors.surface-container}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.label-lg}"
+    rounded: "{rounded.md}"
+    size: "{spacing.target}"
+  icon-button-hover:
+    backgroundColor: "{colors.surface}"
+  icon-button-pressed:
+    backgroundColor: "{colors.surface}"
+  icon-button-disabled:
+    backgroundColor: "{colors.disabled-surface}"
+    textColor: "{colors.disabled-on-surface}"
+  link:
+    backgroundColor: "#00000000"
+    textColor: "{colors.primary}"
+    typography: "{typography.body-md}"
+  link-hover:
+    backgroundColor: "{colors.surface}"
+  link-visited:
+    textColor: "{colors.secondary}"
+  link-disabled:
+    textColor: "{colors.disabled-on-surface}"
+  banner:
+    backgroundColor: "{colors.surface-container}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.md}"
+  banner-info:
+    backgroundColor: "{colors.surface-container}"
+    textColor: "{colors.on-surface}"
+  banner-success:
+    backgroundColor: "{colors.success}"
+    textColor: "{colors.on-success}"
+  banner-warning:
+    backgroundColor: "{colors.warning}"
+    textColor: "{colors.on-warning}"
+  banner-error:
+    backgroundColor: "{colors.error}"
+    textColor: "{colors.on-error}"
+  pagination:
+    backgroundColor: "{colors.surface-container}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.label-lg}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.xs}"
+    size: "{spacing.target}"
+  pagination-current:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+  pagination-disabled:
+    backgroundColor: "{colors.disabled-surface}"
+    textColor: "{colors.disabled-on-surface}"
 ---
 
 # Lumen (dark)

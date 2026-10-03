@@ -57,7 +57,3 @@ Mirror start/end padding, icons that imply direction, and grid flow. Do not mirr
 ## Density
 
 Default is comfortable. A future compact density must keep 44px targets (overlap visually, not shrink hit area below token) unless the platform documents an exception (for example mouse-only Windows tools) **and** a11y still meets AA.
-
-## Screenshots
-
-Place examples in `screenshots/layout/` named `{theme}-{viewport}-grid.png` when captured.

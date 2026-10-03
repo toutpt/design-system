@@ -1,0 +1,29 @@
+# Button
+
+Buttons trigger an action in the current context. Use links for navigation and
+do not nest interactive elements inside a button.
+
+## YAML keys
+
+- `button-primary` (+ `hover`, `active`, `pressed`, `focus`, `disabled`)
+- `button-secondary` (+ `hover`, `disabled`)
+- `button-tertiary` (+ `hover`, `disabled`)
+
+## Anatomy and behavior
+
+- Use a native `<button>` with a nonempty visible label in `label-lg`.
+- Primary is the single highest-priority action in a region. Secondary uses
+  the container surface with a strong outline; tertiary is a text/ghost action.
+- Minimum target is `spacing.target`; shape is `rounded.md`.
+- An optional leading icon is 20px and decorative when the label already
+  conveys the action. Icon-only actions use [Icon button](icon-button.md).
+- Space and Enter activate. Pointer down shows pressed; keyboard navigation
+  retains the visible focus ring.
+- Disabled buttons use disabled tokens and do not activate. Loading replaces
+  the label with progress while retaining an accessible name and target size.
+- Do not recolor the primary button to indicate a destructive action.
+
+## Evidence
+
+Capture the button examples in all four kits as
+`screenshots/components/button/{theme}-showcase.png`.

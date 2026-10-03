@@ -63,3 +63,97 @@ helpTrigger.addEventListener("keydown", (event) => {
     helpTrigger.blur();
   }
 });
+
+document.querySelectorAll("[data-dialog-open]").forEach((trigger) => {
+  const dialog = document.getElementById(trigger.dataset.dialogOpen);
+
+  trigger.addEventListener("click", () => {
+    if (!dialog.open) {
+      dialog.showModal();
+    }
+  });
+});
+
+const tabList = document.querySelector('[role="tablist"]');
+const tabs = [...tabList.querySelectorAll('[role="tab"]')];
+
+function activateTab(tab, moveFocus = false) {
+  tabs.forEach((item) => {
+    const selected = item === tab;
+    item.setAttribute("aria-selected", String(selected));
+    item.tabIndex = selected ? 0 : -1;
+    document.getElementById(item.getAttribute("aria-controls")).hidden = !selected;
+  });
+
+  if (moveFocus) {
+    tab.focus();
+  }
+}
+
+tabList.addEventListener("click", (event) => {
+  const tab = event.target.closest('[role="tab"]');
+  if (tab) {
+    activateTab(tab);
+  }
+});
+
+tabList.addEventListener("keydown", (event) => {
+  const currentTab = event.target.closest('[role="tab"]');
+  if (!currentTab) {
+    return;
+  }
+
+  const currentIndex = tabs.indexOf(currentTab);
+  const rtl = getComputedStyle(tabList).direction === "rtl";
+  const nextKey = rtl ? "ArrowLeft" : "ArrowRight";
+  const previousKey = rtl ? "ArrowRight" : "ArrowLeft";
+  let nextIndex;
+
+  if (event.key === nextKey) {
+    nextIndex = (currentIndex + 1) % tabs.length;
+  } else if (event.key === previousKey) {
+    nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+  } else if (event.key === "Home") {
+    nextIndex = 0;
+  } else if (event.key === "End") {
+    nextIndex = tabs.length - 1;
+  } else {
+    return;
+  }
+
+  event.preventDefault();
+  activateTab(tabs[nextIndex], true);
+});
+
+const pagination = document.querySelector(".pagination");
+const pageButtons = [...pagination.querySelectorAll("[data-page]")];
+const previousPage = pagination.querySelector("[data-page-previous]");
+const nextPage = pagination.querySelector("[data-page-next]");
+const paginationStatus = document.querySelector(".pagination-status");
+
+function selectPage(page) {
+  pageButtons.forEach((button) => {
+    if (Number(button.dataset.page) === page) {
+      button.setAttribute("aria-current", "page");
+    } else {
+      button.removeAttribute("aria-current");
+    }
+  });
+
+  previousPage.disabled = page === 1;
+  nextPage.disabled = page === pageButtons.length;
+  paginationStatus.textContent = `Page ${page} of ${pageButtons.length}`;
+}
+
+pagination.addEventListener("click", (event) => {
+  const pageButton = event.target.closest("[data-page]");
+  const currentPage = Number(pagination.querySelector('[aria-current="page"]').dataset.page);
+
+  if (pageButton) {
+    selectPage(Number(pageButton.dataset.page));
+  } else if (event.target.closest("[data-page-previous]") && currentPage > 1) {
+    selectPage(currentPage - 1);
+  } else if (event.target.closest("[data-page-next]") && currentPage < pageButtons.length) {
+    selectPage(currentPage + 1);
+  }
+});
