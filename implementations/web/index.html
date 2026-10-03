@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en" data-theme="reference">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Lumen design system web component gallery.">
+    <title>Lumen — Web component gallery</title>
+    <link rel="stylesheet" href="../../themes/themes.css">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="topbar">
+      <a class="brand" href="#main-content" aria-label="Lumen design system home">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span>Lumen</span>
+      </a>
+      <nav class="topbar-nav" aria-label="Main navigation">
+        <a href="#components" aria-current="page">Components</a>
+        <a href="#foundations">Foundations</a>
+      </nav>
+      <div class="theme-control">
+        <label for="theme-select">Theme</label>
+        <select id="theme-select" name="theme">
+          <option value="auto">System default</option>
+          <option value="reference">Reference</option>
+          <option value="dark">Dark</option>
+          <option value="high-contrast">High contrast</option>
+          <option value="oem-warm">OEM warm</option>
+        </select>
+      </div>
+    </header>
+
+    <main id="main-content" class="page-shell">
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">WEB IMPLEMENTATION · COMPONENT GALLERY</p>
+        <h1 id="page-title">A thoughtful foundation<br>for every interface.</h1>
+        <p class="hero-copy">
+          Lumen brings clear, accessible components and flexible themes together.
+          Change the theme to see the same elements adapt without changing their structure.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#components">Explore components</a>
+          <a class="button button-tertiary" href="#foundations">View foundations</a>
+        </div>
+        <p class="hero-note"><span class="status-dot" aria-hidden="true"></span> Built for clarity, designed for everyone.</p>
+      </section>
+
+      <section id="components" class="content-section" aria-labelledby="components-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE BUILDING BLOCKS</p>
+            <h2 id="components-title">Components</h2>
+          </div>
+          <p>Semantic HTML, considered states, and one shared token system.</p>
+        </div>
+
+        <div class="component-grid">
+          <section class="card component-card" aria-labelledby="buttons-title">
+            <div class="card-heading">
+              <div>
+                <p class="eyebrow">ACTIONS</p>
+                <h3 id="buttons-title">Buttons</h3>
+              </div>
+              <span class="component-index" aria-hidden="true">01</span>
+            </div>
+            <p class="card-copy">Clear actions with a comfortable target and visible focus.</p>
+            <div class="button-stack">
+              <button class="button button-primary" type="button">Primary action</button>
+              <button class="button button-secondary" type="button">Secondary action</button>
+              <button class="button button-tertiary" type="button">Tertiary action</button>
+              <button class="button button-primary" type="button" disabled>Disabled action</button>
+            </div>
+          </section>
+
+          <section class="card component-card" aria-labelledby="inputs-title">
+            <div class="card-heading">
+              <div>
+                <p class="eyebrow">TEXT ENTRY</p>
+                <h3 id="inputs-title">Text fields</h3>
+              </div>
+              <span class="component-index" aria-hidden="true">02</span>
+            </div>
+            <form class="field-stack">
+              <div class="field">
+                <label for="email">Email address <span>(required)</span></label>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="email-help">
+                <p id="email-help" class="field-hint">We’ll only use this to send your receipt.</p>
+              </div>
+              <div class="field">
+                <label for="workspace">Workspace name</label>
+                <input id="workspace" name="workspace" type="text" value="Studio North" disabled>
+                <p class="field-hint">This field is currently unavailable.</p>
+              </div>
+              <div class="field">
+                <label for="project">Project name</label>
+                <input id="project" name="project" type="text" value="Spring collection" aria-invalid="true" aria-describedby="project-error">
+                <p id="project-error" class="field-error">! Choose a name that hasn’t been used yet.</p>
+              </div>
+            </form>
+          </section>
+
+          <section class="card component-card" aria-labelledby="choices-title">
+            <div class="card-heading">
+              <div>
+                <p class="eyebrow">SELECTION</p>
+                <h3 id="choices-title">Choices</h3>
+              </div>
+              <span class="component-index" aria-hidden="true">03</span>
+            </div>
+            <p class="card-copy">Use native controls to keep every choice keyboard-ready.</p>
+            <fieldset class="choice-group">
+              <legend>Notifications</legend>
+              <label class="choice-row">
+                <input type="checkbox" name="updates" checked>
+                <span>Product updates</span>
+              </label>
+              <label class="choice-row">
+                <input type="checkbox" name="tips">
+                <span>Tips and inspiration</span>
+              </label>
+              <label class="choice-row is-disabled">
+                <input type="checkbox" name="events" disabled>
+                <span>Event invitations</span>
+                <span class="choice-meta">Unavailable</span>
+              </label>
+            </fieldset>
+            <fieldset class="choice-group radio-group">
+              <legend>Delivery frequency</legend>
+              <label class="choice-row">
+                <input type="radio" name="frequency" value="weekly" checked>
+                <span>Weekly summary</span>
+              </label>
+              <label class="choice-row">
+                <input type="radio" name="frequency" value="monthly">
+                <span>Monthly summary</span>
+              </label>
+            </fieldset>
+          </section>
+
+          <section class="card component-card" aria-labelledby="chips-title">
+            <div class="card-heading">
+              <div>
+                <p class="eyebrow">FILTERS</p>
+                <h3 id="chips-title">Choice chips</h3>
+              </div>
+              <span class="component-index" aria-hidden="true">04</span>
+            </div>
+            <p class="card-copy">Toggle one or more topics to refine your view.</p>
+            <div class="chip-list" aria-label="Filter topics">
+              <button class="chip" type="button" aria-pressed="true">Design</button>
+              <button class="chip" type="button" aria-pressed="false">Research</button>
+              <button class="chip" type="button" aria-pressed="false">Strategy</button>
+              <button class="chip" type="button" aria-pressed="false">Culture</button>
+            </div>
+            <div class="selection-note" role="status" aria-live="polite">
+              <span class="selection-mark" aria-hidden="true">✓</span>
+              <span>Design selected</span>
+            </div>
+          </section>
+
+          <section class="card component-card" aria-labelledby="list-title">
+            <div class="card-heading">
+              <div>
+                <p class="eyebrow">NAVIGATION</p>
+                <h3 id="list-title">List items</h3>
+              </div>
+              <span class="component-index" aria-hidden="true">05</span>
+            </div>
+            <p class="card-copy">Compact rows make destinations easy to scan.</p>
+            <nav class="list-group" aria-label="Workspace sections">
+              <a class="list-item is-selected" href="#components" aria-current="page">
+                <span class="list-icon" aria-hidden="true">◈</span>
+                <span>Overview</span>
+                <span class="list-trailing" aria-hidden="true">✓</span>
+              </a>
+              <a class="list-item" href="#foundations">
+                <span class="list-icon" aria-hidden="true">▦</span>
+                <span>Design files</span>
+                <span class="list-trailing" aria-hidden="true">→</span>
+              </a>
+              <a class="list-item" href="#foundations">
+                <span class="list-icon" aria-hidden="true">◷</span>
+                <span>Activity</span>
+                <span class="list-trailing" aria-hidden="true">→</span>
+              </a>
+            </nav>
+          </section>
+
+          <section class="card component-card" aria-labelledby="feedback-title">
+            <div class="card-heading">
+              <div>
+                <p class="eyebrow">FEEDBACK</p>
+                <h3 id="feedback-title">Status &amp; help</h3>
+              </div>
+              <span class="component-index" aria-hidden="true">06</span>
+            </div>
+            <p class="card-copy">Status is communicated with words and icons, never color alone.</p>
+            <div class="message message-success" role="status">
+              <span class="message-icon" aria-hidden="true">✓</span>
+              <p><strong>All changes saved.</strong><br>Your workspace is up to date.</p>
+            </div>
+            <div class="message message-warning" role="note">
+              <span class="message-icon" aria-hidden="true">!</span>
+              <p><strong>Storage is almost full.</strong><br>Review your files to make room.</p>
+            </div>
+            <div class="tooltip-example">
+              <span>Need a little help?</span>
+              <button class="help-trigger" type="button" aria-describedby="help-tooltip">What does this mean?</button>
+              <span class="tooltip" id="help-tooltip" role="tooltip">Your workspace is shared with everyone on your team.</span>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="foundations" class="content-section foundations-section" aria-labelledby="foundations-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">MADE TO ADAPT</p>
+            <h2 id="foundations-title">Foundations</h2>
+          </div>
+          <p>Consistent foundations keep the experience familiar in every theme.</p>
+        </div>
+        <div class="foundation-grid">
+          <section class="card foundation-card" aria-labelledby="type-title">
+            <p class="eyebrow">TYPE SYSTEM</p>
+            <h3 id="type-title">A clear voice, at every scale.</h3>
+            <p class="type-sample-display">Make room<br>for good ideas.</p>
+            <p class="type-sample-body">Thoughtful typography creates hierarchy without getting in the way.</p>
+            <p class="type-sample-caption">BODY MD · 16 / 24</p>
+          </section>
+          <section class="card foundation-card" aria-labelledby="color-title">
+            <p class="eyebrow">COLOR ROLES</p>
+            <h3 id="color-title">A palette with purpose.</h3>
+            <div class="swatch-list" aria-label="Semantic color tokens">
+              <div class="swatch"><span class="swatch-color swatch-primary"></span><span>Primary</span></div>
+              <div class="swatch"><span class="swatch-color swatch-secondary"></span><span>Secondary</span></div>
+              <div class="swatch"><span class="swatch-color swatch-tertiary"></span><span>Tertiary</span></div>
+              <div class="swatch"><span class="swatch-color swatch-surface"></span><span>Surface</span></div>
+              <div class="swatch"><span class="swatch-color swatch-success"></span><span>Success</span></div>
+              <div class="swatch"><span class="swatch-color swatch-error"></span><span>Error</span></div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p><span class="brand-mark brand-mark-small" aria-hidden="true">L</span> Lumen Design System</p>
+      <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
+    </footer>
+  </body>
+</html>

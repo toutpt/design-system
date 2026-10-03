@@ -11,7 +11,6 @@ Accessibility is a release requirement, not a theme option.
 | [`DESIGN.md`](DESIGN.md) | Canonical [DESIGN.md](https://github.com/google-labs-code/design.md) kit. Agents and linters read this first. Tokens are normative. |
 | [`themes/`](themes/) | Alternate kits used to **prove theming**. If a UI only looks correct on the reference theme, the implementation is not OEM-ready. |
 | [`specs/`](specs/) | Contracts that DESIGN.md cannot fully express: theming, accessibility, layout, component behavior, platform mapping. |
-| [`screenshots/`](screenshots/) | Visual evidence (reference and validation themes). Specs may cite these files. |
 | [`implementations/`](implementations/) | Future code libraries. Empty until a platform is built against this spec. |
 
 DESIGN.md is a portable snapshot for agents (YAML tokens + rationale). It is **not** the full production contract. Deeper rules live in `specs/` and must not contradict the tokens in `DESIGN.md`.
