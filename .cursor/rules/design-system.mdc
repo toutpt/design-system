@@ -1,0 +1,11 @@
+---
+description: Follow the Lumen DESIGN.md kits and specs when generating or reviewing UI.
+globs:
+  - DESIGN.md
+  - themes/**/DESIGN.md
+  - specs/**/*.md
+  - implementations/**/*
+alwaysApply: true
+---
+
+Read `AGENTS.md` and root `DESIGN.md` before adding UI. Use semantic tokens only. Accessibility in `specs/02-accessibility.md` is required. Prove theming with `themes/dark`, `themes/high-contrast`, and `themes/oem-warm`. Do not hard-code colors, type sizes, or radii in components.

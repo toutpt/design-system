@@ -1,0 +1,21 @@
+# Platform: Web
+
+Map kits to **CSS custom properties** (or equivalent) generated from DESIGN.md (`designmd export --format css-tailwind` is a starting point; rename to semantic names in this contract if the exporter’s naming differs).
+
+## Requirements
+
+- One class or `data-theme` on `html` selects the kit. Components use `var(--color-primary)`, never hex.
+- Use semantic HTML (`button`, `input`, `a`, headings) before ARIA.
+- Visible focus via `:focus-visible` with `focus-ring`. Do not remove outlines globally.
+- `prefers-reduced-motion: reduce` disables non-essential transitions.
+- `prefers-contrast: more` should switch to the high-contrast kit or an equivalent forced-colors stylesheet (`forced-colors: active` must not leave transparent borders).
+- Logical properties (`margin-inline`, `inset-inline-start`) for RTL.
+- Hit slop: `min-height` / `min-width` 44px on interactive elements.
+
+## Non-requirements
+
+Pixel-identical Fluent or Material widgets. Web may be the OEM “custom” look while still using the same tokens.
+
+## Evidence
+
+Storybook (or equivalent) with theme switcher: reference, dark, high-contrast, oem-warm. Screenshot those four for each story.

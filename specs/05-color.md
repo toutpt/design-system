@@ -1,0 +1,49 @@
+# Color
+
+All color in UI comes from `colors` tokens. See [theming contract](01-theming-contract.md) for required keys.
+
+## Layers
+
+1. **Surface** — page/window background.  
+2. **Surface-container** — cards, sheets, menus.  
+3. **Primary** — the emphasized action and selected controls.  
+4. **Status** — error, success, warning. Not decorative.
+
+Text on a layer uses the matching `on-*` token.
+
+## Status
+
+| Role | Meaning | Extra cue |
+| --- | --- | --- |
+| `error` | Blocking / invalid | Icon + helper text |
+| `warning` | Risk, not blocking | Icon + text |
+| `success` | Completed | Icon optional if text is explicit |
+
+Do not use success green as a second brand color.
+
+## Outlines
+
+- `outline` — default hairline (inputs, cards on reference).  
+- `outline-strong` — high-emphasis or high-contrast separation.  
+- High-contrast kit: both are black; implementations should increase thickness to 2px.
+
+DESIGN.md component tokens cannot yet express `borderColor`. Implementations **must** still paint borders from `outline` / `outline-strong` / `error` as described in `07-components.md`.
+
+## Focus and scrim
+
+- `focus-ring` is for keyboard/spatial focus, not for hover.
+- `scrim` dims content behind modals. Content behind remains not interactive.
+
+## Disabled
+
+`disabled-surface` and `disabled-on-surface` only. Do not reduce opacity on an otherwise colored primary button (that fails contrast and theming).
+
+## Contrast workflow
+
+1. Lint `DESIGN.md` (`contrast-ratio` on labeled pairs).  
+2. Manually check icons, borders, and charts.  
+3. Repeat on dark and high-contrast kits.
+
+## Screenshots
+
+`screenshots/themes/{theme}/color-roles.png` — swatches of every required color key with on-* overlays.

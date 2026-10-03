@@ -1,0 +1,63 @@
+# Layout
+
+Tokens: `spacing.*` in each DESIGN.md kit. Values are shared across validation themes except `focus-offset` in high-contrast (4px).
+
+## Scale
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `xs` | 4px | Icon padding, hairline offsets |
+| `sm` | 8px | Tight control padding, gaps between related icons |
+| `md` | 16px | Default inset, list padding, page gutter start |
+| `lg` | 24px | Card padding, section gap |
+| `xl` | 32px | Major section break |
+| `2xl` | 48px | Screen-level padding on large canvases |
+| `3xl` | 64px | Hero / empty-state isolation |
+| `target` | 44px | Min height/width of hit targets |
+| `gutter` / `margin` | 16px | Grid gutter and page margin (increase on huge windows using the same scale) |
+
+Do not introduce off-scale values (10px, 13px). If a platform pixel snaps, snap to the nearest token.
+
+## Grid
+
+- Large canvas: 12 columns, max content width `content-max` (1200px), centered, with `margin` outside.
+- Medium: 8 columns.
+- Narrow (phone / snapped Windows): 4 columns, edge-to-edge with `margin` 16px plus safe inset.
+
+Columns and gutters are layout, not a requirement to use CSS Grid on every native screen. Stack + spacing tokens are valid if rhythm matches.
+
+## Breakpoints (web and large Windows)
+
+Informative, not YAML (DESIGN.md has no breakpoint group):
+
+| Name | Min width | Columns |
+| --- | --- | --- |
+| compact | 0 | 4 |
+| medium | 600px | 8 |
+| expanded | 840px | 12 |
+
+Android uses window size classes with the same intent. Do not hide essential actions only on compact.
+
+## Alignment and grouping
+
+- Related controls: 8px apart. Unrelated groups: 24px.
+- One primary button per card or dialog footer. Footer actions: secondary/tertiary left or dismiss, primary right in LTR (reverse in RTL).
+- Cards: one nesting level. Prefer lists plus section headers over card-in-card.
+
+## Safe areas and chrome
+
+- Reserve system bars, notches, taskbars, and IME.
+- Sticky headers must not cover focus rings (`focus-offset`).
+- Scroll containers need a way to reach the first and last focusable control.
+
+## RTL
+
+Mirror start/end padding, icons that imply direction, and grid flow. Do not mirror brand logos or media that are not directional.
+
+## Density
+
+Default is comfortable. A future compact density must keep 44px targets (overlap visually, not shrink hit area below token) unless the platform documents an exception (for example mouse-only Windows tools) **and** a11y still meets AA.
+
+## Screenshots
+
+Place examples in `screenshots/layout/` named `{theme}-{viewport}-grid.png` when captured.

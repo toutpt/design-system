@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="160" viewBox="0 0 420 160" role="img" aria-labelledby="title">
+  <title id="title">OEM warm color roles</title>
+  <rect width="420" height="160" fill="#F7F3EC"/>
+  <rect x="16" y="40" width="88" height="72" rx="16" fill="#9B2C1F"/>
+  <text x="60" y="82" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#FFFFFF">primary</text>
+  <rect x="116" y="40" width="88" height="72" rx="16" fill="#FFFCF7" stroke="#D9D0C3"/>
+  <text x="160" y="82" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#1C1712">container</text>
+  <rect x="216" y="40" width="88" height="72" rx="16" fill="#1C1712"/>
+  <text x="260" y="82" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#F7F3EC">inverse</text>
+  <rect x="316" y="40" width="88" height="72" rx="16" fill="#B42318"/>
+  <text x="360" y="82" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#FFFFFF">error</text>
+  <text x="16" y="24" font-family="Georgia, serif" font-size="12" fill="#5C5346">oem-warm · sample roles (replace with captures)</text>
+</svg>

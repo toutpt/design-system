@@ -1,0 +1,65 @@
+# Design system specification
+
+Platform-agnostic specifications for an **OEM-themable** design system. Implementations (web, native Windows, native Android, and later platforms) consume these specs; they do not invent color, type, space, or component anatomy.
+
+Accessibility is a release requirement, not a theme option.
+
+## What this repository is
+
+| Layer | Role |
+| --- | --- |
+| [`DESIGN.md`](DESIGN.md) | Canonical [DESIGN.md](https://github.com/google-labs-code/design.md) kit. Agents and linters read this first. Tokens are normative. |
+| [`themes/`](themes/) | Alternate kits used to **prove theming**. If a UI only looks correct on the reference theme, the implementation is not OEM-ready. |
+| [`specs/`](specs/) | Contracts that DESIGN.md cannot fully express: theming, accessibility, layout, component behavior, platform mapping. |
+| [`screenshots/`](screenshots/) | Visual evidence (reference and validation themes). Specs may cite these files. |
+| [`implementations/`](implementations/) | Future code libraries. Empty until a platform is built against this spec. |
+
+DESIGN.md is a portable snapshot for agents (YAML tokens + rationale). It is **not** the full production contract. Deeper rules live in `specs/` and must not contradict the tokens in `DESIGN.md`.
+
+Official format: [What is DESIGN.md](https://designmd.ai/what-is-design-md) · [Google spec](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md) (currently `alpha`).
+
+## How to use it
+
+1. Implementers map **semantic tokens** (for example `colors.primary`, `colors.on-surface`) to platform primitives. Never hard-code hex values in components.
+2. Swap the active kit (`DESIGN.md` or a file under `themes/`) and re-run visual and accessibility checks.
+3. Agents should read [`AGENTS.md`](AGENTS.md), then `DESIGN.md`, then the relevant files in `specs/`.
+
+```bash
+npm install
+npm run lint
+```
+
+On Windows, scripts use the `designmd` CLI alias so the `.md` package name does not collide with Markdown file associations.
+
+## Themes
+
+| Kit | Purpose |
+| --- | --- |
+| Reference (root `DESIGN.md`) | Default light OEM shell. Baseline for lint, contrast, and screenshots. |
+| [`themes/dark`](themes/dark/DESIGN.md) | Inverse surfaces. Catches hardcoded light colors. |
+| [`themes/high-contrast`](themes/high-contrast/DESIGN.md) | Maximum contrast and stronger focus. Catches insufficient contrast and missing focus rings. |
+| [`themes/oem-warm`](themes/oem-warm/DESIGN.md) | Different brand hue and corner radius. Catches hardcoded brand color and shape. |
+
+Every theme **must** implement the token names in [`specs/01-theming-contract.md`](specs/01-theming-contract.md). Values may change; names and roles may not.
+
+## Spec index
+
+- [Principles](specs/00-principles.md)
+- [Theming contract (OEM)](specs/01-theming-contract.md)
+- [Accessibility](specs/02-accessibility.md)
+- [Layout](specs/03-layout.md)
+- [Typography](specs/04-typography.md)
+- [Color](specs/05-color.md)
+- [Elevation](specs/06-elevation.md)
+- [Components](specs/07-components.md)
+- [Iconography](specs/08-iconography.md)
+- Platforms: [Web](specs/platforms/web.md) · [Windows](specs/platforms/windows.md) · [Android](specs/platforms/android.md)
+
+## Quality gates
+
+An implementation is not done until it:
+
+1. Renders correctly on **all** validation themes without component code changes (tokens only).
+2. Meets [accessibility](specs/02-accessibility.md) (WCAG 2.2 Level AA on reference and dark; the high-contrast kit is the AAA / forced-colors stress test).
+3. Matches component anatomy and states in `specs/07-components.md`.
+4. Has screenshots for the screens it ships, stored as documented in `screenshots/README.md`.
