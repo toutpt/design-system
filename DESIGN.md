@@ -201,6 +201,13 @@ components:
   chip-selected:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
+  chip-hover:
+    backgroundColor: "{colors.surface}"
+  chip-focus:
+    backgroundColor: "{colors.surface}"
+  chip-disabled:
+    backgroundColor: "{colors.disabled-surface}"
+    textColor: "{colors.disabled-on-surface}"
   card:
     backgroundColor: "{colors.surface-container}"
     textColor: "{colors.on-surface}"
@@ -216,6 +223,13 @@ components:
   list-item-selected:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.on-surface}"
+  list-item-hover:
+    backgroundColor: "{colors.surface}"
+  list-item-focus:
+    backgroundColor: "{colors.surface}"
+  list-item-disabled:
+    backgroundColor: "{colors.disabled-surface}"
+    textColor: "{colors.disabled-on-surface}"
   tooltip:
     backgroundColor: "{colors.inverse-surface}"
     textColor: "{colors.inverse-on-surface}"
@@ -231,6 +245,8 @@ components:
   switch-checked:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
+  switch-hover:
+    backgroundColor: "{colors.surface}"
   switch-disabled:
     backgroundColor: "{colors.disabled-surface}"
     textColor: "{colors.disabled-on-surface}"
@@ -249,6 +265,14 @@ components:
   tabs-selected:
     backgroundColor: "{colors.surface-container}"
     textColor: "{colors.primary}"
+  tabs-hover:
+    backgroundColor: "{colors.surface}"
+  tabs-focus:
+    backgroundColor: "{colors.surface-container}"
+    textColor: "{colors.primary}"
+  tabs-disabled:
+    backgroundColor: "{colors.disabled-surface}"
+    textColor: "{colors.disabled-on-surface}"
   icon-button:
     backgroundColor: "{colors.surface-container}"
     textColor: "{colors.on-surface}"
@@ -300,6 +324,8 @@ components:
   pagination-current:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
+  pagination-hover:
+    backgroundColor: "{colors.surface}"
   pagination-disabled:
     backgroundColor: "{colors.disabled-surface}"
     textColor: "{colors.disabled-on-surface}"
@@ -340,7 +366,7 @@ One family in the reference kit: **Inter**. OEMs may substitute a licensed equiv
 - **Labels:** Semi-bold; used on buttons, tabs, and field labels. Not uppercase by default.
 - **Caption:** Timestamps, legal, charts. Not for primary instructions.
 
-Line length for reading: aim 45–75 characters. Never lock web text zoom.
+Line length for reading: aim 45-75 characters. Never lock web text zoom.
 
 ## Layout
 

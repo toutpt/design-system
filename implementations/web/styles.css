@@ -1209,6 +1209,99 @@ p {
   line-height: var(--line-height-body-sm);
 }
 
+.accordion-list {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.accordion-item {
+  border: var(--outline-width) solid var(--color-outline);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-container);
+  color: var(--color-on-surface);
+}
+
+.accordion-item + .accordion-item {
+  border-block-start: 0;
+}
+
+.accordion-item[disabled],
+.accordion-item[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.accordion-item[disabled] .accordion-header,
+.accordion-item[aria-disabled="true"] .accordion-header {
+  cursor: not-allowed;
+}
+
+.accordion-header {
+  display: flex;
+  min-height: var(--space-target);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding-block: var(--space-sm);
+  padding-inline: var(--space-md);
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-family-label-lg);
+  font-size: var(--font-size-label-lg);
+  font-weight: var(--font-weight-label-lg);
+  line-height: var(--line-height-label-lg);
+}
+
+.accordion-header::-webkit-details-marker {
+  display: none;
+}
+
+.accordion-label {
+  color: var(--color-on-surface);
+}
+
+.accordion-icon {
+  display: inline-grid;
+  width: var(--space-md);
+  height: var(--space-md);
+  flex: 0 0 auto;
+  place-items: center;
+  color: var(--color-on-surface-variant);
+  font-family: var(--font-family-body-md);
+  transition: transform 120ms ease;
+}
+
+.accordion-item[open] .accordion-icon {
+  transform: rotate(180deg);
+}
+
+.accordion-content {
+  padding-block: var(--space-md);
+  padding-inline: var(--space-md);
+  border-block-start: var(--outline-width) solid var(--color-outline);
+  color: var(--color-on-surface-variant);
+  font-family: var(--font-family-body-md);
+  font-size: var(--font-size-body-md);
+  line-height: var(--line-height-body-md);
+}
+
+.accordion-content p:first-child {
+  margin-block-start: 0;
+}
+
+.accordion-content p:last-child {
+  margin-block-end: 0;
+}
+
+.accordion-actions {
+  margin-block-start: var(--space-md);
+}
+
+.accordion-header:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: var(--space-focus-offset);
+}
+
 .brand-mark-small {
   width: var(--space-lg);
   height: var(--space-lg);

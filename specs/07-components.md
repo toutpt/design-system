@@ -41,6 +41,7 @@ implementation evidence.
 
 ### Containers and feedback
 
+- [Accordion](components/accordion.md)
 - [Card](components/card.md)
 - [List item](components/list-item.md)
 - [Tooltip](components/tooltip.md)

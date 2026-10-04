@@ -4,14 +4,14 @@ Pagination moves through pages within one result set.
 
 ## YAML keys
 
-- `pagination`
+- `pagination` (+ `hover`, `focus`)
 - `pagination-current`
 - `pagination-disabled`
 
 ## Anatomy and behavior
 
 - Wrap page controls in a navigation landmark with an accessible name such as
-  “Pagination”. Use native buttons for in-place page changes and links when
+  "Pagination". Use native buttons for in-place page changes and links when
   each page has a stable URL.
 - Each numbered control has an accessible name that includes its page number.
   Mark the current page with `aria-current="page"` and a visual shape or

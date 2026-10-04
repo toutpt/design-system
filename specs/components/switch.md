@@ -4,7 +4,7 @@ Switches immediately enable or disable a setting.
 
 ## YAML keys
 
-- `switch` (+ `checked`, `disabled`)
+- `switch` (+ `hover`, `checked`, `disabled`)
 
 ## Anatomy and behavior
 

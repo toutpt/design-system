@@ -5,8 +5,8 @@ are not yet specified.
 
 ## YAML keys
 
-- `chip`
-- `chip-selected`
+- `chip` (+ `hover`, `focus`, `disabled`)
+- `chip-selected` (+ `hover`, `focus`)
 
 ## Anatomy and behavior
 

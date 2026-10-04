@@ -157,3 +157,80 @@ pagination.addEventListener("click", (event) => {
     selectPage(currentPage + 1);
   }
 });
+
+const accordionList = document.querySelector(".accordion-list");
+if (accordionList) {
+  const accordionItems = [...accordionList.querySelectorAll(".accordion-item")];
+
+  function syncExpandedState(item) {
+    const header = item.querySelector(".accordion-header");
+    const isOpen = item.open;
+    header.setAttribute("aria-expanded", String(isOpen));
+  }
+
+  function handleAccordionClick(event) {
+    const header = event.target.closest(".accordion-header");
+    if (!header) {
+      return;
+    }
+
+    const item = header.closest(".accordion-item");
+    if (item.hasAttribute("disabled") || item.hasAttribute("aria-disabled")) {
+      event.preventDefault();
+      return;
+    }
+  }
+
+  function handleAccordionKeydown(event) {
+    const header = event.target.closest(".accordion-header");
+    if (!header) {
+      return;
+    }
+
+    const item = header.closest(".accordion-item");
+    if (item.hasAttribute("disabled") || item.hasAttribute("aria-disabled")) {
+      return;
+    }
+
+    const currentIndex = accordionItems.indexOf(item);
+    const rtl = getComputedStyle(accordionList).direction === "rtl";
+    const isExpanded = item.open;
+    let nextIndex;
+
+    if (event.key === "Escape" && isExpanded) {
+      event.preventDefault();
+      item.open = false;
+      syncExpandedState(item);
+      header.focus();
+    } else if (event.key === "ArrowDown") {
+      nextIndex = (currentIndex + 1) % accordionItems.length;
+    } else if (event.key === "ArrowUp") {
+      nextIndex = (currentIndex - 1 + accordionItems.length) % accordionItems.length;
+    } else if (event.key === "Home") {
+      nextIndex = 0;
+    } else if (event.key === "End") {
+      nextIndex = accordionItems.length - 1;
+    } else {
+      return;
+    }
+
+    if (nextIndex !== undefined) {
+      event.preventDefault();
+      const nextItem = accordionItems[nextIndex];
+      const nextHeader = nextItem.querySelector(".accordion-header");
+      nextHeader.focus();
+    }
+  }
+
+  accordionItems.forEach((item) => {
+    const header = item.querySelector(".accordion-header");
+    item.addEventListener("toggle", () => syncExpandedState(item));
+    item.addEventListener("click", handleAccordionClick);
+    if (header) {
+      header.addEventListener("keydown", handleAccordionKeydown);
+      header.setAttribute("tabindex", "0");
+      header.setAttribute("role", "button");
+      syncExpandedState(item);
+    }
+  });
+}

@@ -4,8 +4,8 @@ List items provide a compact row for a destination, option, or action.
 
 ## YAML keys
 
-- `list-item`
-- `list-item-selected`
+- `list-item` (+ `hover`, `focus`, `disabled`)
+- `list-item-selected` (+ `hover`, `focus`)
 
 ## Anatomy and behavior
 
