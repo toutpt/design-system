@@ -10,6 +10,10 @@ Use `asdf install` to install env then `pnpm install` and `pnpm build`.
 - Prefer the `designmd` CLI alias on Windows (`npx -p @google/design.md designmd …`) when Node is available. The `@google/design.md` bin name collides with Markdown file associations.
 - Paths in this repo are Windows-capable; use the workspace root as given. Do not “fix” path separators unless a tool requires it.
 
+## GitHub Actions
+
+- Pin every GitHub Action `uses:` reference to a full 40-character commit SHA; do not use version tags alone. Add an inline comment with the upstream version or tag for maintainability.
+
 ## Read order
 
 1. This file.
