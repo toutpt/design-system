@@ -1,0 +1,89 @@
+.NumberField {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--lumen-space-xs);
+}
+
+.Group {
+  display: inline-flex;
+  align-items: stretch;
+  box-sizing: border-box;
+  border: var(--lumen-outline-width) solid var(--lumen-color-outline);
+  border-radius: var(--lumen-radius-sm);
+  background-color: var(--lumen-color-surface-container);
+  overflow: hidden;
+}
+
+.Group:has(.Input:hover) {
+  border-color: var(--lumen-color-outline-strong);
+}
+
+.Group:has(.Input:focus-visible) {
+  outline: var(--lumen-outline-width) solid var(--lumen-color-focus-ring);
+  outline-offset: var(--lumen-outline-width);
+}
+
+.Group[data-disabled] {
+  border-color: var(--lumen-color-outline);
+  background-color: var(--lumen-color-disabled-surface);
+}
+
+.Input {
+  box-sizing: border-box;
+  inline-size: calc(var(--lumen-space-xl) * 3);
+  padding: var(--lumen-space-sm) var(--lumen-space-md);
+  border: none;
+  background-color: transparent;
+  color: var(--lumen-color-on-surface);
+  font: var(--lumen-font-weight-body-md) var(--lumen-font-size-body-md) /
+    var(--lumen-line-height-body-md) var(--lumen-font-family-body-md);
+  text-align: center;
+}
+
+.Input:focus-visible {
+  outline: none;
+}
+
+.Input[data-disabled] {
+  color: var(--lumen-color-disabled-on-surface);
+  cursor: not-allowed;
+}
+
+.Increment,
+.Decrement {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--lumen-space-xl);
+  border: none;
+  background-color: transparent;
+  color: var(--lumen-color-on-surface);
+  cursor: pointer;
+}
+
+.Increment:hover,
+.Decrement:hover {
+  background-color: var(--lumen-color-surface-container);
+}
+
+.Increment:active,
+.Decrement:active {
+  background-color: var(--lumen-color-surface);
+}
+
+.Increment[data-disabled],
+.Decrement[data-disabled] {
+  color: var(--lumen-color-disabled-on-surface);
+  cursor: not-allowed;
+}
+
+.ScrubArea {
+  color: var(--lumen-color-on-surface-variant);
+  font: var(--lumen-font-weight-body-sm) var(--lumen-font-size-body-sm) /
+    var(--lumen-line-height-body-sm) var(--lumen-font-family-body-sm);
+  cursor: ns-resize;
+}
+
+.ScrubAreaCursor {
+  color: var(--lumen-color-on-surface);
+}

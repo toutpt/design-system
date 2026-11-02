@@ -1,0 +1,15 @@
+packages:
+  - "implementations/*"
+  - "themes"
+  - "example/*"
+  - "private/*"
+  - "tools/*"
+allowBuilds:
+  "@swc/core": true
+  "@vscode/vsce-sign": true
+  esbuild: true
+  keytar: true
+  lefthook: true
+  sharp: true
+  unrs-resolver: true
+minimumReleaseAge: 1440

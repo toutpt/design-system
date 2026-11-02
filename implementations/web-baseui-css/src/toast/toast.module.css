@@ -1,0 +1,131 @@
+.Viewport {
+  position: fixed;
+  inset-inline-end: var(--lumen-space-lg);
+  inset-block-end: var(--lumen-space-lg);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  inline-size: calc(var(--lumen-space-xl) * 9);
+}
+
+.Root {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  transform: translateY(calc(var(--toast-offset-y) + var(--toast-swipe-movement-y)))
+    translateX(var(--toast-swipe-movement-x));
+  transition:
+    transform 0.3s ease-out,
+    opacity 0.3s ease-out;
+  touch-action: none;
+}
+
+.Root[data-starting-style],
+.Root[data-ending-style] {
+  opacity: 0;
+}
+
+.Root[data-swiping] {
+  transition-duration: 0s;
+}
+
+.Content {
+  box-sizing: border-box;
+  padding: var(--lumen-space-lg);
+  border: var(--lumen-outline-width) solid var(--lumen-color-outline);
+  border-radius: var(--lumen-radius-md);
+  background-color: var(--lumen-color-surface-container);
+  color: var(--lumen-color-on-surface);
+  transition:
+    transform 0.3s ease-out,
+    opacity 0.3s ease-out;
+}
+
+.Content[data-behind] {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+.Title {
+  margin: 0 0 var(--lumen-space-xs);
+  font: var(--lumen-font-weight-headline-sm) var(--lumen-font-size-headline-sm) /
+    var(--lumen-line-height-headline-sm) var(--lumen-font-family-headline-sm);
+}
+
+.Description {
+  margin: 0;
+  color: var(--lumen-color-on-surface-variant);
+  font: var(--lumen-font-weight-body-sm) var(--lumen-font-size-body-sm) /
+    var(--lumen-line-height-body-sm) var(--lumen-font-family-body-sm);
+}
+
+.Action {
+  margin-block-start: var(--lumen-space-sm);
+  padding: var(--lumen-space-sm) var(--lumen-space-lg);
+  border: none;
+  border-radius: var(--lumen-radius-sm);
+  background-color: var(--lumen-color-primary);
+  color: var(--lumen-color-inverse-on-surface);
+  font: var(--lumen-font-weight-body-sm) var(--lumen-font-size-body-sm) /
+    var(--lumen-line-height-body-sm) var(--lumen-font-family-body-sm);
+  cursor: pointer;
+}
+
+.Action:hover {
+  background-color: var(--lumen-color-primary-hover);
+}
+
+.Close {
+  position: absolute;
+  inset-block-start: var(--lumen-space-md);
+  inset-inline-end: var(--lumen-space-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--lumen-space-xl);
+  block-size: var(--lumen-space-xl);
+  border: none;
+  border-radius: var(--lumen-radius-full);
+  background-color: transparent;
+  color: var(--lumen-color-on-surface-variant);
+  cursor: pointer;
+}
+
+.Close:hover {
+  background-color: var(--lumen-color-surface-container);
+}
+
+.Close:focus-visible {
+  outline: var(--lumen-outline-width) solid var(--lumen-color-focus-ring);
+  outline-offset: var(--lumen-outline-width);
+}
+
+.Positioner {
+  z-index: 1;
+}
+
+.Arrow {
+  inline-size: 0;
+  block-size: 0;
+  border: var(--lumen-space-sm) solid transparent;
+}
+
+.Arrow[data-side="top"] {
+  inset-block-end: calc(var(--lumen-space-sm) * -2);
+  border-block-start-color: var(--lumen-color-surface-container);
+}
+
+.Arrow[data-side="bottom"] {
+  inset-block-start: calc(var(--lumen-space-sm) * -2);
+  border-block-end-color: var(--lumen-color-surface-container);
+}
+
+.Arrow[data-side="left"] {
+  inset-inline-end: calc(var(--lumen-space-sm) * -2);
+  border-inline-start-color: var(--lumen-color-surface-container);
+}
+
+.Arrow[data-side="right"] {
+  inset-inline-start: calc(var(--lumen-space-sm) * -2);
+  border-inline-end-color: var(--lumen-color-surface-container);
+}

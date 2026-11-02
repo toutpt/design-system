@@ -1,0 +1,11 @@
+.ToggleGroup {
+  display: inline-flex;
+  gap: var(--lumen-space-xs);
+  padding: var(--lumen-space-xs);
+  border-radius: var(--lumen-radius-md);
+  background-color: var(--lumen-color-surface-container);
+}
+
+.ToggleGroup[data-orientation="vertical"] {
+  flex-direction: column;
+}

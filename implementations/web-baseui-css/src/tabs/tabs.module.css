@@ -1,0 +1,82 @@
+.Tabs {
+  display: flex;
+  flex-direction: column;
+}
+
+.Tabs[data-orientation="vertical"] {
+  flex-direction: row;
+}
+
+.List {
+  position: relative;
+  display: flex;
+  border-block-end: var(--lumen-outline-width) solid var(--lumen-color-outline);
+}
+
+.List[data-orientation="vertical"] {
+  flex-direction: column;
+  border-block-end: none;
+  border-inline-end: var(--lumen-outline-width) solid var(--lumen-color-outline);
+}
+
+.Tab {
+  padding: var(--lumen-space-sm) var(--lumen-space-lg);
+  border: none;
+  background-color: transparent;
+  color: var(--lumen-color-on-surface-variant);
+  font: var(--lumen-font-weight-body-md) var(--lumen-font-size-body-md) /
+    var(--lumen-line-height-body-md) var(--lumen-font-family-body-md);
+  cursor: pointer;
+}
+
+.Tab:hover {
+  color: var(--lumen-color-on-surface);
+}
+
+.Tab[data-selected] {
+  color: var(--lumen-color-primary);
+}
+
+.Tab:focus-visible {
+  outline: var(--lumen-outline-width) solid var(--lumen-color-focus-ring);
+  outline-offset: var(--lumen-outline-width);
+}
+
+.Tab[data-disabled] {
+  color: var(--lumen-color-disabled-on-surface);
+  cursor: not-allowed;
+}
+
+.Indicator {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: var(--active-tab-left);
+  inline-size: var(--active-tab-width);
+  block-size: var(--lumen-outline-width);
+  background-color: var(--lumen-color-primary);
+  transition:
+    left 0.15s ease-out,
+    width 0.15s ease-out;
+}
+
+.List[data-orientation="vertical"] .Indicator {
+  inset-block-start: var(--active-tab-top);
+  inset-inline: auto 0;
+  inline-size: var(--lumen-outline-width);
+  block-size: var(--active-tab-height);
+  transition:
+    top 0.15s ease-out,
+    height 0.15s ease-out;
+}
+
+.Panel {
+  padding: var(--lumen-space-lg) 0;
+  color: var(--lumen-color-on-surface);
+  font: var(--lumen-font-weight-body-md) var(--lumen-font-size-body-md) /
+    var(--lumen-line-height-body-md) var(--lumen-font-family-body-md);
+}
+
+.Panel:focus-visible {
+  outline: var(--lumen-outline-width) solid var(--lumen-color-focus-ring);
+  outline-offset: var(--lumen-outline-width);
+}

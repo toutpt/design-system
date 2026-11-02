@@ -1,0 +1,122 @@
+.Trigger {
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.Backdrop {
+  position: fixed;
+  inset: 0;
+}
+
+.Positioner {
+  z-index: 1;
+}
+
+.Popup {
+  box-sizing: border-box;
+  min-inline-size: calc(var(--lumen-space-xl) * 5);
+  padding: var(--lumen-space-sm);
+  border: var(--lumen-outline-width) solid var(--lumen-color-outline);
+  border-radius: var(--lumen-radius-md);
+  background-color: var(--lumen-color-surface-container);
+  transform-origin: var(--transform-origin);
+  transition:
+    transform 0.15s ease-out,
+    opacity 0.15s ease-out;
+}
+
+.Popup[data-starting-style],
+.Popup[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+.Popup[data-instant] {
+  transition-duration: 0s;
+}
+
+.Viewport {
+  position: relative;
+  overflow: hidden;
+}
+
+.Arrow {
+  inline-size: 0;
+  block-size: 0;
+  border: var(--lumen-space-sm) solid transparent;
+}
+
+.Arrow[data-side="top"] {
+  inset-block-end: calc(var(--lumen-space-sm) * -2);
+  border-block-start-color: var(--lumen-color-surface-container);
+}
+
+.Arrow[data-side="bottom"] {
+  inset-block-start: calc(var(--lumen-space-sm) * -2);
+  border-block-end-color: var(--lumen-color-surface-container);
+}
+
+.Arrow[data-side="left"] {
+  inset-inline-end: calc(var(--lumen-space-sm) * -2);
+  border-inline-start-color: var(--lumen-color-surface-container);
+}
+
+.Arrow[data-side="right"] {
+  inset-inline-start: calc(var(--lumen-space-sm) * -2);
+  border-inline-end-color: var(--lumen-color-surface-container);
+}
+
+.Item,
+.CheckboxItem,
+.RadioItem,
+.LinkItem,
+.SubmenuTrigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lumen-space-sm);
+  padding: var(--lumen-space-md) var(--lumen-space-lg);
+  border-radius: var(--lumen-radius-sm);
+  color: var(--lumen-color-on-surface);
+  font: var(--lumen-font-weight-label-md) var(--lumen-font-size-label-md) /
+    var(--lumen-line-height-label-md) var(--lumen-font-family-label-md);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.Item[data-highlighted],
+.CheckboxItem[data-highlighted],
+.RadioItem[data-highlighted],
+.LinkItem[data-highlighted],
+.SubmenuTrigger[data-highlighted] {
+  background-color: var(--lumen-color-surface-container);
+}
+
+.Item[data-disabled],
+.CheckboxItem[data-disabled],
+.RadioItem[data-disabled],
+.SubmenuTrigger[data-disabled] {
+  color: var(--lumen-color-disabled-on-surface);
+  cursor: not-allowed;
+}
+
+.CheckboxItemIndicator,
+.RadioItemIndicator {
+  display: inline-flex;
+  color: var(--lumen-color-primary);
+}
+
+.Group {
+  padding: var(--lumen-space-xs) 0;
+}
+
+.RadioGroup {
+  display: contents;
+}
+
+.GroupLabel {
+  padding: var(--lumen-space-sm) var(--lumen-space-md);
+  color: var(--lumen-color-on-surface-variant);
+  font: var(--lumen-font-weight-body-sm) var(--lumen-font-size-body-sm) /
+    var(--lumen-line-height-body-sm) var(--lumen-font-family-body-sm);
+}

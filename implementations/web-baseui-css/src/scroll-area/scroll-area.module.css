@@ -1,0 +1,51 @@
+.ScrollArea {
+  position: relative;
+  overflow: hidden;
+}
+
+.Viewport {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.Content {
+  min-inline-size: fit-content;
+}
+
+.Scrollbar {
+  box-sizing: border-box;
+  padding: var(--lumen-space-xs);
+  touch-action: none;
+  opacity: 0;
+  transition: opacity 0.15s ease-out;
+}
+
+.Scrollbar[data-orientation="vertical"] {
+  inline-size: var(--lumen-space-md);
+}
+
+.Scrollbar[data-orientation="horizontal"] {
+  block-size: var(--lumen-space-md);
+}
+
+.Scrollbar[data-hovering],
+.Scrollbar[data-scrolling] {
+  opacity: 1;
+}
+
+.Thumb {
+  border-radius: var(--lumen-radius-full);
+  background-color: var(--lumen-color-outline-strong);
+}
+
+.Thumb[data-orientation="vertical"] {
+  inline-size: 100%;
+}
+
+.Thumb[data-orientation="horizontal"] {
+  block-size: 100%;
+}
+
+.Corner {
+  background-color: var(--lumen-color-surface-container);
+}

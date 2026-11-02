@@ -1,0 +1,105 @@
+.Trigger {
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.Backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: var(--lumen-color-scrim);
+}
+
+.Positioner {
+  z-index: 1;
+}
+
+.Popup {
+  box-sizing: border-box;
+  min-inline-size: var(--lumen-space-2xl);
+  inline-size: var(--anchor-width);
+  max-inline-size: var(--available-width);
+  border: var(--lumen-outline-width) solid var(--lumen-color-outline);
+  border-radius: var(--lumen-radius-md);
+  background-color: var(--lumen-color-surface-container);
+  color: var(--lumen-color-on-surface);
+  transform-origin: var(--transform-origin);
+  transition:
+    transform 0.15s ease-out,
+    opacity 0.15s ease-out;
+}
+
+.Popup[data-starting-style],
+.Popup[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+.Popup[data-instant] {
+  transition-duration: 0s;
+}
+
+.Viewport {
+  position: relative;
+  overflow: hidden;
+}
+
+.Arrow {
+  inline-size: 0;
+  block-size: 0;
+  border: var(--lumen-space-sm) solid transparent;
+}
+
+.Arrow[data-side="top"] {
+  inset-block-end: calc(var(--lumen-space-sm) * -2);
+  border-block-start-color: var(--lumen-color-surface-container);
+}
+
+.Arrow[data-side="bottom"] {
+  inset-block-start: calc(var(--lumen-space-sm) * -2);
+  border-block-end-color: var(--lumen-color-surface-container);
+}
+
+.Arrow[data-side="left"] {
+  inset-inline-end: calc(var(--lumen-space-sm) * -2);
+  border-inline-start-color: var(--lumen-color-surface-container);
+}
+
+.Arrow[data-side="right"] {
+  inset-inline-start: calc(var(--lumen-space-sm) * -2);
+  border-inline-end-color: var(--lumen-color-surface-container);
+}
+
+.Title {
+  margin: 0 0 var(--lumen-space-xs);
+  font: var(--lumen-font-weight-headline-sm) var(--lumen-font-size-headline-sm) /
+    var(--lumen-line-height-headline-sm) var(--lumen-font-family-headline-sm);
+}
+
+.Description {
+  margin: 0;
+  color: var(--lumen-color-on-surface-variant);
+  font: var(--lumen-font-weight-body-sm) var(--lumen-font-size-body-sm) /
+    var(--lumen-line-height-body-sm) var(--lumen-font-family-body-sm);
+}
+
+.Close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--lumen-space-xl);
+  block-size: var(--lumen-space-xl);
+  border: none;
+  border-radius: var(--lumen-radius-full);
+  background-color: transparent;
+  color: var(--lumen-color-on-surface-variant);
+  cursor: pointer;
+}
+
+.Close:hover {
+  background-color: var(--lumen-color-surface-container);
+}
+
+.Close:focus-visible {
+  outline: var(--lumen-outline-width) solid var(--lumen-color-focus-ring);
+  outline-offset: var(--lumen-outline-width);
+}

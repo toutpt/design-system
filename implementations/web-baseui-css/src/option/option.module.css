@@ -1,0 +1,50 @@
+.Option {
+  inline-size: 100%;
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lumen-space-sm);
+  padding: var(--lumen-space-md) var(--lumen-space-md);
+  border-radius: var(--lumen-radius-sm);
+  color: var(--lumen-color-on-surface);
+  font: var(--lumen-font-weight-label-md) var(--lumen-font-size-label-md) /
+    var(--lumen-line-height-label-md) var(--lumen-font-family-label-md);
+  text-align: start;
+  cursor: pointer;
+}
+
+.Option[data-highlighted] {
+  background-color: var(--lumen-color-surface-container);
+}
+
+.Option[data-selected] {
+  color: var(--lumen-color-primary);
+}
+
+.Option[data-disabled] {
+  color: var(--lumen-color-disabled-on-surface);
+  cursor: not-allowed;
+}
+
+.OptionText {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.OptionIndicator {
+  display: inline-flex;
+  color: var(--lumen-color-primary);
+}
+
+.Group {
+  padding: var(--lumen-space-xs) 0;
+}
+
+.GroupLabel {
+  padding: var(--lumen-space-sm) var(--lumen-space-md);
+  color: var(--lumen-color-on-surface-variant);
+  font: var(--lumen-font-weight-body-sm) var(--lumen-font-size-body-sm) /
+    var(--lumen-line-height-body-sm) var(--lumen-font-family-body-sm);
+}

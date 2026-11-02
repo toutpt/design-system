@@ -1,0 +1,96 @@
+.Trigger {
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.Backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background-color: var(--lumen-color-scrim);
+  opacity: calc(1 - var(--drawer-swipe-progress, 0));
+}
+
+.Viewport {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 1;
+  max-block-size: 90vh;
+  overflow: auto;
+}
+
+.Popup {
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: var(--lumen-space-xl);
+  border-radius: var(--lumen-radius-md) var(--lumen-radius-md) 0 0;
+  background-color: var(--lumen-color-surface-container);
+  color: var(--lumen-color-on-surface);
+  transform: translateY(calc(var(--drawer-swipe-movement-y) + var(--drawer-snap-point-offset)));
+  transition: transform 0.2s ease-out;
+}
+
+.Popup[data-starting-style],
+.Popup[data-ending-style] {
+  transform: translateY(100%);
+}
+
+.Popup[data-swiping] {
+  transition-duration: 0s;
+}
+
+.Close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--lumen-space-xl);
+  block-size: var(--lumen-space-xl);
+  border: none;
+  border-radius: var(--lumen-radius-full);
+  background-color: transparent;
+  color: var(--lumen-color-on-surface-variant);
+  cursor: pointer;
+}
+
+.Close:hover {
+  background-color: var(--lumen-color-surface-container);
+}
+
+.Close:focus-visible {
+  outline: var(--lumen-outline-width) solid var(--lumen-color-focus-ring);
+  outline-offset: var(--lumen-outline-width);
+}
+
+.Title {
+  margin: 0 0 var(--lumen-space-xs);
+  font: var(--lumen-font-weight-headline-sm) var(--lumen-font-size-headline-sm) /
+    var(--lumen-line-height-headline-sm) var(--lumen-font-family-headline-sm);
+}
+
+.Description {
+  margin: 0;
+  color: var(--lumen-color-on-surface-variant);
+  font: var(--lumen-font-weight-body-sm) var(--lumen-font-size-body-sm) /
+    var(--lumen-line-height-body-sm) var(--lumen-font-family-body-sm);
+}
+
+.Content {
+  margin-block-start: var(--lumen-space-lg);
+}
+
+.SwipeArea {
+  touch-action: none;
+}
+
+.Indent {
+  transition: transform 0.2s ease-out;
+}
+
+.Indent[data-active] {
+  transform: scale(0.96);
+}
+
+.IndentBackground {
+  background-color: var(--lumen-color-surface-container);
+}

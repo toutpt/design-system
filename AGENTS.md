@@ -4,9 +4,8 @@ This repository specifies a design system. It does not yet contain product UI.
 
 ## Environment
 
-The maintainer works in the **Cursor Windows app**, not a separate terminal-first Linux/macOS setup.
+Use `asdf install` to install env then `pnpm install` and `pnpm build`.
 
-- Treat the Cursor Windows desktop app as the source of truth for git (status, commit, push). Commits are often made from the app UI.
 - Do not assume `git` or `npm` exist on the agent shell `PATH`. Many Windows agent shells do not inherit the app’s Git/Node. Locate the binaries first; if they are missing, skip CLI git/npm and tell the user what to run in the app instead of failing as if the repo were broken.
 - Prefer the `designmd` CLI alias on Windows (`npx -p @google/design.md designmd …`) when Node is available. The `@google/design.md` bin name collides with Markdown file associations.
 - Paths in this repo are Windows-capable; use the workspace root as given. Do not “fix” path separators unless a tool requires it.

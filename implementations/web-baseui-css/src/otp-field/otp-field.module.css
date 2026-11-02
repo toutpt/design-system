@@ -1,0 +1,42 @@
+.OtpField {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lumen-space-sm);
+}
+
+.Input {
+  box-sizing: border-box;
+  inline-size: var(--lumen-space-xl);
+  block-size: calc(var(--lumen-space-xl) * 1.25);
+  border: var(--lumen-outline-width) solid var(--lumen-color-outline);
+  border-radius: var(--lumen-radius-sm);
+  background-color: var(--lumen-color-surface-container);
+  color: var(--lumen-color-on-surface);
+  font: var(--lumen-font-weight-headline-sm) var(--lumen-font-size-headline-sm) /
+    var(--lumen-line-height-headline-sm) var(--lumen-font-family-headline-sm);
+  text-align: center;
+}
+
+.Input:hover {
+  border-color: var(--lumen-color-outline-strong);
+}
+
+.Input:focus-visible {
+  outline: var(--lumen-outline-width) solid var(--lumen-color-focus-ring);
+  outline-offset: var(--lumen-outline-width);
+}
+
+.Input[data-filled] {
+  border-color: var(--lumen-color-primary);
+}
+
+.Input[data-disabled] {
+  border-color: var(--lumen-color-outline);
+  background-color: var(--lumen-color-disabled-surface);
+  color: var(--lumen-color-disabled-on-surface);
+  cursor: not-allowed;
+}
+
+.Input[data-invalid] {
+  border-color: var(--lumen-color-error);
+}

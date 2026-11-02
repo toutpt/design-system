@@ -1,0 +1,26 @@
+.Meter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lumen-space-xs);
+}
+
+.Label,
+.Value {
+  font: var(--lumen-font-weight-body-sm) var(--lumen-font-size-body-sm) /
+    var(--lumen-line-height-body-sm) var(--lumen-font-family-body-sm);
+  color: var(--lumen-color-on-surface);
+}
+
+.Track {
+  box-sizing: border-box;
+  overflow: hidden;
+  block-size: var(--lumen-space-sm);
+  border-radius: var(--lumen-radius-full);
+  background-color: var(--lumen-color-surface-container);
+}
+
+.Indicator {
+  block-size: 100%;
+  border-radius: var(--lumen-radius-full);
+  background-color: var(--lumen-color-primary);
+}

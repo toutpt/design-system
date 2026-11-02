@@ -1,0 +1,63 @@
+.Slider {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lumen-space-xs);
+  inline-size: 100%;
+}
+
+.Label,
+.Value {
+  font: var(--lumen-font-weight-body-sm) var(--lumen-font-size-body-sm) /
+    var(--lumen-line-height-body-sm) var(--lumen-font-family-body-sm);
+  color: var(--lumen-color-on-surface);
+}
+
+.Control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  inline-size: 100%;
+  padding-block: var(--lumen-space-sm);
+  touch-action: none;
+  cursor: pointer;
+}
+
+.Track {
+  position: relative;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: var(--lumen-space-sm);
+  border-radius: var(--lumen-radius-full);
+  background-color: var(--lumen-color-surface-container);
+}
+
+.Indicator {
+  position: absolute;
+  border-radius: var(--lumen-radius-full);
+  background-color: var(--lumen-color-primary);
+}
+
+.Thumb {
+  box-sizing: border-box;
+  inline-size: var(--lumen-space-lg);
+  block-size: var(--lumen-space-lg);
+  border: var(--lumen-outline-width) solid var(--lumen-color-outline);
+  border-radius: var(--lumen-radius-full);
+  background-color: var(--lumen-color-surface-container);
+  cursor: grab;
+}
+
+.Thumb:focus-visible {
+  outline: var(--lumen-outline-width) solid var(--lumen-color-focus-ring);
+  outline-offset: var(--lumen-outline-width);
+}
+
+.Control[data-disabled] .Thumb {
+  border-color: var(--lumen-color-outline);
+  background-color: var(--lumen-color-disabled-surface);
+  cursor: not-allowed;
+}
+
+.Control[data-disabled] .Indicator {
+  background-color: var(--lumen-color-disabled-on-surface);
+}

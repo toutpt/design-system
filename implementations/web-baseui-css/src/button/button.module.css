@@ -1,0 +1,129 @@
+.Button {
+  --button-border: var(--lumen-outline-width) solid var(--lumen-color-outline);
+  --button-border-color: var(--lumen-color-outline);
+  --button-background-color: var(--lumen-color-surface-container);
+  --button-color: var(--lumen-color-on-surface);
+  --button-hover-background-color: var(--lumen-color-surface-container);
+  --button-active-background-color: var(--lumen-color-surface);
+  --button-focus-border-color: transparent;
+  --button-focus-background-color: var(--lumen-color-surface-container);
+  --button-focus-outline-offset: calc(var(--lumen-outline-width) / -2);
+  --button-disabled-border: var(--lumen-outline-width) solid var(--lumen-color-outline);
+  --button-disabled-border-color: var(--lumen-color-outline);
+  --button-disabled-background-color: var(--lumen-color-disabled-surface);
+  --button-disabled-color: var(--lumen-color-disabled-on-surface);
+  --button-hover-color: var(--button-color);
+  --button-active-color: var(--button-color);
+  --button-focus-color: var(--button-color);
+
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  gap: var(--lumen-space-md);
+  padding: calc(var(--lumen-space-md) - var(--lumen-outline-width))
+    calc(var(--lumen-space-md) * 2 - var(--lumen-outline-width));
+  border: var(--button-border);
+  border-color: var(--button-border-color);
+  border-radius: var(--lumen-radius-full);
+  background-color: var(--button-background-color);
+  color: var(--button-color);
+  font: var(--lumen-font-weight-label-md) var(--lumen-font-size-label-md) /
+    var(--lumen-line-height-label-md) var(--lumen-font-family-label-md);
+  cursor: pointer;
+  inline-size: fit-content;
+}
+
+.Button[data-variant="primary"] {
+  --button-border-color: transparent;
+  --button-background-color: var(--lumen-color-primary);
+  --button-color: var(--lumen-color-on-primary);
+  --button-hover-background-color: var(--lumen-color-primary-hover);
+  --button-active-background-color: var(--lumen-color-primary-pressed);
+  --button-focus-background-color: var(--lumen-color-primary-hover);
+  --button-focus-outline-offset: var(--lumen-outline-width);
+  --button-disabled-background-color: var(--lumen-color-disabled-surface);
+}
+
+.Button[data-variant="destructive"] {
+  --button-border-color: transparent;
+  --button-background-color: var(--lumen-color-error);
+  --button-color: var(--lumen-color-on-error);
+  --button-hover-background-color: var(--lumen-color-error);
+  --button-active-background-color: var(--lumen-color-error);
+  --button-focus-background-color: var(--lumen-color-error);
+  --button-focus-outline-offset: var(--lumen-outline-width);
+  --button-disabled-background-color: var(--lumen-color-disabled-surface);
+}
+
+.Button[data-variant="quiet"] {
+  --button-background-color: transparent;
+  --button-color: var(--lumen-color-on-surface);
+  --button-hover-background-color: var(--lumen-color-surface-container);
+  --button-active-background-color: var(--lumen-color-surface);
+  --button-focus-background-color: var(--lumen-color-surface-container);
+  --button-focus-outline-offset: calc(var(--lumen-outline-width) / -2);
+  --button-disabled-color: var(--lumen-color-disabled-on-surface);
+}
+
+.Button[data-variant="secondary"] {
+  --button-border-color: var(--lumen-color-primary);
+  --button-background-color: var(--lumen-color-surface-container);
+  --button-color: var(--lumen-color-primary);
+  --button-hover-background-color: var(--lumen-color-surface-container);
+  --button-hover-color: var(--lumen-color-primary-hover);
+  --button-active-background-color: var(--lumen-color-surface);
+  --button-active-color: var(--lumen-color-primary-pressed);
+  --button-focus-border-color: transparent;
+  --button-focus-background-color: var(--lumen-color-surface-container);
+  --button-focus-color: var(--lumen-color-primary-hover);
+  --button-focus-outline-offset: calc(var(--lumen-outline-width) / -2);
+  --button-disabled-border: var(--lumen-outline-width) solid var(--lumen-color-outline);
+  --button-disabled-border-color: var(--lumen-color-outline);
+  --button-disabled-background-color: var(--lumen-color-disabled-surface);
+  --button-disabled-color: var(--lumen-color-disabled-on-surface);
+}
+
+.Button[data-variant="secondary-destructive"] {
+  --button-border-color: var(--lumen-color-error);
+  --button-background-color: var(--lumen-color-surface-container);
+  --button-color: var(--lumen-color-error);
+  --button-hover-background-color: var(--lumen-color-surface-container);
+  --button-hover-color: var(--lumen-color-error);
+  --button-active-background-color: var(--lumen-color-surface);
+  --button-active-color: var(--lumen-color-error);
+  --button-focus-border-color: transparent;
+  --button-focus-background-color: var(--lumen-color-surface-container);
+  --button-focus-color: var(--lumen-color-error);
+  --button-focus-outline-offset: calc(var(--lumen-outline-width) / -2);
+  --button-disabled-border: var(--lumen-outline-width) solid var(--lumen-color-outline);
+  --button-disabled-border-color: var(--lumen-color-outline);
+  --button-disabled-background-color: var(--lumen-color-disabled-surface);
+  --button-disabled-color: var(--lumen-color-disabled-on-surface);
+}
+
+.Button:hover {
+  background-color: var(--button-hover-background-color);
+  color: var(--button-hover-color);
+}
+
+.Button:active {
+  background-color: var(--button-active-background-color);
+  color: var(--button-active-color);
+}
+
+.Button:focus-visible {
+  border-color: var(--button-focus-border-color);
+  background-color: var(--button-focus-background-color);
+  color: var(--button-focus-color);
+  outline: var(--lumen-outline-width) solid var(--lumen-color-focus-ring);
+  outline-offset: var(--button-focus-outline-offset);
+}
+
+.Button:disabled {
+  border: var(--button-disabled-border);
+  border-color: var(--button-disabled-border-color);
+  background-color: var(--button-disabled-background-color);
+  color: var(--button-disabled-color);
+  cursor: not-allowed;
+}

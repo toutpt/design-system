@@ -3,16 +3,17 @@
   "private": true,
   "description": "OEM-themable, multi-platform design system specifications in DESIGN.md plus implementation contracts.",
   "scripts": {
+    "build": "pnpm -r --if-present run build",
     "lint": "npm run lint:reference && npm run lint:themes",
     "lint:reference": "designmd lint DESIGN.md",
-    "lint:themes": "designmd lint themes/dark/DESIGN.md && designmd lint themes/high-contrast/DESIGN.md && designmd lint themes/oem-warm/DESIGN.md",
-    "diff:dark": "designmd diff DESIGN.md themes/dark/DESIGN.md",
-    "diff:hc": "designmd diff DESIGN.md themes/high-contrast/DESIGN.md",
-    "diff:oem": "designmd diff DESIGN.md themes/oem-warm/DESIGN.md",
+    "lint:themes": "designmd lint specs/themes/dark/DESIGN.md && designmd lint specs/themes/high-contrast/DESIGN.md && designmd lint specs/themes/oem-warm/DESIGN.md",
+    "diff:dark": "designmd diff DESIGN.md specs/themes/dark/DESIGN.md",
+    "diff:hc": "designmd diff DESIGN.md specs/themes/high-contrast/DESIGN.md",
+    "diff:oem": "designmd diff DESIGN.md specs/themes/oem-warm/DESIGN.md",
     "export:dtcg": "designmd export --format dtcg DESIGN.md",
     "spec": "designmd spec"
   },
   "devDependencies": {
-    "@google/design.md": "^0.3.0"
+    "@google/design.md": "^0.4.0"
   }
 }

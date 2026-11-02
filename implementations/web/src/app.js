@@ -1,3 +1,5 @@
+import "@toutpt/lumen-web-themes/themes.css";
+import "./styles.css";
 const themeSelect = document.querySelector("#theme-select");
 const chipButtons = document.querySelectorAll(".chip");
 const selectionStatus = document.querySelector(".selection-note");
@@ -7,13 +9,14 @@ const contrastPreference = window.matchMedia("(prefers-contrast: more)");
 const darkPreference = window.matchMedia("(prefers-color-scheme: dark)");
 
 function applyTheme(preference) {
-  const theme = preference === "auto"
-    ? contrastPreference.matches
-      ? "high-contrast"
-      : darkPreference.matches
-        ? "dark"
-        : "reference"
-    : preference;
+  const theme =
+    preference === "auto"
+      ? contrastPreference.matches
+        ? "high-contrast"
+        : darkPreference.matches
+          ? "dark"
+          : "reference"
+      : preference;
 
   document.documentElement.dataset.theme = theme;
   themeSelect.value = preference;
@@ -54,8 +57,12 @@ chipButtons.forEach((button) => {
 tooltipExample.addEventListener("pointerenter", () => {
   tooltipExample.classList.remove("is-tooltip-dismissed");
 });
-tooltipExample.addEventListener("pointerleave", () => tooltipExample.classList.remove("is-tooltip-dismissed"));
-tooltipExample.addEventListener("focusin", () => tooltipExample.classList.remove("is-tooltip-dismissed"));
+tooltipExample.addEventListener("pointerleave", () =>
+  tooltipExample.classList.remove("is-tooltip-dismissed"),
+);
+tooltipExample.addEventListener("focusin", () =>
+  tooltipExample.classList.remove("is-tooltip-dismissed"),
+);
 
 helpTrigger.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
@@ -82,7 +89,8 @@ function activateTab(tab, moveFocus = false) {
     const selected = item === tab;
     item.setAttribute("aria-selected", String(selected));
     item.tabIndex = selected ? 0 : -1;
-    document.getElementById(item.getAttribute("aria-controls")).hidden = !selected;
+    document.getElementById(item.getAttribute("aria-controls")).hidden =
+      !selected;
   });
 
   if (moveFocus) {
@@ -147,13 +155,18 @@ function selectPage(page) {
 
 pagination.addEventListener("click", (event) => {
   const pageButton = event.target.closest("[data-page]");
-  const currentPage = Number(pagination.querySelector('[aria-current="page"]').dataset.page);
+  const currentPage = Number(
+    pagination.querySelector('[aria-current="page"]').dataset.page,
+  );
 
   if (pageButton) {
     selectPage(Number(pageButton.dataset.page));
   } else if (event.target.closest("[data-page-previous]") && currentPage > 1) {
     selectPage(currentPage - 1);
-  } else if (event.target.closest("[data-page-next]") && currentPage < pageButtons.length) {
+  } else if (
+    event.target.closest("[data-page-next]") &&
+    currentPage < pageButtons.length
+  ) {
     selectPage(currentPage + 1);
   }
 });
@@ -205,7 +218,8 @@ if (accordionList) {
     } else if (event.key === "ArrowDown") {
       nextIndex = (currentIndex + 1) % accordionItems.length;
     } else if (event.key === "ArrowUp") {
-      nextIndex = (currentIndex - 1 + accordionItems.length) % accordionItems.length;
+      nextIndex =
+        (currentIndex - 1 + accordionItems.length) % accordionItems.length;
     } else if (event.key === "Home") {
       nextIndex = 0;
     } else if (event.key === "End") {

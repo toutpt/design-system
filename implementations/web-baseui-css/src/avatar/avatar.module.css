@@ -1,0 +1,27 @@
+.Avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-sizing: border-box;
+  inline-size: var(--lumen-space-3xl);
+  block-size: var(--lumen-space-3xl);
+  border-radius: var(--lumen-radius-full);
+  background-color: var(--lumen-color-surface-container);
+  color: var(--lumen-color-on-surface);
+  font: var(--lumen-font-weight-body-sm) var(--lumen-font-size-body-sm) /
+    var(--lumen-line-height-body-sm) var(--lumen-font-family-body-sm);
+}
+
+.Image {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  box-shadow: inset 0 0 0 var(--lumen-outline-width) var(--lumen-color-outline);
+}
+
+.Fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

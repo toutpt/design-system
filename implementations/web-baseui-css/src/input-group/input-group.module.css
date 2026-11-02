@@ -1,0 +1,58 @@
+.InputGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--lumen-space-sm);
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: 0;
+  border: var(--lumen-outline-width) solid var(--lumen-color-outline);
+  border-radius: var(--lumen-radius-sm);
+  background-color: var(--lumen-color-surface-container);
+}
+
+.InputGroup:has(input:hover) {
+  border-color: var(--lumen-color-outline-strong);
+}
+
+.InputGroup:has(input:focus-visible) {
+  outline: var(--lumen-outline-width) solid var(--lumen-color-focus-ring);
+  outline-offset: calc(var(--lumen-outline-width) / 2 * -1);
+}
+
+.Input {
+  flex: 1;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding-block: calc(var(--lumen-space-md) - var(--lumen-outline-width));
+  padding-inline: var(--lumen-space-md);
+  border: none;
+  background-color: transparent;
+  color: var(--lumen-color-on-surface);
+  font: var(--lumen-font-weight-label-md) var(--lumen-font-size-label-md) /
+    var(--lumen-line-height-label-md) var(--lumen-font-family-label-md);
+}
+
+.Input::placeholder {
+  font: var(--lumen-font-weight-label-md) var(--lumen-font-size-label-md) /
+    var(--lumen-line-height-label-md) var(--lumen-font-family-label-md);
+  color: var(--lumen-color-on-surface-variant);
+}
+
+.Input:focus {
+  outline: none;
+}
+
+.Button {
+  all: unset;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--lumen-space-xl);
+  padding-block: var(--lumen-space-sm);
+  padding-block-end: calc(var(--lumen-space-sm) - var(--lumen-outline-width));
+  color: var(--lumen-color-on-surface);
+  font: var(--lumen-font-weight-label-md) var(--lumen-font-size-label-md) /
+    var(--lumen-line-height-label-md) var(--lumen-font-family-label-md);
+  text-align: start;
+  cursor: pointer;
+}
