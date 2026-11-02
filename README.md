@@ -62,3 +62,13 @@ An implementation is not done until it:
 2. Meets [accessibility](specs/02-accessibility.md) (WCAG 2.2 Level AA on reference and dark; the high-contrast kit is the AAA / forced-colors stress test).
 3. Matches component anatomy and states in `specs/07-components.md`.
 4. Has screenshots for the screens it ships, stored as documented in `screenshots/README.md`.
+
+## Package releases
+
+The publishable packages are `@toutpt/lumen-web-themes` and `@toutpt/lumen-baseui-css`; `@toutpt/web` is a private application and is not published.
+
+On each push to `main`, Release Please uses Conventional Commits to open or update a dedicated release PR with package version bumps and `CHANGELOG.md` entries. Merging that PR creates GitHub releases and publishes only the released packages to the GitHub npm registry (`https://npm.pkg.github.com`) using the workflow's `GITHUB_TOKEN`.
+
+The repository must allow GitHub Actions to create pull requests in its Actions settings.
+
+Consumers must configure the `@toutpt` scope to use `https://npm.pkg.github.com` and authenticate with GitHub Packages to install packages.
