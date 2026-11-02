@@ -11,9 +11,13 @@
     "diff:hc": "designmd diff DESIGN.md specs/themes/high-contrast/DESIGN.md",
     "diff:oem": "designmd diff DESIGN.md specs/themes/oem-warm/DESIGN.md",
     "export:dtcg": "designmd export --format dtcg DESIGN.md",
-    "spec": "designmd spec"
+    "spec": "designmd spec",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "pnpm --filter @toutpt/lumen-baseui-css run build && changeset publish"
   },
   "devDependencies": {
+    "@changesets/cli": "^3.0.3",
     "@google/design.md": "^0.4.0"
   }
 }

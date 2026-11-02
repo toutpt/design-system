@@ -5,34 +5,14 @@ on:
     branches:
       - main
 
+permissions:
+  contents: write
+  packages: write
+  pull-requests: write
+
 jobs:
   release:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      issues: write
-      pull-requests: write
-    outputs:
-      paths_released: ${{ steps.release.outputs.paths_released }}
-    steps:
-      - name: Create or update release PR
-        id: release
-        uses: googleapis/release-please-action@v4
-        with:
-          config-file: release-please-config.json
-          manifest-file: .release-please-manifest.json
-
-  publish:
-    needs: release
-    if: ${{ needs.release.outputs.paths_released != '' && needs.release.outputs.paths_released != '[]' }}
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        path: ${{ fromJSON(needs.release.outputs.paths_released) }}
-    permissions:
-      contents: read
-      packages: write
     steps:
       - uses: actions/checkout@v4
 
@@ -49,11 +29,14 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build CSS package
-        if: matrix.path == 'implementations/web-baseui-css'
-        run: pnpm --filter "./${{ matrix.path }}" run build
-
-      - name: Publish to GitHub Packages
+      - name: Create release PR or publish packages
+        uses: changesets/action@v2.1.2
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          version-script: pnpm run version-packages
+          publish-script: pnpm run release
+          commit-message: 'chore: update package versions'
+          pr-title: 'chore: update package versions'
+          create-github-releases: true
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: pnpm --filter "./${{ matrix.path }}" publish --no-git-checks --registry=https://npm.pkg.github.com

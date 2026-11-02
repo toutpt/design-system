@@ -67,7 +67,9 @@ An implementation is not done until it:
 
 The publishable packages are `@toutpt/lumen-web-themes` and `@toutpt/lumen-baseui-css`; `@toutpt/web` is a private application and is not published.
 
-On each push to `main`, Release Please uses Conventional Commits to open or update a dedicated release PR with package version bumps and `CHANGELOG.md` entries. Merging that PR creates GitHub releases and publishes only the released packages to the GitHub npm registry (`https://npm.pkg.github.com`) using the workflow's `GITHUB_TOKEN`.
+For each package change that should be released, run `pnpm changeset` and select the affected package or packages, the semver bump (`patch`, `minor`, or `major`), and a summary. Commit the generated `.changeset/*.md` file with the change. Package selection and bump intent are explicit in that file; commit messages and changed paths do not determine releases.
+
+On each push to `main`, Changesets opens or updates a version PR with package version bumps and `CHANGELOG.md` entries. Merging that PR publishes the bumped packages to the GitHub npm registry (`https://npm.pkg.github.com`) using the workflow's `GITHUB_TOKEN`, and creates GitHub releases. The CSS package is built before publishing.
 
 The repository must allow GitHub Actions to create pull requests in its Actions settings.
 

@@ -46,3 +46,7 @@ Place evidence under `screenshots/` using the naming in `screenshots/README.md`.
 ## Implementations
 
 Code belongs under `implementations/<platform>/` when a platform is started. Specs stay platform-neutral except files in `specs/platforms/`.
+
+## Package releases
+
+For every change to a publishable package that should be released, run `pnpm changeset`. Select the affected package or packages, the intended semver bump, and a concise summary; commit the generated `.changeset/*.md` file with the implementation. Do not rely on Conventional Commit messages or changed paths to infer release intent, and do not manually edit package versions or changelogs. Changesets opens or updates the version PR on `main`; merging it publishes the bumped packages to GitHub Packages and creates GitHub releases. `@toutpt/web` is private and is not published.
