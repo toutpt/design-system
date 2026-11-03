@@ -5,10 +5,24 @@
     "description": "Web implementation of the lumen design system",
     "scripts": {
         "build": "vite build",
-        "dev": "vite dev"
+        "dev": "vite dev",
+        "storybook": "storybook dev -p 6006",
+        "build-storybook": "storybook build"
     },
     "devDependencies": {
-        "vite": "^8.3.5",
-        "@toutpt/lumen-web-themes": "workspace:^"
+        "@storybook/addon-essentials": "^8.3.5",
+        "@storybook/addon-interactions": "^8.3.5",
+        "@storybook/addon-links": "^8.3.5",
+        "@storybook/blocks": "^8.3.5",
+        "@storybook/react": "^8.3.5",
+        "@storybook/react-vite": "^8.3.5",
+        "@storybook/testing-library": "^0.2.2",
+        "@toutpt/lumen-baseui-css": "workspace:^",
+        "@toutpt/lumen-web-themes": "workspace:^",
+        "@vitejs/plugin-react": "^6.2.1",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1",
+        "storybook": "^8.3.5",
+        "vite": "^8.3.5"
     }
 }
