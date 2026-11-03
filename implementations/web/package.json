@@ -10,6 +10,7 @@
         "build-storybook": "storybook build"
     },
     "devDependencies": {
+        "@base-ui/react": "^1.9.0",
         "@storybook/addon-essentials": "^8.3.5",
         "@storybook/addon-interactions": "^8.3.5",
         "@storybook/addon-links": "^8.3.5",
