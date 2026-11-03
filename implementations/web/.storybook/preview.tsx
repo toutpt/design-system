@@ -1,8 +1,14 @@
 import type { Preview } from "@storybook/react";
-import React from "react";
 import "@toutpt/lumen-web-themes/themes.css";
 
 const preview: Preview = {
+  decorators: [
+    (Story) => (
+      <div data-theme="reference">
+        <Story />
+      </div>
+    ),
+  ],
   parameters: {
     controls: {
       matchers: {

@@ -7,7 +7,7 @@ export default defineConfig({
   resolve: {
     alias: {
       "@toutpt/lumen-baseui-css": resolve(__dirname, "../web-baseui-css/src"),
-      "@toutpt/lumen-web-themes": resolve(__dirname, "../web-themes/src"),
+      "@toutpt/lumen-web-themes": resolve(__dirname, "../web-themes"),
     },
   },
 });

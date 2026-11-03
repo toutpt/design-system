@@ -36,23 +36,25 @@ const MenuWithTrigger = () => {
         <Menu.Trigger className={ButtonStyle.Button} data-variant="secondary">
           Open Menu
         </Menu.Trigger>
-        <Menu.Positioner className={MenuStyle.Positioner} side="bottom">
-          <Menu.Popup className={MenuStyle.Popup}>
-            <Menu.Item className={MenuStyle.Item} key="new">
-              New File
-            </Menu.Item>
-            <Menu.Item className={MenuStyle.Item} key="open">
-              Open
-            </Menu.Item>
-            <Menu.Separator className={SeparatorStyle.Separator} />
-            <Menu.Item className={MenuStyle.Item} key="save">
-              Save
-            </Menu.Item>
-            <Menu.Item className={MenuStyle.Item} key="exit" disabled>
-              Exit (disabled)
-            </Menu.Item>
-          </Menu.Popup>
-        </Menu.Positioner>
+        <Menu.Portal>
+          <Menu.Positioner className={MenuStyle.Positioner} side="bottom">
+            <Menu.Popup className={MenuStyle.Popup}>
+              <Menu.Item className={MenuStyle.Item} key="new">
+                New File
+              </Menu.Item>
+              <Menu.Item className={MenuStyle.Item} key="open">
+                Open
+              </Menu.Item>
+              <Menu.Separator className={SeparatorStyle.Separator} />
+              <Menu.Item className={MenuStyle.Item} key="save">
+                Save
+              </Menu.Item>
+              <Menu.Item className={MenuStyle.Item} key="exit" disabled>
+                Exit (disabled)
+              </Menu.Item>
+            </Menu.Popup>
+          </Menu.Positioner>
+        </Menu.Portal>
       </Menu.Root>
     </div>
   );
@@ -71,23 +73,25 @@ export const WithIcons: Story = {
         <Menu.Trigger className={ButtonStyle.Button} data-variant="secondary">
           Menu with Items
         </Menu.Trigger>
-        <Menu.Positioner className={MenuStyle.Positioner} side="bottom">
-          <Menu.Popup className={MenuStyle.Popup}>
-            <Menu.Item className={MenuStyle.Item} key="cut">
-              Cut
-            </Menu.Item>
-            <Menu.Item className={MenuStyle.Item} key="copy">
-              Copy
-            </Menu.Item>
-            <Menu.Item className={MenuStyle.Item} key="paste">
-              Paste
-            </Menu.Item>
-            <Menu.Separator className={SeparatorStyle.Separator} />
-            <Menu.Item className={MenuStyle.Item} key="delete" data-destructive>
-              Delete
-            </Menu.Item>
-          </Menu.Popup>
-        </Menu.Positioner>
+        <Menu.Portal>
+          <Menu.Positioner className={MenuStyle.Positioner} side="bottom">
+            <Menu.Popup className={MenuStyle.Popup}>
+              <Menu.Item className={MenuStyle.Item} key="cut">
+                Cut
+              </Menu.Item>
+              <Menu.Item className={MenuStyle.Item} key="copy">
+                Copy
+              </Menu.Item>
+              <Menu.Item className={MenuStyle.Item} key="paste">
+                Paste
+              </Menu.Item>
+              <Menu.Separator className={SeparatorStyle.Separator} />
+              <Menu.Item className={MenuStyle.Item} key="delete" data-destructive>
+                Delete
+              </Menu.Item>
+            </Menu.Popup>
+          </Menu.Positioner>
+        </Menu.Portal>
       </Menu.Root>
     </div>
   ),
