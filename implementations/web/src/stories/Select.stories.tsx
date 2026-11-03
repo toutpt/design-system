@@ -1,85 +1,58 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { Select } from "@base-ui/react/select";
-import { SelectStyle } from "@toutpt/lumen-baseui-css";
+import { ComboboxStyle, SelectStyle } from "@toutpt/lumen-baseui-css";
 
-const meta: Meta<typeof Select> = {
+const meta: Meta = {
   title: "Components/Select",
-  component: Select,
-  argTypes: {
-    placeholder: {
-      control: "text",
-      description: "Select placeholder",
-    },
-    defaultValue: {
-      control: "text",
-      description: "Default selected value",
-    },
-    disabled: {
-      control: "boolean",
-      description: "Whether the select is disabled",
-    },
-    required: {
-      control: "boolean",
-      description: "Whether the select is required",
-    },
-  },
+  component: Select.Root,
   tags: ["autodocs"],
 };
 
 export default meta;
 
-type Story = StoryObj<typeof Select>;
+type Story = StoryObj;
+
+const SelectExample = ({
+  placeholder = "Select an option...",
+  ...props
+}: {
+  placeholder?: string;
+  defaultValue?: string;
+  disabled?: boolean;
+  required?: boolean;
+}) => (
+  <Select.Root {...props}>
+    <Select.Label className={SelectStyle.Label}>Option</Select.Label>
+    <Select.Trigger className={SelectStyle.Trigger}>
+      <Select.Value className={SelectStyle.Value} placeholder={placeholder} />
+      <Select.Icon className={SelectStyle.Icon}>▼</Select.Icon>
+    </Select.Trigger>
+    <Select.Portal>
+      <Select.Positioner className={ComboboxStyle.Positioner}>
+        <Select.Popup className={SelectStyle.Popup}>
+          <Select.List>
+            <Select.Item value="option1">Option 1</Select.Item>
+            <Select.Item value="option2">Option 2</Select.Item>
+            <Select.Item value="option3">Option 3</Select.Item>
+          </Select.List>
+        </Select.Popup>
+      </Select.Positioner>
+    </Select.Portal>
+  </Select.Root>
+);
 
 export const Default: Story = {
-  args: {
-    placeholder: "Select an option...",
-  },
-  render: (args) => (
-    <Select className={SelectStyle.Select} {...args}>
-      <Select.Option value="option1">Option 1</Select.Option>
-      <Select.Option value="option2">Option 2</Select.Option>
-      <Select.Option value="option3">Option 3</Select.Option>
-    </Select>
-  ),
+  render: () => <SelectExample />,
 };
 
 export const WithDefaultValue: Story = {
-  args: {
-    defaultValue: "option2",
-  },
-  render: (args) => (
-    <Select className={SelectStyle.Select} {...args}>
-      <Select.Option value="option1">Option 1</Select.Option>
-      <Select.Option value="option2">Option 2</Select.Option>
-      <Select.Option value="option3">Option 3</Select.Option>
-    </Select>
-  ),
+  render: () => <SelectExample defaultValue="option2" />,
 };
 
 export const Disabled: Story = {
-  args: {
-    placeholder: "Disabled select",
-    disabled: true,
-  },
-  render: (args) => (
-    <Select className={SelectStyle.Select} {...args}>
-      <Select.Option value="option1">Option 1</Select.Option>
-      <Select.Option value="option2">Option 2</Select.Option>
-      <Select.Option value="option3">Option 3</Select.Option>
-    </Select>
-  ),
+  render: () => <SelectExample placeholder="Disabled select" disabled />,
 };
 
 export const Required: Story = {
-  args: {
-    placeholder: "Required select",
-    required: true,
-  },
-  render: (args) => (
-    <Select className={SelectStyle.Select} {...args}>
-      <Select.Option value="option1">Option 1</Select.Option>
-      <Select.Option value="option2">Option 2</Select.Option>
-      <Select.Option value="option3">Option 3</Select.Option>
-    </Select>
-  ),
+  render: () => <SelectExample placeholder="Required select" required />,
 };

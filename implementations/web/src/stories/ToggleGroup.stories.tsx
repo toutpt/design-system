@@ -1,19 +1,19 @@
 import type { Meta, StoryObj } from "@storybook/react";
+import { Toggle } from "@base-ui/react/toggle";
 import { ToggleGroup } from "@base-ui/react/toggle-group";
-import { ToggleGroupStyle } from "@toutpt/lumen-baseui-css";
+import { ToggleGroupStyle, ToggleStyle } from "@toutpt/lumen-baseui-css";
 
-const meta: Meta<typeof ToggleGroup.Root> = {
+const meta: Meta<typeof ToggleGroup> = {
   title: "Components/ToggleGroup",
-  component: ToggleGroup.Root,
+  component: ToggleGroup,
   argTypes: {
-    type: {
-      control: "select",
-      options: ["single", "multiple"],
-      description: "Toggle group type",
+    multiple: {
+      control: "boolean",
+      description: "Allow multiple selected toggles",
     },
     defaultValue: {
-      control: "text",
-      description: "Default selected value(s)",
+      control: "object",
+      description: "Default selected value or values",
     },
     disabled: {
       control: "boolean",
@@ -25,78 +25,58 @@ const meta: Meta<typeof ToggleGroup.Root> = {
 
 export default meta;
 
-type Story = StoryObj<typeof ToggleGroup.Root>;
+type Story = StoryObj<typeof ToggleGroup>;
 
 export const SingleSelect: Story = {
   args: {
-    type: "single",
-    defaultValue: "center",
+    defaultValue: ["center"],
   },
   render: (args) => (
-    <ToggleGroup.Root className={ToggleGroupStyle.ToggleGroup} {...args}>
-      <ToggleGroup.Label className={ToggleGroupStyle.Label}>
-        Text Alignment
-      </ToggleGroup.Label>
-      <ToggleGroup.List className={ToggleGroupStyle.List}>
-        <ToggleGroup.Item className={ToggleGroupStyle.Item} value="left">
-          Left
-        </ToggleGroup.Item>
-        <ToggleGroup.Item className={ToggleGroupStyle.Item} value="center">
-          Center
-        </ToggleGroup.Item>
-        <ToggleGroup.Item className={ToggleGroupStyle.Item} value="right">
-          Right
-        </ToggleGroup.Item>
-      </ToggleGroup.List>
-    </ToggleGroup.Root>
+    <ToggleGroup
+      className={ToggleGroupStyle.ToggleGroup}
+      aria-label="Text alignment"
+      {...args}
+    >
+      <Toggle className={ToggleStyle.Toggle} value="left">Left</Toggle>
+      <Toggle className={ToggleStyle.Toggle} value="center">Center</Toggle>
+      <Toggle className={ToggleStyle.Toggle} value="right">Right</Toggle>
+    </ToggleGroup>
   ),
 };
 
 export const MultipleSelect: Story = {
   args: {
-    type: "multiple",
+    multiple: true,
     defaultValue: ["bold"],
   },
   render: (args) => (
-    <ToggleGroup.Root className={ToggleGroupStyle.ToggleGroup} {...args}>
-      <ToggleGroup.Label className={ToggleGroupStyle.Label}>
-        Text Formatting
-      </ToggleGroup.Label>
-      <ToggleGroup.List className={ToggleGroupStyle.List}>
-        <ToggleGroup.Item className={ToggleGroupStyle.Item} value="bold">
-          Bold
-        </ToggleGroup.Item>
-        <ToggleGroup.Item className={ToggleGroupStyle.Item} value="italic">
-          Italic
-        </ToggleGroup.Item>
-        <ToggleGroup.Item className={ToggleGroupStyle.Item} value="underline">
-          Underline
-        </ToggleGroup.Item>
-      </ToggleGroup.List>
-    </ToggleGroup.Root>
+    <ToggleGroup
+      className={ToggleGroupStyle.ToggleGroup}
+      aria-label="Text formatting"
+      {...args}
+    >
+      <Toggle className={ToggleStyle.Toggle} value="bold">Bold</Toggle>
+      <Toggle className={ToggleStyle.Toggle} value="italic">Italic</Toggle>
+      <Toggle className={ToggleStyle.Toggle} value="underline">Underline</Toggle>
+    </ToggleGroup>
   ),
 };
 
 export const DisabledItems: Story = {
   args: {
-    type: "multiple",
+    multiple: true,
   },
-  render: () => (
-    <ToggleGroup.Root className={ToggleGroupStyle.ToggleGroup}>
-      <ToggleGroup.Label className={ToggleGroupStyle.Label}>
-        With Disabled Items
-      </ToggleGroup.Label>
-      <ToggleGroup.List className={ToggleGroupStyle.List}>
-        <ToggleGroup.Item className={ToggleGroupStyle.Item} value="option1">
-          Option 1
-        </ToggleGroup.Item>
-        <ToggleGroup.Item className={ToggleGroupStyle.Item} value="option2" disabled>
-          Disabled
-        </ToggleGroup.Item>
-        <ToggleGroup.Item className={ToggleGroupStyle.Item} value="option3">
-          Option 3
-        </ToggleGroup.Item>
-      </ToggleGroup.List>
-    </ToggleGroup.Root>
+  render: (args) => (
+    <ToggleGroup
+      className={ToggleGroupStyle.ToggleGroup}
+      aria-label="Options"
+      {...args}
+    >
+      <Toggle className={ToggleStyle.Toggle} value="option1">Option 1</Toggle>
+      <Toggle className={ToggleStyle.Toggle} value="option2" disabled>
+        Disabled
+      </Toggle>
+      <Toggle className={ToggleStyle.Toggle} value="option3">Option 3</Toggle>
+    </ToggleGroup>
   ),
 };

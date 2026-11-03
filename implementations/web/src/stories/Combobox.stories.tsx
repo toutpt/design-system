@@ -2,15 +2,13 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 import { Combobox } from "@base-ui/react/combobox";
 import { ComboboxStyle } from "@toutpt/lumen-baseui-css";
+import { InputStyle } from "@toutpt/lumen-baseui-css";
+import { ButtonStyle } from "@toutpt/lumen-baseui-css";
 
 const meta: Meta<typeof Combobox.Root> = {
   title: "Components/Combobox",
   component: Combobox.Root,
   argTypes: {
-    placeholder: {
-      control: "text",
-      description: "Input placeholder",
-    },
     disabled: {
       control: "boolean",
       description: "Whether the combobox is disabled",
@@ -41,27 +39,30 @@ const ComboboxExample = () => {
 
   return (
     <Combobox.Root 
-      className={ComboboxStyle.Combobox}
       value={value}
-      onChange={setValue}
+      onValueChange={setValue}
     >
       <Combobox.Input 
-        className={ComboboxStyle.Input}
+        className={InputStyle.Input}
         placeholder="Select a fruit..."
       />
-      <Combobox.Trigger className={ComboboxStyle.Trigger} />
+      <Combobox.Trigger className={ButtonStyle.Button} aria-label="Toggle options">
+        Options
+      </Combobox.Trigger>
       <Combobox.Positioner className={ComboboxStyle.Positioner}>
-        <Combobox.Content className={ComboboxStyle.Content}>
+        <Combobox.Popup className={ComboboxStyle.Popup}>
+          <Combobox.List className={ComboboxStyle.List}>
           {items.map((item) => (
-            <Combobox.Option 
+            <Combobox.Item
               key={item.value}
-              className={ComboboxStyle.Option}
+              className={ComboboxStyle.Row}
               value={item.value}
             >
               {item.label}
-            </Combobox.Option>
+            </Combobox.Item>
           ))}
-        </Combobox.Content>
+          </Combobox.List>
+        </Combobox.Popup>
       </Combobox.Positioner>
     </Combobox.Root>
   );
@@ -77,24 +78,28 @@ export const WithDefaultValue: Story = {
     defaultValue: "banana",
   },
   render: () => (
-    <Combobox.Root className={ComboboxStyle.Combobox} defaultValue="banana">
+    <Combobox.Root defaultValue="banana">
       <Combobox.Input 
-        className={ComboboxStyle.Input}
+        className={InputStyle.Input}
         placeholder="Select a fruit..."
       />
-      <Combobox.Trigger className={ComboboxStyle.Trigger} />
+      <Combobox.Trigger className={ButtonStyle.Button} aria-label="Toggle options">
+        Options
+      </Combobox.Trigger>
       <Combobox.Positioner className={ComboboxStyle.Positioner}>
-        <Combobox.Content className={ComboboxStyle.Content}>
+        <Combobox.Popup className={ComboboxStyle.Popup}>
+          <Combobox.List className={ComboboxStyle.List}>
           {items.map((item) => (
-            <Combobox.Option 
+            <Combobox.Item
               key={item.value}
-              className={ComboboxStyle.Option}
+              className={ComboboxStyle.Row}
               value={item.value}
             >
               {item.label}
-            </Combobox.Option>
+            </Combobox.Item>
           ))}
-        </Combobox.Content>
+          </Combobox.List>
+        </Combobox.Popup>
       </Combobox.Positioner>
     </Combobox.Root>
   ),
@@ -105,12 +110,14 @@ export const Disabled: Story = {
     disabled: true,
   },
   render: () => (
-    <Combobox.Root className={ComboboxStyle.Combobox} disabled>
+    <Combobox.Root disabled>
       <Combobox.Input 
-        className={ComboboxStyle.Input}
+        className={InputStyle.Input}
         placeholder="Disabled combobox"
       />
-      <Combobox.Trigger className={ComboboxStyle.Trigger} />
+      <Combobox.Trigger className={ButtonStyle.Button} aria-label="Toggle options">
+        Options
+      </Combobox.Trigger>
     </Combobox.Root>
   ),
 };

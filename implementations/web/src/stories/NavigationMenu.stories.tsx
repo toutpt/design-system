@@ -21,7 +21,7 @@ type Story = StoryObj<typeof NavigationMenu.Root>;
 export const Default: Story = {
   args: {},
   render: () => (
-    <NavigationMenu.Root className={NavigationMenuStyle.NavigationMenu}>
+    <NavigationMenu.Root className={NavigationMenuStyle.Root}>
       <NavigationMenu.List className={NavigationMenuStyle.List}>
         <NavigationMenu.Item className={NavigationMenuStyle.Item} value="home">
           <NavigationMenu.Link className={NavigationMenuStyle.Link} href="#">
@@ -44,7 +44,6 @@ export const Default: Story = {
           </NavigationMenu.Link>
         </NavigationMenu.Item>
       </NavigationMenu.List>
-      <NavigationMenu.Indicator className={NavigationMenuStyle.Indicator} />
     </NavigationMenu.Root>
   ),
 };
@@ -52,7 +51,7 @@ export const Default: Story = {
 export const WithDropdown: Story = {
   args: {},
   render: () => (
-    <NavigationMenu.Root className={NavigationMenuStyle.NavigationMenu}>
+    <NavigationMenu.Root className={NavigationMenuStyle.Root}>
       <NavigationMenu.List className={NavigationMenuStyle.List}>
         <NavigationMenu.Item className={NavigationMenuStyle.Item} value="home">
           <NavigationMenu.Link className={NavigationMenuStyle.Link} href="#">
@@ -91,7 +90,6 @@ export const WithDropdown: Story = {
           </NavigationMenu.Link>
         </NavigationMenu.Item>
       </NavigationMenu.List>
-      <NavigationMenu.Indicator className={NavigationMenuStyle.Indicator} />
     </NavigationMenu.Root>
   ),
 };

@@ -38,15 +38,14 @@ const DialogWithTrigger = () => {
         Open Dialog
       </Button>
       
-      <Dialog.Root 
-        className={DialogStyle.Dialog}
+      <Dialog.Root
         open={open}
         onOpenChange={setOpen}
         modal
       >
-        <Dialog.Backdrop className={DialogStyle.Backdrop} />
-        <Dialog.Positioner className={DialogStyle.Positioner}>
-          <Dialog.Content className={DialogStyle.Content}>
+        <Dialog.Portal>
+          <Dialog.Backdrop className={DialogStyle.Backdrop} />
+          <Dialog.Popup className={DialogStyle.Popup}>
             <Dialog.Title className={DialogStyle.Title}>
               Dialog Title
             </Dialog.Title>
@@ -69,13 +68,11 @@ const DialogWithTrigger = () => {
                 Confirm
               </Button>
             </div>
-            <Dialog.CloseTrigger asChild>
-              <Button className={ButtonStyle.Button} data-variant="quiet">
-                Close
-              </Button>
-            </Dialog.CloseTrigger>
-          </Dialog.Content>
-        </Dialog.Positioner>
+            <Dialog.Close className={ButtonStyle.Button} data-variant="quiet">
+              Close
+            </Dialog.Close>
+          </Dialog.Popup>
+        </Dialog.Portal>
       </Dialog.Root>
     </div>
   );
@@ -87,23 +84,21 @@ export const Default: Story = {
     modal: true,
   },
   render: (args) => (
-    <Dialog.Root className={DialogStyle.Dialog} {...args}>
-      <Dialog.Backdrop className={DialogStyle.Backdrop} />
-      <Dialog.Positioner className={DialogStyle.Positioner}>
-        <Dialog.Content className={DialogStyle.Content}>
+    <Dialog.Root {...args}>
+      <Dialog.Portal>
+        <Dialog.Backdrop className={DialogStyle.Backdrop} />
+        <Dialog.Popup className={DialogStyle.Popup}>
           <Dialog.Title className={DialogStyle.Title}>
             Sample Dialog
           </Dialog.Title>
           <Dialog.Description className={DialogStyle.Description}>
             This is a dialog with default settings.
           </Dialog.Description>
-          <Dialog.CloseTrigger asChild>
-            <Button className={ButtonStyle.Button} data-variant="primary">
-              Close
-            </Button>
-          </Dialog.CloseTrigger>
-        </Dialog.Content>
-      </Dialog.Positioner>
+          <Dialog.Close className={ButtonStyle.Button} data-variant="primary">
+            Close
+          </Dialog.Close>
+        </Dialog.Popup>
+      </Dialog.Portal>
     </Dialog.Root>
   ),
 };
@@ -119,23 +114,21 @@ export const NonModal: Story = {
     modal: false,
   },
   render: (args) => (
-    <Dialog.Root className={DialogStyle.Dialog} {...args}>
-      <Dialog.Backdrop className={DialogStyle.Backdrop} />
-      <Dialog.Positioner className={DialogStyle.Positioner}>
-        <Dialog.Content className={DialogStyle.Content}>
+    <Dialog.Root {...args}>
+      <Dialog.Portal>
+        <Dialog.Backdrop className={DialogStyle.Backdrop} />
+        <Dialog.Popup className={DialogStyle.Popup}>
           <Dialog.Title className={DialogStyle.Title}>
             Non-Modal Dialog
           </Dialog.Title>
           <Dialog.Description className={DialogStyle.Description}>
             This dialog is non-modal, so you can interact with the page behind it.
           </Dialog.Description>
-          <Dialog.CloseTrigger asChild>
-            <Button className={ButtonStyle.Button} data-variant="primary">
-              Close
-            </Button>
-          </Dialog.CloseTrigger>
-        </Dialog.Content>
-      </Dialog.Positioner>
+          <Dialog.Close className={ButtonStyle.Button} data-variant="primary">
+            Close
+          </Dialog.Close>
+        </Dialog.Popup>
+      </Dialog.Portal>
     </Dialog.Root>
   ),
 };

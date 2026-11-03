@@ -13,11 +13,6 @@ const meta: Meta<typeof Drawer.Root> = {
       control: "boolean",
       description: "Whether the drawer is open",
     },
-    placement: {
-      control: "select",
-      options: ["top", "bottom", "left", "right"],
-      description: "Drawer placement",
-    },
     modal: {
       control: "boolean",
       description: "Whether the drawer is modal",
@@ -43,16 +38,16 @@ const DrawerWithTrigger = () => {
         Open Drawer
       </Button>
       
-      <Drawer.Root 
-        className={DrawerStyle.Drawer}
+      <Drawer.Root
         open={open}
         onOpenChange={setOpen}
-        placement="right"
         modal
       >
-        <Drawer.Backdrop className={DrawerStyle.Backdrop} />
-        <Drawer.Positioner className={DrawerStyle.Positioner}>
-          <Drawer.Content className={DrawerStyle.Content}>
+        <Drawer.Portal>
+          <Drawer.Backdrop className={DrawerStyle.Backdrop} />
+          <Drawer.Viewport className={DrawerStyle.Viewport}>
+            <Drawer.Popup className={DrawerStyle.Popup}>
+              <Drawer.Content className={DrawerStyle.Content}>
             <Drawer.Title className={DrawerStyle.Title}>
               Drawer Title
             </Drawer.Title>
@@ -62,46 +57,48 @@ const DrawerWithTrigger = () => {
             <div style={{ padding: "1rem 0" }}>
               <p>Drawer content goes here.</p>
             </div>
-            <Drawer.CloseTrigger asChild>
-              <Button className={ButtonStyle.Button} data-variant="primary">
-                Close Drawer
-              </Button>
-            </Drawer.CloseTrigger>
-          </Drawer.Content>
-        </Drawer.Positioner>
+                <Drawer.Close className={ButtonStyle.Button} data-variant="primary">
+                  Close Drawer
+                </Drawer.Close>
+              </Drawer.Content>
+            </Drawer.Popup>
+          </Drawer.Viewport>
+        </Drawer.Portal>
       </Drawer.Root>
     </div>
   );
 };
 
-export const RightDrawer: Story = {
+export const Default: Story = {
   args: {},
   render: () => <DrawerWithTrigger />,
 };
 
-export const LeftDrawer: Story = {
+export const SwipeLeftToDismiss: Story = {
   args: {
     open: true,
-    placement: "left",
+    swipeDirection: "left",
   },
   render: (args) => (
-    <Drawer.Root className={DrawerStyle.Drawer} {...args}>
-      <Drawer.Backdrop className={DrawerStyle.Backdrop} />
-      <Drawer.Positioner className={DrawerStyle.Positioner}>
-        <Drawer.Content className={DrawerStyle.Content}>
+    <Drawer.Root {...args}>
+      <Drawer.Portal>
+        <Drawer.Backdrop className={DrawerStyle.Backdrop} />
+        <Drawer.Viewport className={DrawerStyle.Viewport}>
+          <Drawer.Popup className={DrawerStyle.Popup}>
+            <Drawer.Content className={DrawerStyle.Content}>
           <Drawer.Title className={DrawerStyle.Title}>
-            Left Drawer
+            Swipe left to dismiss
           </Drawer.Title>
           <Drawer.Description className={DrawerStyle.Description}>
-            This drawer opens from the left side.
+            This drawer opens from the bottom and can be dismissed by swiping left.
           </Drawer.Description>
-          <Drawer.CloseTrigger asChild>
-            <Button className={ButtonStyle.Button} data-variant="primary">
-              Close
-            </Button>
-          </Drawer.CloseTrigger>
-        </Drawer.Content>
-      </Drawer.Positioner>
+              <Drawer.Close className={ButtonStyle.Button} data-variant="primary">
+                Close
+              </Drawer.Close>
+            </Drawer.Content>
+          </Drawer.Popup>
+        </Drawer.Viewport>
+      </Drawer.Portal>
     </Drawer.Root>
   ),
 };
@@ -109,26 +106,27 @@ export const LeftDrawer: Story = {
 export const BottomDrawer: Story = {
   args: {
     open: true,
-    placement: "bottom",
   },
   render: (args) => (
-    <Drawer.Root className={DrawerStyle.Drawer} {...args}>
-      <Drawer.Backdrop className={DrawerStyle.Backdrop} />
-      <Drawer.Positioner className={DrawerStyle.Positioner}>
-        <Drawer.Content className={DrawerStyle.Content}>
+    <Drawer.Root {...args}>
+      <Drawer.Portal>
+        <Drawer.Backdrop className={DrawerStyle.Backdrop} />
+        <Drawer.Viewport className={DrawerStyle.Viewport}>
+          <Drawer.Popup className={DrawerStyle.Popup}>
+            <Drawer.Content className={DrawerStyle.Content}>
           <Drawer.Title className={DrawerStyle.Title}>
             Bottom Drawer
           </Drawer.Title>
           <Drawer.Description className={DrawerStyle.Description}>
             This drawer opens from the bottom.
           </Drawer.Description>
-          <Drawer.CloseTrigger asChild>
-            <Button className={ButtonStyle.Button} data-variant="primary">
-              Close
-            </Button>
-          </Drawer.CloseTrigger>
-        </Drawer.Content>
-      </Drawer.Positioner>
+              <Drawer.Close className={ButtonStyle.Button} data-variant="primary">
+                Close
+              </Drawer.Close>
+            </Drawer.Content>
+          </Drawer.Popup>
+        </Drawer.Viewport>
+      </Drawer.Portal>
     </Drawer.Root>
   ),
 };

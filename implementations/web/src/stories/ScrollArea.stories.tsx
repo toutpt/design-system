@@ -5,13 +5,6 @@ import { ScrollAreaStyle } from "@toutpt/lumen-baseui-css";
 const meta: Meta<typeof ScrollArea.Root> = {
   title: "Components/ScrollArea",
   component: ScrollArea.Root,
-  argTypes: {
-    type: {
-      control: "select",
-      options: ["auto", "always", "scroll", "hover"],
-      description: "Scrollbar visibility",
-    },
-  },
   tags: ["autodocs"],
 };
 
@@ -40,9 +33,7 @@ const WideContent = () => (
 );
 
 export const VerticalScroll: Story = {
-  args: {
-    type: "always",
-  },
+  args: {},
   render: (args) => (
     <div style={{ height: "400px", border: "1px solid var(--lumen-color-outline)" }}>
       <ScrollArea.Root className={ScrollAreaStyle.ScrollArea} {...args}>
@@ -61,9 +52,7 @@ export const VerticalScroll: Story = {
 };
 
 export const HorizontalScroll: Story = {
-  args: {
-    type: "always",
-  },
+  args: {},
   render: (args) => (
     <div style={{ width: "100%", border: "1px solid var(--lumen-color-outline)" }}>
       <ScrollArea.Root className={ScrollAreaStyle.ScrollArea} {...args}>
@@ -82,9 +71,7 @@ export const HorizontalScroll: Story = {
 };
 
 export const BothAxes: Story = {
-  args: {
-    type: "always",
-  },
+  args: {},
   render: (args) => (
     <div style={{ height: "300px", width: "100%", border: "1px solid var(--lumen-color-outline)" }}>
       <ScrollArea.Root className={ScrollAreaStyle.ScrollArea} {...args}>

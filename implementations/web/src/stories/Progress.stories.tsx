@@ -1,10 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react";
+import type { ComponentProps } from "react";
 import { Progress } from "@base-ui/react/progress";
 import { ProgressStyle } from "@toutpt/lumen-baseui-css";
 
-const meta: Meta<typeof Progress> = {
+const meta: Meta<typeof Progress.Root> = {
   title: "Components/Progress",
-  component: Progress,
+  component: Progress.Root,
   argTypes: {
     value: {
       control: "number",
@@ -17,27 +18,33 @@ const meta: Meta<typeof Progress> = {
       description: "Maximum progress value",
       min: 1,
     },
-    size: {
-      control: "select",
-      options: ["sm", "md", "lg"],
-      description: "Progress bar size",
-    },
   },
   tags: ["autodocs"],
 };
 
 export default meta;
 
-type Story = StoryObj<typeof Progress>;
+type Story = StoryObj<typeof Progress.Root>;
+
+const ProgressExample = ({
+  label,
+  ...props
+}: ComponentProps<typeof Progress.Root> & { label: string }) => (
+  <Progress.Root className={ProgressStyle.Progress} {...props}>
+    <Progress.Label className={ProgressStyle.Label}>{label}</Progress.Label>
+    <Progress.Track className={ProgressStyle.Track}>
+      <Progress.Indicator className={ProgressStyle.Indicator} />
+    </Progress.Track>
+    <Progress.Value className={ProgressStyle.Value} />
+  </Progress.Root>
+);
 
 export const Default: Story = {
   args: {
     value: 50,
     max: 100,
   },
-  render: (args) => (
-    <Progress className={ProgressStyle.Progress} {...args} />
-  ),
+  render: (args) => <ProgressExample {...args} label="Progress" />,
 };
 
 export const ZeroProgress: Story = {
@@ -45,9 +52,7 @@ export const ZeroProgress: Story = {
     value: 0,
     max: 100,
   },
-  render: (args) => (
-    <Progress className={ProgressStyle.Progress} {...args} />
-  ),
+  render: (args) => <ProgressExample {...args} label="Progress" />,
 };
 
 export const FullProgress: Story = {
@@ -55,9 +60,7 @@ export const FullProgress: Story = {
     value: 100,
     max: 100,
   },
-  render: (args) => (
-    <Progress className={ProgressStyle.Progress} {...args} />
-  ),
+  render: (args) => <ProgressExample {...args} label="Progress" />,
 };
 
 export const CustomMax: Story = {
@@ -65,31 +68,16 @@ export const CustomMax: Story = {
     value: 75,
     max: 200,
   },
-  render: (args) => (
-    <Progress className={ProgressStyle.Progress} {...args} />
-  ),
+  render: (args) => <ProgressExample {...args} label="Custom progress" />,
 };
 
 export const MultipleProgressBars: Story = {
-  args: {},
   render: () => (
     <div style={{ display: "flex", flexDirection: "column", gap: "1rem", width: "300px" }}>
-      <div>
-        <label style={{ display: "block", marginBottom: "0.5rem" }}>25%</label>
-        <Progress className={ProgressStyle.Progress} value={25} max={100} />
-      </div>
-      <div>
-        <label style={{ display: "block", marginBottom: "0.5rem" }}>50%</label>
-        <Progress className={ProgressStyle.Progress} value={50} max={100} />
-      </div>
-      <div>
-        <label style={{ display: "block", marginBottom: "0.5rem" }}>75%</label>
-        <Progress className={ProgressStyle.Progress} value={75} max={100} />
-      </div>
-      <div>
-        <label style={{ display: "block", marginBottom: "0.5rem" }}>100%</label>
-        <Progress className={ProgressStyle.Progress} value={100} max={100} />
-      </div>
+      <ProgressExample label="25%" value={25} max={100} />
+      <ProgressExample label="50%" value={50} max={100} />
+      <ProgressExample label="75%" value={75} max={100} />
+      <ProgressExample label="100%" value={100} max={100} />
     </div>
   ),
 };

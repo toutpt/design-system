@@ -12,10 +12,6 @@ const meta: Meta<typeof Fieldset.Root> = {
       control: "boolean",
       description: "Whether the fieldset is disabled",
     },
-    required: {
-      control: "boolean",
-      description: "Whether the fieldset is required",
-    },
   },
   tags: ["autodocs"],
 };
@@ -33,15 +29,21 @@ export const Default: Story = {
       </Fieldset.Legend>
       <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem", padding: "1rem 0" }}>
         <label style={{ fontSize: "0.875rem" }}>
-          <Checkbox className={CheckboxStyle.Checkbox} />
+          <Checkbox.Root className={CheckboxStyle.Checkbox}>
+            <Checkbox.Indicator className={CheckboxStyle.Indicator}>✓</Checkbox.Indicator>
+          </Checkbox.Root>
           &nbsp;Subscribe to newsletter
         </label>
         <label style={{ fontSize: "0.875rem" }}>
-          <Checkbox className={CheckboxStyle.Checkbox} />
+          <Checkbox.Root className={CheckboxStyle.Checkbox}>
+            <Checkbox.Indicator className={CheckboxStyle.Indicator}>✓</Checkbox.Indicator>
+          </Checkbox.Root>
           &nbsp;Receive notifications
         </label>
         <label style={{ fontSize: "0.875rem" }}>
-          <Checkbox className={CheckboxStyle.Checkbox} />
+          <Checkbox.Root className={CheckboxStyle.Checkbox}>
+            <Checkbox.Indicator className={CheckboxStyle.Indicator}>✓</Checkbox.Indicator>
+          </Checkbox.Root>
           &nbsp;Accept terms and conditions
         </label>
       </div>
@@ -60,11 +62,15 @@ export const Disabled: Story = {
       </Fieldset.Legend>
       <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem", padding: "1rem 0" }}>
         <label style={{ fontSize: "0.875rem", opacity: 0.5 }}>
-          <Checkbox className={CheckboxStyle.Checkbox} disabled />
+          <Checkbox.Root className={CheckboxStyle.Checkbox} disabled>
+            <Checkbox.Indicator className={CheckboxStyle.Indicator}>✓</Checkbox.Indicator>
+          </Checkbox.Root>
           &nbsp;Disabled option 1
         </label>
         <label style={{ fontSize: "0.875rem", opacity: 0.5 }}>
-          <Checkbox className={CheckboxStyle.Checkbox} disabled />
+          <Checkbox.Root className={CheckboxStyle.Checkbox} disabled>
+            <Checkbox.Indicator className={CheckboxStyle.Indicator}>✓</Checkbox.Indicator>
+          </Checkbox.Root>
           &nbsp;Disabled option 2
         </label>
       </div>
@@ -75,23 +81,27 @@ export const Disabled: Story = {
 export const WithError: Story = {
   args: {},
   render: () => (
-    <Fieldset.Root className={FieldsetStyle.Fieldset} invalid>
+    <Fieldset.Root className={FieldsetStyle.Fieldset}>
       <Fieldset.Legend className={FieldsetStyle.Legend}>
         Preferences
       </Fieldset.Legend>
       <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem", padding: "1rem 0" }}>
         <label style={{ fontSize: "0.875rem" }}>
-          <Checkbox className={CheckboxStyle.Checkbox} />
+          <Checkbox.Root className={CheckboxStyle.Checkbox}>
+            <Checkbox.Indicator className={CheckboxStyle.Indicator}>✓</Checkbox.Indicator>
+          </Checkbox.Root>
           &nbsp;Option A
         </label>
         <label style={{ fontSize: "0.875rem" }}>
-          <Checkbox className={CheckboxStyle.Checkbox} />
+          <Checkbox.Root className={CheckboxStyle.Checkbox}>
+            <Checkbox.Indicator className={CheckboxStyle.Indicator}>✓</Checkbox.Indicator>
+          </Checkbox.Root>
           &nbsp;Option B
         </label>
       </div>
-      <Fieldset.ErrorMessage className={FieldsetStyle.ErrorMessage}>
+      <p role="alert">
         Please select at least one option
-      </Fieldset.ErrorMessage>
+      </p>
     </Fieldset.Root>
   ),
 };

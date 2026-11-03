@@ -1,122 +1,63 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { OtpField } from "@base-ui/react/otp-field";
+import { OTPField } from "@base-ui/react/otp-field";
 import { OtpFieldStyle } from "@toutpt/lumen-baseui-css";
 
-const meta: Meta<typeof OtpField.Root> = {
+const meta: Meta = {
   title: "Components/OtpField",
-  component: OtpField.Root,
-  argTypes: {
-    length: {
-      control: "number",
-      description: "Number of OTP digits",
-      min: 1,
-      max: 10,
-    },
-    disabled: {
-      control: "boolean",
-      description: "Whether the field is disabled",
-    },
-    required: {
-      control: "boolean",
-      description: "Whether the field is required",
-    },
-  },
+  component: OTPField.Root,
   tags: ["autodocs"],
 };
 
 export default meta;
 
-type Story = StoryObj<typeof OtpField.Root>;
+type Story = StoryObj;
 
-export const Default: Story = {
-  args: {
-    length: 6,
-  },
-  render: (args) => (
-    <OtpField.Root className={OtpFieldStyle.OtpField} {...args}>
-      <OtpField.Label className={OtpFieldStyle.Label}>
-        Enter OTP Code
-      </OtpField.Label>
-      <OtpField.Group className={OtpFieldStyle.Group}>
-        {Array.from({ length: args.length || 6 }).map((_, i) => (
-          <OtpField.Slot 
-            key={i} 
-            className={OtpFieldStyle.Slot}
-            index={i}
+const OtpFieldExample = ({
+  length,
+  disabled,
+  error,
+}: {
+  length: number;
+  disabled?: boolean;
+  error?: boolean;
+}) => {
+  const id = `otp-${length}-${disabled ? "disabled" : error ? "error" : "default"}`;
+
+  return (
+    <div>
+      <label htmlFor={id}>Enter OTP Code</label>
+      <OTPField.Root
+        id={id}
+        length={length}
+        disabled={disabled}
+        className={OtpFieldStyle.OtpField}
+      >
+        {Array.from({ length }, (_, index) => (
+          <OTPField.Input
+            key={index}
+            className={OtpFieldStyle.Input}
+            aria-invalid={error || undefined}
+            aria-label={index === 0 ? undefined : `Character ${index + 1} of ${length}`}
           />
         ))}
-      </OtpField.Group>
-    </OtpField.Root>
-  ),
+      </OTPField.Root>
+      {error && <p role="alert">Invalid code. Please try again.</p>}
+    </div>
+  );
+};
+
+export const Default: Story = {
+  render: () => <OtpFieldExample length={6} />,
 };
 
 export const FourDigits: Story = {
-  args: {
-    length: 4,
-  },
-  render: (args) => (
-    <OtpField.Root className={OtpFieldStyle.OtpField} {...args}>
-      <OtpField.Label className={OtpFieldStyle.Label}>
-        4-Digit Code
-      </OtpField.Label>
-      <OtpField.Group className={OtpFieldStyle.Group}>
-        {Array.from({ length: args.length || 4 }).map((_, i) => (
-          <OtpField.Slot 
-            key={i} 
-            className={OtpFieldStyle.Slot}
-            index={i}
-          />
-        ))}
-      </OtpField.Group>
-    </OtpField.Root>
-  ),
+  render: () => <OtpFieldExample length={4} />,
 };
 
 export const Disabled: Story = {
-  args: {
-    length: 6,
-    disabled: true,
-  },
-  render: (args) => (
-    <OtpField.Root className={OtpFieldStyle.OtpField} {...args}>
-      <OtpField.Label className={OtpFieldStyle.Label}>
-        Disabled OTP
-      </OtpField.Label>
-      <OtpField.Group className={OtpFieldStyle.Group}>
-        {Array.from({ length: args.length || 6 }).map((_, i) => (
-          <OtpField.Slot 
-            key={i} 
-            className={OtpFieldStyle.Slot}
-            index={i}
-          />
-        ))}
-      </OtpField.Group>
-    </OtpField.Root>
-  ),
+  render: () => <OtpFieldExample length={6} disabled />,
 };
 
 export const WithError: Story = {
-  args: {
-    length: 6,
-    invalid: true,
-  },
-  render: (args) => (
-    <OtpField.Root className={OtpFieldStyle.OtpField} {...args}>
-      <OtpField.Label className={OtpFieldStyle.Label}>
-        Verification Code
-      </OtpField.Label>
-      <OtpField.Group className={OtpFieldStyle.Group}>
-        {Array.from({ length: args.length || 6 }).map((_, i) => (
-          <OtpField.Slot 
-            key={i} 
-            className={OtpFieldStyle.Slot}
-            index={i}
-          />
-        ))}
-      </OtpField.Group>
-      <OtpField.ErrorMessage className={OtpFieldStyle.ErrorMessage}>
-        Invalid code. Please try again.
-      </OtpField.ErrorMessage>
-    </OtpField.Root>
-  ),
+  render: () => <OtpFieldExample length={6} error />,
 };

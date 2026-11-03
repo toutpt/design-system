@@ -1,126 +1,86 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { useState } from "react";
 import { Toast } from "@base-ui/react/toast";
 import { ToastStyle } from "@toutpt/lumen-baseui-css";
 import { Button } from "@base-ui/react/button";
 import { ButtonStyle } from "@toutpt/lumen-baseui-css";
 
-const meta: Meta<typeof Toast.Root> = {
+const meta: Meta = {
   title: "Components/Toast",
-  component: Toast.Root,
-  argTypes: {
-    open: {
-      control: "boolean",
-      description: "Whether the toast is open",
-    },
-    duration: {
-      control: "number",
-      description: "Auto-close duration in ms",
-    },
-    placement: {
-      control: "select",
-      options: ["top-left", "top-right", "bottom-left", "bottom-right", "top-center", "bottom-center"],
-      description: "Toast placement",
-    },
-  },
+  component: Toast.Provider,
   tags: ["autodocs"],
 };
 
 export default meta;
 
-type Story = StoryObj<typeof Toast.Root>;
+type Story = StoryObj<typeof meta>;
 
-const ToastWithTrigger = () => {
-  const [open, setOpen] = useState(false);
+const ToastExample = ({
+  title,
+  description,
+}: {
+  title: string;
+  description: string;
+}) => {
+  const { add, toasts } = Toast.useToastManager();
 
   return (
-    <div>
-      <Button 
-        className={ButtonStyle.Button} 
+    <>
+      <Button
+        className={ButtonStyle.Button}
         data-variant="primary"
-        onClick={() => setOpen(true)}
+        onClick={() => add({ title, description })}
       >
         Show Toast
       </Button>
-      
-      <Toast.Root 
-        className={ToastStyle.Toast}
-        open={open}
-        onOpenChange={setOpen}
-        duration={5000}
-      >
-        <Toast.Positioner className={ToastStyle.Positioner}>
-          <Toast.Content className={ToastStyle.Content}>
-            <Toast.Title className={ToastStyle.Title}>
-              Success!
-            </Toast.Title>
-            <Toast.Description className={ToastStyle.Description}>
-              Your action has been completed successfully.
-            </Toast.Description>
-            <Toast.CloseTrigger asChild>
-              <Button className={ButtonStyle.Button} data-variant="quiet">
-                Dismiss
-              </Button>
-            </Toast.CloseTrigger>
-          </Toast.Content>
-        </Toast.Positioner>
-      </Toast.Root>
-    </div>
+      <Toast.Portal>
+        <Toast.Viewport className={ToastStyle.Viewport}>
+          {toasts.map((toast) => (
+            <Toast.Root
+              key={toast.id}
+              className={ToastStyle.Root}
+              toast={toast}
+            >
+              <Toast.Content className={ToastStyle.Content}>
+                <Toast.Title className={ToastStyle.Title}>
+                  {toast.title}
+                </Toast.Title>
+                {toast.description && (
+                  <Toast.Description className={ToastStyle.Description}>
+                    {toast.description}
+                  </Toast.Description>
+                )}
+                <Toast.Close className={ToastStyle.Close}>
+                  Dismiss
+                </Toast.Close>
+              </Toast.Content>
+            </Toast.Root>
+          ))}
+        </Toast.Viewport>
+      </Toast.Portal>
+    </>
   );
 };
 
+const ToastStory = (props: { title: string; description: string }) => (
+  <Toast.Provider>
+    <ToastExample {...props} />
+  </Toast.Provider>
+);
+
 export const Default: Story = {
-  args: {
-    open: true,
-  },
-  render: (args) => (
-    <Toast.Root className={ToastStyle.Toast} {...args}>
-      <Toast.Positioner className={ToastStyle.Positioner}>
-        <Toast.Content className={ToastStyle.Content}>
-          <Toast.Title className={ToastStyle.Title}>
-            Notification
-          </Toast.Title>
-          <Toast.Description className={ToastStyle.Description}>
-            This is a default toast notification.
-          </Toast.Description>
-          <Toast.CloseTrigger asChild>
-            <Button className={ButtonStyle.Button} data-variant="quiet">
-              Close
-            </Button>
-          </Toast.CloseTrigger>
-        </Toast.Content>
-      </Toast.Positioner>
-    </Toast.Root>
+  render: () => (
+    <ToastStory
+      title="Success!"
+      description="Your action has been completed successfully."
+    />
   ),
 };
 
-export const WithTrigger: Story = {
-  args: {},
-  render: () => <ToastWithTrigger />,
-};
-
-export const BottomRight: Story = {
-  args: {
-    open: true,
-    placement: "bottom-right",
-  },
-  render: (args) => (
-    <Toast.Root className={ToastStyle.Toast} {...args}>
-      <Toast.Positioner className={ToastStyle.Positioner}>
-        <Toast.Content className={ToastStyle.Content}>
-          <Toast.Title className={ToastStyle.Title}>
-            Bottom Right Toast
-          </Toast.Title>
-          <Toast.Description className={ToastStyle.Description}>
-            This toast appears in the bottom right corner.
-          </Toast.Description>
-          <Toast.CloseTrigger asChild>
-            <Button className={ButtonStyle.Button} data-variant="quiet">
-              Close
-            </Button>
-          </Toast.CloseTrigger>
-        </Toast.Content>
-      </Toast.Positioner>
-    </Toast.Root>
+export const WithDescription: Story = {
+  render: () => (
+    <ToastStory
+      title="Notification"
+      description="This toast demonstrates a notification with additional context."
+    />
   ),
 };

@@ -1,16 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 import { Autocomplete } from "@base-ui/react/autocomplete";
-import { AutocompleteStyle } from "@toutpt/lumen-baseui-css";
+import { ComboboxStyle } from "@toutpt/lumen-baseui-css";
+import { InputStyle } from "@toutpt/lumen-baseui-css";
 
 const meta: Meta<typeof Autocomplete.Root> = {
   title: "Components/Autocomplete",
   component: Autocomplete.Root,
   argTypes: {
-    placeholder: {
-      control: "text",
-      description: "Input placeholder",
-    },
     disabled: {
       control: "boolean",
       description: "Whether the autocomplete is disabled",
@@ -40,39 +37,31 @@ const items = [
 
 const AutocompleteExample = () => {
   const [value, setValue] = useState("");
-  const [suggestions, setSuggestions] = useState(items);
-
-  const handleChange = (newValue: string) => {
-    setValue(newValue);
-    if (newValue) {
-      setSuggestions(
-        items.filter((item) =>
-          item.label.toLowerCase().includes(newValue.toLowerCase())
-        )
-      );
-    } else {
-      setSuggestions(items);
-    }
-  };
 
   return (
-    <Autocomplete.Root className={AutocompleteStyle.Autocomplete} value={value} onChange={handleChange}>
-      <Autocomplete.Input 
-        className={AutocompleteStyle.Input}
+    <Autocomplete.Root
+      items={items.map((item) => item.label)}
+      value={value}
+      onValueChange={setValue}
+    >
+      <Autocomplete.Input
+        className={InputStyle.Input}
         placeholder="Search fruits..."
       />
-      <Autocomplete.Positioner className={AutocompleteStyle.Positioner}>
-        <Autocomplete.Content className={AutocompleteStyle.Content}>
-          {suggestions.map((item) => (
+      <Autocomplete.Positioner className={ComboboxStyle.Positioner}>
+        <Autocomplete.Popup className={ComboboxStyle.Popup}>
+          <Autocomplete.List className={ComboboxStyle.List}>
+          {items.map((item) => (
             <Autocomplete.Item 
               key={item.value}
-              className={AutocompleteStyle.Item}
+              className={ComboboxStyle.Row}
               value={item.label}
             >
               {item.label}
             </Autocomplete.Item>
           ))}
-        </Autocomplete.Content>
+          </Autocomplete.List>
+        </Autocomplete.Popup>
       </Autocomplete.Positioner>
     </Autocomplete.Root>
   );
@@ -85,26 +74,31 @@ export const Default: Story = {
 
 export const WithDefaultValue: Story = {
   args: {
-    defaultValue: "apple",
+    defaultValue: "Apple",
   },
   render: () => (
-    <Autocomplete.Root className={AutocompleteStyle.Autocomplete} defaultValue="apple">
-      <Autocomplete.Input 
-        className={AutocompleteStyle.Input}
+    <Autocomplete.Root
+      items={items.map((item) => item.label)}
+      defaultValue="Apple"
+    >
+      <Autocomplete.Input
+        className={InputStyle.Input}
         placeholder="Search fruits..."
       />
-      <Autocomplete.Positioner className={AutocompleteStyle.Positioner}>
-        <Autocomplete.Content className={AutocompleteStyle.Content}>
+      <Autocomplete.Positioner className={ComboboxStyle.Positioner}>
+        <Autocomplete.Popup className={ComboboxStyle.Popup}>
+          <Autocomplete.List className={ComboboxStyle.List}>
           {items.map((item) => (
             <Autocomplete.Item 
               key={item.value}
-              className={AutocompleteStyle.Item}
+              className={ComboboxStyle.Row}
               value={item.label}
             >
               {item.label}
             </Autocomplete.Item>
           ))}
-        </Autocomplete.Content>
+          </Autocomplete.List>
+        </Autocomplete.Popup>
       </Autocomplete.Positioner>
     </Autocomplete.Root>
   ),
@@ -115,9 +109,9 @@ export const Disabled: Story = {
     disabled: true,
   },
   render: () => (
-    <Autocomplete.Root className={AutocompleteStyle.Autocomplete} disabled>
-      <Autocomplete.Input 
-        className={AutocompleteStyle.Input}
+    <Autocomplete.Root items={items.map((item) => item.label)} disabled>
+      <Autocomplete.Input
+        className={InputStyle.Input}
         placeholder="Disabled autocomplete"
       />
     </Autocomplete.Root>

@@ -1,7 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 import { Menu } from "@base-ui/react/menu";
+import { ContextMenu as ContextMenuPrimitive } from "@base-ui/react/context-menu";
 import { MenuStyle } from "@toutpt/lumen-baseui-css";
+import { ContextMenuStyle } from "@toutpt/lumen-baseui-css";
+import { SeparatorStyle } from "@toutpt/lumen-baseui-css";
 import { Button } from "@base-ui/react/button";
 import { ButtonStyle } from "@toutpt/lumen-baseui-css";
 
@@ -12,11 +15,6 @@ const meta: Meta<typeof Menu.Root> = {
     open: {
       control: "boolean",
       description: "Whether the menu is open",
-    },
-    placement: {
-      control: "select",
-      options: ["bottom", "top", "left", "right"],
-      description: "Menu placement",
     },
   },
   tags: ["autodocs"],
@@ -31,33 +29,29 @@ const MenuWithTrigger = () => {
 
   return (
     <div>
-      <Menu.Root 
-        className={MenuStyle.Menu}
+      <Menu.Root
         open={open}
         onOpenChange={setOpen}
-        placement="bottom"
       >
-        <Menu.Trigger asChild>
-          <Button className={ButtonStyle.Button} data-variant="secondary">
-            Open Menu
-          </Button>
+        <Menu.Trigger className={ButtonStyle.Button} data-variant="secondary">
+          Open Menu
         </Menu.Trigger>
-        <Menu.Positioner className={MenuStyle.Positioner}>
-          <Menu.Content className={MenuStyle.Content}>
+        <Menu.Positioner className={MenuStyle.Positioner} side="bottom">
+          <Menu.Popup className={MenuStyle.Popup}>
             <Menu.Item className={MenuStyle.Item} key="new">
               New File
             </Menu.Item>
             <Menu.Item className={MenuStyle.Item} key="open">
               Open
             </Menu.Item>
-            <Menu.Separator className={MenuStyle.Separator} />
+            <Menu.Separator className={SeparatorStyle.Separator} />
             <Menu.Item className={MenuStyle.Item} key="save">
               Save
             </Menu.Item>
             <Menu.Item className={MenuStyle.Item} key="exit" disabled>
               Exit (disabled)
             </Menu.Item>
-          </Menu.Content>
+          </Menu.Popup>
         </Menu.Positioner>
       </Menu.Root>
     </div>
@@ -73,14 +67,12 @@ export const WithIcons: Story = {
   args: {},
   render: () => (
     <div>
-      <Menu.Root className={MenuStyle.Menu} placement="bottom">
-        <Menu.Trigger asChild>
-          <Button className={ButtonStyle.Button} data-variant="secondary">
-            Menu with Items
-          </Button>
+      <Menu.Root>
+        <Menu.Trigger className={ButtonStyle.Button} data-variant="secondary">
+          Menu with Items
         </Menu.Trigger>
-        <Menu.Positioner className={MenuStyle.Positioner}>
-          <Menu.Content className={MenuStyle.Content}>
+        <Menu.Positioner className={MenuStyle.Positioner} side="bottom">
+          <Menu.Popup className={MenuStyle.Popup}>
             <Menu.Item className={MenuStyle.Item} key="cut">
               Cut
             </Menu.Item>
@@ -90,11 +82,11 @@ export const WithIcons: Story = {
             <Menu.Item className={MenuStyle.Item} key="paste">
               Paste
             </Menu.Item>
-            <Menu.Separator className={MenuStyle.Separator} />
+            <Menu.Separator className={SeparatorStyle.Separator} />
             <Menu.Item className={MenuStyle.Item} key="delete" data-destructive>
               Delete
             </Menu.Item>
-          </Menu.Content>
+          </Menu.Popup>
         </Menu.Positioner>
       </Menu.Root>
     </div>
@@ -106,27 +98,27 @@ export const ContextMenu: Story = {
   render: () => (
     <div style={{ padding: "2rem", border: "1px dashed #ccc", position: "relative" }}>
       <p>Right-click in this area to see the context menu</p>
-      <Menu.Root className={MenuStyle.Menu} modal={false}>
-        <Menu.ContextTrigger className={MenuStyle.ContextTrigger}>
+      <ContextMenuPrimitive.Root>
+        <ContextMenuPrimitive.Trigger className={ContextMenuStyle.Trigger}>
           <div style={{ width: "100%", height: "100px", background: "var(--lumen-color-surface-container)" }}>
             Context Menu Area
           </div>
-        </Menu.ContextTrigger>
-        <Menu.Positioner className={MenuStyle.Positioner}>
-          <Menu.Content className={MenuStyle.Content}>
-            <Menu.Item className={MenuStyle.Item} key="copy">
+        </ContextMenuPrimitive.Trigger>
+        <ContextMenuPrimitive.Positioner className={MenuStyle.Positioner}>
+          <ContextMenuPrimitive.Popup className={MenuStyle.Popup}>
+            <ContextMenuPrimitive.Item className={MenuStyle.Item} key="copy">
               Copy
-            </Menu.Item>
-            <Menu.Item className={MenuStyle.Item} key="paste">
+            </ContextMenuPrimitive.Item>
+            <ContextMenuPrimitive.Item className={MenuStyle.Item} key="paste">
               Paste
-            </Menu.Item>
-            <Menu.Separator className={MenuStyle.Separator} />
-            <Menu.Item className={MenuStyle.Item} key="properties">
+            </ContextMenuPrimitive.Item>
+            <ContextMenuPrimitive.Separator className={SeparatorStyle.Separator} />
+            <ContextMenuPrimitive.Item className={MenuStyle.Item} key="properties">
               Properties
-            </Menu.Item>
-          </Menu.Content>
-        </Menu.Positioner>
-      </Menu.Root>
+            </ContextMenuPrimitive.Item>
+          </ContextMenuPrimitive.Popup>
+        </ContextMenuPrimitive.Positioner>
+      </ContextMenuPrimitive.Root>
     </div>
   ),
 };

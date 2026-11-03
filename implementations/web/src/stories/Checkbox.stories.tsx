@@ -1,10 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react";
+import type { ComponentProps } from "react";
 import { Checkbox } from "@base-ui/react/checkbox";
 import { CheckboxStyle } from "@toutpt/lumen-baseui-css";
 
-const meta: Meta<typeof Checkbox> = {
+const meta: Meta<typeof Checkbox.Root> = {
   title: "Components/Checkbox",
-  component: Checkbox,
+  component: Checkbox.Root,
   argTypes: {
     defaultChecked: {
       control: "boolean",
@@ -24,72 +25,60 @@ const meta: Meta<typeof Checkbox> = {
 
 export default meta;
 
-type Story = StoryObj<typeof Checkbox>;
+type Story = StoryObj<typeof Checkbox.Root>;
+
+const CheckboxExample = ({
+  label,
+  ...props
+}: ComponentProps<typeof Checkbox.Root> & { label: string }) => (
+  <label>
+    <Checkbox.Root className={CheckboxStyle.Checkbox} {...props}>
+      <Checkbox.Indicator className={CheckboxStyle.Indicator}>✓</Checkbox.Indicator>
+    </Checkbox.Root>
+    {label}
+  </label>
+);
 
 export const Default: Story = {
-  args: {
-    children: "Checkbox label",
-  },
-  render: (args) => (
-    <Checkbox className={CheckboxStyle.Checkbox} {...args} />
-  ),
+  render: (args) => <CheckboxExample {...args} label="Checkbox label" />,
 };
 
 export const Checked: Story = {
   args: {
-    children: "Checked checkbox",
     defaultChecked: true,
   },
-  render: (args) => (
-    <Checkbox className={CheckboxStyle.Checkbox} {...args} />
-  ),
+  render: (args) => <CheckboxExample {...args} label="Checked checkbox" />,
 };
 
 export const Disabled: Story = {
   args: {
-    children: "Disabled checkbox",
     disabled: true,
   },
-  render: (args) => (
-    <Checkbox className={CheckboxStyle.Checkbox} {...args} />
-  ),
+  render: (args) => <CheckboxExample {...args} label="Disabled checkbox" />,
 };
 
 export const DisabledChecked: Story = {
   args: {
-    children: "Disabled checked checkbox",
     defaultChecked: true,
     disabled: true,
   },
-  render: (args) => (
-    <Checkbox className={CheckboxStyle.Checkbox} {...args} />
-  ),
+  render: (args) => <CheckboxExample {...args} label="Disabled checked checkbox" />,
 };
 
 export const Required: Story = {
   args: {
-    children: "Required checkbox",
     required: true,
   },
-  render: (args) => (
-    <Checkbox className={CheckboxStyle.Checkbox} {...args} />
-  ),
+  render: (args) => <CheckboxExample {...args} label="Required checkbox" />,
 };
 
 export const MultipleCheckboxes: Story = {
-  args: {},
   render: () => (
     <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
-      <Checkbox className={CheckboxStyle.Checkbox}>Option 1</Checkbox>
-      <Checkbox className={CheckboxStyle.Checkbox} defaultChecked>
-        Option 2 (checked)
-      </Checkbox>
-      <Checkbox className={CheckboxStyle.Checkbox} disabled>
-        Option 3 (disabled)
-      </Checkbox>
-      <Checkbox className={CheckboxStyle.Checkbox} disabled defaultChecked>
-        Option 4 (disabled checked)
-      </Checkbox>
+      <CheckboxExample label="Option 1" />
+      <CheckboxExample label="Option 2 (checked)" defaultChecked />
+      <CheckboxExample label="Option 3 (disabled)" disabled />
+      <CheckboxExample label="Option 4 (disabled checked)" disabled defaultChecked />
     </div>
   ),
 };

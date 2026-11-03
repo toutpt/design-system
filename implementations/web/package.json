@@ -11,19 +11,18 @@
     },
     "devDependencies": {
         "@base-ui/react": "^1.9.0",
-        "@storybook/addon-essentials": "^8.3.5",
-        "@storybook/addon-interactions": "^8.3.5",
-        "@storybook/addon-links": "^8.3.5",
-        "@storybook/blocks": "^8.3.5",
-        "@storybook/react": "^8.3.5",
-        "@storybook/react-vite": "^8.3.5",
+        "@storybook/react": "^10.6.5",
+        "@storybook/react-vite": "^10.6.5",
         "@storybook/testing-library": "^0.2.2",
         "@toutpt/lumen-baseui-css": "workspace:^",
         "@toutpt/lumen-web-themes": "workspace:^",
-        "@vitejs/plugin-react": "^6.2.1",
+        "@types/react": "^19.0.0",
+        "@types/react-dom": "^19.0.0",
+        "@vitejs/plugin-react": "^4.2.1",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
-        "storybook": "^8.3.5",
-        "vite": "^8.3.5"
+        "storybook": "^10.6.5",
+        "typescript": "^5.3.3",
+        "vite": "^5.0.10"
     }
 }

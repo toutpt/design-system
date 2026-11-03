@@ -1,14 +1,15 @@
 import type { Meta, StoryObj } from "@storybook/react";
+import { Checkbox } from "@base-ui/react/checkbox";
 import { CheckboxGroup } from "@base-ui/react/checkbox-group";
-import { CheckboxGroupStyle } from "@toutpt/lumen-baseui-css";
+import { CheckboxGroupStyle, CheckboxStyle } from "@toutpt/lumen-baseui-css";
 
-const meta: Meta<typeof CheckboxGroup.Root> = {
+const meta: Meta<typeof CheckboxGroup> = {
   title: "Components/CheckboxGroup",
-  component: CheckboxGroup.Root,
+  component: CheckboxGroup,
   argTypes: {
     defaultValue: {
-      control: "text",
-      description: "Default selected values (comma-separated)",
+      control: "object",
+      description: "Default selected values",
     },
     disabled: {
       control: "boolean",
@@ -20,36 +21,39 @@ const meta: Meta<typeof CheckboxGroup.Root> = {
 
 export default meta;
 
-type Story = StoryObj<typeof CheckboxGroup.Root>;
+type Story = StoryObj<typeof CheckboxGroup>;
+
+const Option = ({
+  value,
+  children,
+  disabled,
+}: {
+  value: string;
+  children: string;
+  disabled?: boolean;
+}) => (
+  <label>
+    <Checkbox.Root
+      className={CheckboxStyle.Checkbox}
+      value={value}
+      disabled={disabled}
+    >
+      <Checkbox.Indicator className={CheckboxStyle.Indicator}>✓</Checkbox.Indicator>
+    </Checkbox.Root>
+    {children}
+  </label>
+);
 
 export const Default: Story = {
-  args: {},
   render: () => (
-    <CheckboxGroup.Root className={CheckboxGroupStyle.CheckboxGroup}>
-      <CheckboxGroup.Label className={CheckboxGroupStyle.Label}>
-        Select your interests
-      </CheckboxGroup.Label>
-      <CheckboxGroup.List className={CheckboxGroupStyle.List}>
-        <CheckboxGroup.Item className={CheckboxGroupStyle.Item} value="sports">
-          <CheckboxGroup.Checkbox className={CheckboxGroupStyle.Checkbox} />
-          <CheckboxGroup.Label className={CheckboxGroupStyle.Label}>
-            Sports
-          </CheckboxGroup.Label>
-        </CheckboxGroup.Item>
-        <CheckboxGroup.Item className={CheckboxGroupStyle.Item} value="music">
-          <CheckboxGroup.Checkbox className={CheckboxGroupStyle.Checkbox} />
-          <CheckboxGroup.Label className={CheckboxGroupStyle.Label}>
-            Music
-          </CheckboxGroup.Label>
-        </CheckboxGroup.Item>
-        <CheckboxGroup.Item className={CheckboxGroupStyle.Item} value="technology">
-          <CheckboxGroup.Checkbox className={CheckboxGroupStyle.Checkbox} />
-          <CheckboxGroup.Label className={CheckboxGroupStyle.Label}>
-            Technology
-          </CheckboxGroup.Label>
-        </CheckboxGroup.Item>
-      </CheckboxGroup.List>
-    </CheckboxGroup.Root>
+    <CheckboxGroup
+      className={CheckboxGroupStyle.CheckboxGroup}
+      aria-label="Select your interests"
+    >
+      <Option value="sports">Sports</Option>
+      <Option value="music">Music</Option>
+      <Option value="technology">Technology</Option>
+    </CheckboxGroup>
   ),
 };
 
@@ -58,64 +62,28 @@ export const WithDefaultValue: Story = {
     defaultValue: ["sports", "technology"],
   },
   render: (args) => (
-    <CheckboxGroup.Root className={CheckboxGroupStyle.CheckboxGroup} {...args}>
-      <CheckboxGroup.Label className={CheckboxGroupStyle.Label}>
-        Select your interests
-      </CheckboxGroup.Label>
-      <CheckboxGroup.List className={CheckboxGroupStyle.List}>
-        <CheckboxGroup.Item className={CheckboxGroupStyle.Item} value="sports">
-          <CheckboxGroup.Checkbox className={CheckboxGroupStyle.Checkbox} />
-          <CheckboxGroup.Label className={CheckboxGroupStyle.Label}>
-            Sports
-          </CheckboxGroup.Label>
-        </CheckboxGroup.Item>
-        <CheckboxGroup.Item className={CheckboxGroupStyle.Item} value="music">
-          <CheckboxGroup.Checkbox className={CheckboxGroupStyle.Checkbox} />
-          <CheckboxGroup.Label className={CheckboxGroupStyle.Label}>
-            Music
-          </CheckboxGroup.Label>
-        </CheckboxGroup.Item>
-        <CheckboxGroup.Item className={CheckboxGroupStyle.Item} value="technology">
-          <CheckboxGroup.Checkbox className={CheckboxGroupStyle.Checkbox} />
-          <CheckboxGroup.Label className={CheckboxGroupStyle.Label}>
-            Technology
-          </CheckboxGroup.Label>
-        </CheckboxGroup.Item>
-      </CheckboxGroup.List>
-    </CheckboxGroup.Root>
+    <CheckboxGroup
+      className={CheckboxGroupStyle.CheckboxGroup}
+      aria-label="Select your interests"
+      {...args}
+    >
+      <Option value="sports">Sports</Option>
+      <Option value="music">Music</Option>
+      <Option value="technology">Technology</Option>
+    </CheckboxGroup>
   ),
 };
 
 export const Horizontal: Story = {
-  args: {},
   render: () => (
-    <CheckboxGroup.Root className={CheckboxGroupStyle.CheckboxGroup}>
-      <CheckboxGroup.Label className={CheckboxGroupStyle.Label}>
-        Horizontal checkboxes
-      </CheckboxGroup.Label>
-      <CheckboxGroup.List 
-        className={CheckboxGroupStyle.List}
-        style={{ display: "flex", gap: "1rem", flexDirection: "row" }}
-      >
-        <CheckboxGroup.Item className={CheckboxGroupStyle.Item} value="option1">
-          <CheckboxGroup.Checkbox className={CheckboxGroupStyle.Checkbox} />
-          <CheckboxGroup.Label className={CheckboxGroupStyle.Label}>
-            Option 1
-          </CheckboxGroup.Label>
-        </CheckboxGroup.Item>
-        <CheckboxGroup.Item className={CheckboxGroupStyle.Item} value="option2">
-          <CheckboxGroup.Checkbox className={CheckboxGroupStyle.Checkbox} />
-          <CheckboxGroup.Label className={CheckboxGroupStyle.Label}>
-            Option 2
-          </CheckboxGroup.Label>
-        </CheckboxGroup.Item>
-        <CheckboxGroup.Item className={CheckboxGroupStyle.Item} value="option3">
-          <CheckboxGroup.Checkbox className={CheckboxGroupStyle.Checkbox} />
-          <CheckboxGroup.Label className={CheckboxGroupStyle.Label}>
-            Option 3
-          </CheckboxGroup.Label>
-        </CheckboxGroup.Item>
-      </CheckboxGroup.List>
-    </CheckboxGroup.Root>
+    <CheckboxGroup
+      className={CheckboxGroupStyle.CheckboxGroup}
+      aria-label="Select options"
+      style={{ display: "flex", gap: "1rem", flexDirection: "row" }}
+    >
+      <Option value="option1">Option 1</Option>
+      <Option value="option2">Option 2</Option>
+      <Option value="option3">Option 3</Option>
+    </CheckboxGroup>
   ),
 };

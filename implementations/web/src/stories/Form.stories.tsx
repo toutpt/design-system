@@ -8,9 +8,9 @@ import { ButtonStyle } from "@toutpt/lumen-baseui-css";
 import { Field } from "@base-ui/react/field";
 import { FieldStyle } from "@toutpt/lumen-baseui-css";
 
-const meta: Meta<typeof Form.Root> = {
+const meta: Meta<typeof Form> = {
   title: "Components/Form",
-  component: Form.Root,
+  component: Form,
   argTypes: {
     onSubmit: {
       action: "submitted",
@@ -22,10 +22,10 @@ const meta: Meta<typeof Form.Root> = {
 
 export default meta;
 
-type Story = StoryObj<typeof Form.Root>;
+type Story = StoryObj<typeof Form>;
 
 const SampleForm = () => (
-  <Form.Root 
+  <Form
     className={FormStyle.Form}
     onSubmit={(e) => {
       e.preventDefault();
@@ -35,23 +35,23 @@ const SampleForm = () => (
     <Field.Root className={FieldStyle.Field}>
       <Field.Label className={FieldStyle.Label}>Name</Field.Label>
       <Input className={InputStyle.Input} placeholder="Enter your name" />
-      <Field.ErrorMessage className={FieldStyle.ErrorMessage}>
+      <Field.Error className={FieldStyle.Error}>
         Please enter your name
-      </Field.ErrorMessage>
+      </Field.Error>
     </Field.Root>
     
     <Field.Root className={FieldStyle.Field}>
       <Field.Label className={FieldStyle.Label}>Email</Field.Label>
       <Input className={InputStyle.Input} type="email" placeholder="Enter your email" />
-      <Field.ErrorMessage className={FieldStyle.ErrorMessage}>
+      <Field.Error className={FieldStyle.Error}>
         Please enter a valid email
-      </Field.ErrorMessage>
+      </Field.Error>
     </Field.Root>
     
     <Button className={ButtonStyle.Button} data-variant="primary" type="submit">
       Submit
     </Button>
-  </Form.Root>
+  </Form>
 );
 
 export const Default: Story = {
@@ -67,7 +67,7 @@ export const WithValidation: Story = {
   args: {},
   render: () => (
     <div style={{ maxWidth: "400px" }}>
-      <Form.Root 
+      <Form
         className={FormStyle.Form}
         onSubmit={(e) => {
           e.preventDefault();
@@ -77,9 +77,9 @@ export const WithValidation: Story = {
         <Field.Root className={FieldStyle.Field} invalid>
           <Field.Label className={FieldStyle.Label}>Required Field</Field.Label>
           <Input className={InputStyle.Input} placeholder="This field is required" />
-          <Field.ErrorMessage className={FieldStyle.ErrorMessage}>
+          <Field.Error className={FieldStyle.Error}>
             This field is required
-          </Field.ErrorMessage>
+          </Field.Error>
         </Field.Root>
         
         <Field.Root className={FieldStyle.Field}>
@@ -90,7 +90,7 @@ export const WithValidation: Story = {
         <Button className={ButtonStyle.Button} data-variant="primary" type="submit">
           Submit
         </Button>
-      </Form.Root>
+      </Form>
     </div>
   ),
 };

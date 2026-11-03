@@ -6,7 +6,7 @@ const meta: Meta<typeof Accordion.Root> = {
   title: "Components/Accordion",
   component: Accordion.Root,
   argTypes: {
-    allowMultiple: {
+    multiple: {
       control: "boolean",
       description: "Allow multiple items to be open",
     },
@@ -30,25 +30,25 @@ export const Default: Story = {
         <Accordion.Trigger className={AccordionStyle.Trigger}>
           Section 1
         </Accordion.Trigger>
-        <Accordion.Content className={AccordionStyle.Content}>
+        <Accordion.Panel className={AccordionStyle.Panel}>
           Content for section 1
-        </Accordion.Content>
+        </Accordion.Panel>
       </Accordion.Item>
       <Accordion.Item className={AccordionStyle.Item} value="item2">
         <Accordion.Trigger className={AccordionStyle.Trigger}>
           Section 2
         </Accordion.Trigger>
-        <Accordion.Content className={AccordionStyle.Content}>
+        <Accordion.Panel className={AccordionStyle.Panel}>
           Content for section 2
-        </Accordion.Content>
+        </Accordion.Panel>
       </Accordion.Item>
       <Accordion.Item className={AccordionStyle.Item} value="item3">
         <Accordion.Trigger className={AccordionStyle.Trigger}>
           Section 3
         </Accordion.Trigger>
-        <Accordion.Content className={AccordionStyle.Content}>
+        <Accordion.Panel className={AccordionStyle.Panel}>
           Content for section 3
-        </Accordion.Content>
+        </Accordion.Panel>
       </Accordion.Item>
     </Accordion.Root>
   ),
@@ -56,7 +56,7 @@ export const Default: Story = {
 
 export const MultipleOpen: Story = {
   args: {
-    allowMultiple: true,
+    multiple: true,
   },
   render: (args) => (
     <Accordion.Root className={AccordionStyle.Accordion} {...args}>
@@ -64,25 +64,25 @@ export const MultipleOpen: Story = {
         <Accordion.Trigger className={AccordionStyle.Trigger}>
           Can open multiple
         </Accordion.Trigger>
-        <Accordion.Content className={AccordionStyle.Content}>
+        <Accordion.Panel className={AccordionStyle.Panel}>
           Content for section 1
-        </Accordion.Content>
+        </Accordion.Panel>
       </Accordion.Item>
       <Accordion.Item className={AccordionStyle.Item} value="item2">
         <Accordion.Trigger className={AccordionStyle.Trigger}>
           Section 2
         </Accordion.Trigger>
-        <Accordion.Content className={AccordionStyle.Content}>
+        <Accordion.Panel className={AccordionStyle.Panel}>
           Content for section 2
-        </Accordion.Content>
+        </Accordion.Panel>
       </Accordion.Item>
       <Accordion.Item className={AccordionStyle.Item} value="item3">
         <Accordion.Trigger className={AccordionStyle.Trigger}>
           Section 3
         </Accordion.Trigger>
-        <Accordion.Content className={AccordionStyle.Content}>
+        <Accordion.Panel className={AccordionStyle.Panel}>
           Content for section 3
-        </Accordion.Content>
+        </Accordion.Panel>
       </Accordion.Item>
     </Accordion.Root>
   ),
@@ -90,7 +90,7 @@ export const MultipleOpen: Story = {
 
 export const WithDefaultOpen: Story = {
   args: {
-    defaultValue: "item2",
+    defaultValue: ["item2"],
   },
   render: (args) => (
     <Accordion.Root className={AccordionStyle.Accordion} {...args}>
@@ -98,25 +98,25 @@ export const WithDefaultOpen: Story = {
         <Accordion.Trigger className={AccordionStyle.Trigger}>
           Section 1
         </Accordion.Trigger>
-        <Accordion.Content className={AccordionStyle.Content}>
+        <Accordion.Panel className={AccordionStyle.Panel}>
           Content for section 1
-        </Accordion.Content>
+        </Accordion.Panel>
       </Accordion.Item>
       <Accordion.Item className={AccordionStyle.Item} value="item2">
         <Accordion.Trigger className={AccordionStyle.Trigger}>
           Section 2 (opens by default)
         </Accordion.Trigger>
-        <Accordion.Content className={AccordionStyle.Content}>
+        <Accordion.Panel className={AccordionStyle.Panel}>
           Content for section 2
-        </Accordion.Content>
+        </Accordion.Panel>
       </Accordion.Item>
       <Accordion.Item className={AccordionStyle.Item} value="item3">
         <Accordion.Trigger className={AccordionStyle.Trigger}>
           Section 3
         </Accordion.Trigger>
-        <Accordion.Content className={AccordionStyle.Content}>
+        <Accordion.Panel className={AccordionStyle.Panel}>
           Content for section 3
-        </Accordion.Content>
+        </Accordion.Panel>
       </Accordion.Item>
     </Accordion.Root>
   ),

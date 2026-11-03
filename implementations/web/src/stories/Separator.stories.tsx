@@ -11,11 +11,6 @@ const meta: Meta<typeof Separator> = {
       options: ["horizontal", "vertical"],
       description: "Separator orientation",
     },
-    size: {
-      control: "select",
-      options: ["1", "2", "3", "4"],
-      description: "Separator thickness",
-    },
   },
   tags: ["autodocs"],
 };
@@ -40,7 +35,6 @@ export const Horizontal: Story = {
 export const Vertical: Story = {
   args: {
     orientation: "vertical",
-    size: "2",
   },
   render: (args) => (
     <div style={{ display: "flex", gap: "1rem", padding: "1rem" }}>

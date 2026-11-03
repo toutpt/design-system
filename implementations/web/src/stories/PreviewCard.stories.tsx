@@ -2,105 +2,68 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { PreviewCard } from "@base-ui/react/preview-card";
 import { PreviewCardStyle } from "@toutpt/lumen-baseui-css";
 
-const meta: Meta<typeof PreviewCard.Root> = {
+const meta: Meta = {
   title: "Components/PreviewCard",
   component: PreviewCard.Root,
-  argTypes: {},
   tags: ["autodocs"],
 };
 
 export default meta;
 
-type Story = StoryObj<typeof PreviewCard.Root>;
+type Story = StoryObj;
+
+const Preview = ({
+  title,
+  description,
+  image,
+}: {
+  title: string;
+  description: string;
+  image?: string;
+}) => (
+  <PreviewCard.Root>
+    <PreviewCard.Trigger className={PreviewCardStyle.Trigger} href="https://example.com">
+      {title}
+    </PreviewCard.Trigger>
+    <PreviewCard.Portal>
+      <PreviewCard.Positioner className={PreviewCardStyle.Positioner} sideOffset={8}>
+        <PreviewCard.Popup className={PreviewCardStyle.Popup}>
+          <PreviewCard.Arrow className={PreviewCardStyle.ArRow} />
+          {image && <img width="224" height="150" src={image} alt="" />}
+          <p>
+            <strong>{title}</strong> {description}
+          </p>
+        </PreviewCard.Popup>
+      </PreviewCard.Positioner>
+    </PreviewCard.Portal>
+  </PreviewCard.Root>
+);
 
 export const Default: Story = {
-  args: {},
   render: () => (
-    <PreviewCard.Root className={PreviewCardStyle.PreviewCard}>
-      <PreviewCard.Image 
-        className={PreviewCardStyle.Image}
-        src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=400&h=200&fit=crop"
-        alt="Preview image"
-      />
-      <PreviewCard.Body className={PreviewCardStyle.Body}>
-        <PreviewCard.Title className={PreviewCardStyle.Title}>
-          Document Title
-        </PreviewCard.Title>
-        <PreviewCard.Description className={PreviewCardStyle.Description}>
-          This is a preview of the document content. It shows a summary of what's inside.
-        </PreviewCard.Description>
-      </PreviewCard.Body>
-      <PreviewCard.Footer className={PreviewCardStyle.Footer}>
-        <PreviewCard.Meta className={PreviewCardStyle.Meta}>
-          Created: 2024-01-15
-        </PreviewCard.Meta>
-      </PreviewCard.Footer>
-    </PreviewCard.Root>
+    <Preview
+      title="Document Title"
+      description="This is a preview of the document content."
+      image="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=400&h=200&fit=crop"
+    />
   ),
 };
 
 export const WithoutImage: Story = {
-  args: {},
   render: () => (
-    <PreviewCard.Root className={PreviewCardStyle.PreviewCard}>
-      <PreviewCard.Body className={PreviewCardStyle.Body}>
-        <PreviewCard.Title className={PreviewCardStyle.Title}>
-          Document Without Image
-        </PreviewCard.Title>
-        <PreviewCard.Description className={PreviewCardStyle.Description}>
-          This preview card has no image, just text content.
-        </PreviewCard.Description>
-      </PreviewCard.Body>
-    </PreviewCard.Root>
+    <Preview
+      title="Document Without Image"
+      description="This preview contains a summary without an image."
+    />
   ),
 };
 
 export const MultipleCards: Story = {
-  args: {},
   render: () => (
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: "1rem" }}>
-      <PreviewCard.Root className={PreviewCardStyle.PreviewCard}>
-        <PreviewCard.Image 
-          className={PreviewCardStyle.Image}
-          src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=400&h=200&fit=crop"
-          alt="Document 1"
-        />
-        <PreviewCard.Body className={PreviewCardStyle.Body}>
-          <PreviewCard.Title className={PreviewCardStyle.Title}>
-            Document 1
-          </PreviewCard.Title>
-          <PreviewCard.Description className={PreviewCardStyle.Description}>
-            First document preview
-          </PreviewCard.Description>
-        </PreviewCard.Body>
-      </PreviewCard.Root>
-      
-      <PreviewCard.Root className={PreviewCardStyle.PreviewCard}>
-        <PreviewCard.Image 
-          className={PreviewCardStyle.Image}
-          src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=200&fit=crop"
-          alt="Document 2"
-        />
-        <PreviewCard.Body className={PreviewCardStyle.Body}>
-          <PreviewCard.Title className={PreviewCardStyle.Title}>
-            Document 2
-          </PreviewCard.Title>
-          <PreviewCard.Description className={PreviewCardStyle.Description}>
-            Second document preview
-          </PreviewCard.Description>
-        </PreviewCard.Body>
-      </PreviewCard.Root>
-      
-      <PreviewCard.Root className={PreviewCardStyle.PreviewCard}>
-        <PreviewCard.Body className={PreviewCardStyle.Body}>
-          <PreviewCard.Title className={PreviewCardStyle.Title}>
-            Document 3
-          </PreviewCard.Title>
-          <PreviewCard.Description className={PreviewCardStyle.Description}>
-            Third document preview without image
-          </PreviewCard.Description>
-        </PreviewCard.Body>
-      </PreviewCard.Root>
+    <div style={{ display: "flex", gap: "1rem" }}>
+      <Preview title="Document 1" description="First document preview." />
+      <Preview title="Document 2" description="Second document preview." />
+      <Preview title="Document 3" description="Third document preview." />
     </div>
   ),
 };

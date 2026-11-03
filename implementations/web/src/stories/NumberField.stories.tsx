@@ -45,12 +45,12 @@ export const Default: Story = {
   render: (args) => (
     <NumberField.Root className={NumberFieldStyle.NumberField} {...args}>
       <NumberField.Input className={NumberFieldStyle.Input} />
-      <NumberField.IncrementTrigger className={NumberFieldStyle.IncrementTrigger}>
+      <NumberField.Increment className={NumberFieldStyle.Increment}>
         +
-      </NumberField.IncrementTrigger>
-      <NumberField.DecrementTrigger className={NumberFieldStyle.DecrementTrigger}>
+      </NumberField.Increment>
+      <NumberField.Decrement className={NumberFieldStyle.Decrement}>
         -
-      </NumberField.DecrementTrigger>
+      </NumberField.Decrement>
     </NumberField.Root>
   ),
 };
@@ -65,12 +65,12 @@ export const WithRange: Story = {
   render: (args) => (
     <NumberField.Root className={NumberFieldStyle.NumberField} {...args}>
       <NumberField.Input className={NumberFieldStyle.Input} />
-      <NumberField.IncrementTrigger className={NumberFieldStyle.IncrementTrigger}>
+      <NumberField.Increment className={NumberFieldStyle.Increment}>
         +
-      </NumberField.IncrementTrigger>
-      <NumberField.DecrementTrigger className={NumberFieldStyle.DecrementTrigger}>
+      </NumberField.Increment>
+      <NumberField.Decrement className={NumberFieldStyle.Decrement}>
         -
-      </NumberField.DecrementTrigger>
+      </NumberField.Decrement>
     </NumberField.Root>
   ),
 };
@@ -85,12 +85,12 @@ export const WithFloats: Story = {
   render: (args) => (
     <NumberField.Root className={NumberFieldStyle.NumberField} {...args}>
       <NumberField.Input className={NumberFieldStyle.Input} />
-      <NumberField.IncrementTrigger className={NumberFieldStyle.IncrementTrigger}>
+      <NumberField.Increment className={NumberFieldStyle.Increment}>
         +
-      </NumberField.IncrementTrigger>
-      <NumberField.DecrementTrigger className={NumberFieldStyle.DecrementTrigger}>
+      </NumberField.Increment>
+      <NumberField.Decrement className={NumberFieldStyle.Decrement}>
         -
-      </NumberField.DecrementTrigger>
+      </NumberField.Decrement>
     </NumberField.Root>
   ),
 };
@@ -103,12 +103,12 @@ export const Disabled: Story = {
   render: (args) => (
     <NumberField.Root className={NumberFieldStyle.NumberField} {...args}>
       <NumberField.Input className={NumberFieldStyle.Input} />
-      <NumberField.IncrementTrigger className={NumberFieldStyle.IncrementTrigger}>
+      <NumberField.Increment className={NumberFieldStyle.Increment}>
         +
-      </NumberField.IncrementTrigger>
-      <NumberField.DecrementTrigger className={NumberFieldStyle.DecrementTrigger}>
+      </NumberField.Increment>
+      <NumberField.Decrement className={NumberFieldStyle.Decrement}>
         -
-      </NumberField.DecrementTrigger>
+      </NumberField.Decrement>
     </NumberField.Root>
   ),
 };
@@ -126,12 +126,12 @@ export const WithLabel: Story = {
       </label>
       <NumberField.Root className={NumberFieldStyle.NumberField} {...args}>
         <NumberField.Input className={NumberFieldStyle.Input} />
-        <NumberField.IncrementTrigger className={NumberFieldStyle.IncrementTrigger}>
+        <NumberField.Increment className={NumberFieldStyle.Increment}>
           +
-        </NumberField.IncrementTrigger>
-        <NumberField.DecrementTrigger className={NumberFieldStyle.DecrementTrigger}>
+        </NumberField.Increment>
+        <NumberField.Decrement className={NumberFieldStyle.Decrement}>
           -
-        </NumberField.DecrementTrigger>
+        </NumberField.Decrement>
       </NumberField.Root>
     </div>
   ),

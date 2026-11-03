@@ -1,10 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react";
+import type { ComponentProps } from "react";
 import { Meter } from "@base-ui/react/meter";
 import { MeterStyle } from "@toutpt/lumen-baseui-css";
 
-const meta: Meta<typeof Meter> = {
+const meta: Meta<typeof Meter.Root> = {
   title: "Components/Meter",
-  component: Meter,
+  component: Meter.Root,
   argTypes: {
     value: {
       control: "number",
@@ -20,94 +21,65 @@ const meta: Meta<typeof Meter> = {
       control: "number",
       description: "Minimum value",
     },
-    low: {
-      control: "number",
-      description: "Low threshold value",
-    },
-    high: {
-      control: "number",
-      description: "High threshold value",
-    },
-    optimum: {
-      control: "number",
-      description: "Optimum value",
-    },
-    size: {
-      control: "select",
-      options: ["sm", "md", "lg"],
-      description: "Meter size",
-    },
   },
   tags: ["autodocs"],
 };
 
 export default meta;
 
-type Story = StoryObj<typeof Meter>;
+type Story = StoryObj<typeof Meter.Root>;
+
+const MeterExample = ({
+  label,
+  ...props
+}: ComponentProps<typeof Meter.Root> & { label: string }) => (
+  <Meter.Root className={MeterStyle.Meter} {...props}>
+    <Meter.Label className={MeterStyle.Label}>{label}</Meter.Label>
+    <Meter.Track className={MeterStyle.Track}>
+      <Meter.Indicator className={MeterStyle.Indicator} />
+    </Meter.Track>
+    <Meter.Value className={MeterStyle.Value} />
+  </Meter.Root>
+);
 
 export const Default: Story = {
   args: {
     value: 50,
     max: 100,
   },
-  render: (args) => (
-    <Meter className={MeterStyle.Meter} {...args} />
-  ),
+  render: (args) => <MeterExample {...args} label="Storage" />,
 };
 
-export const WithThresholds: Story = {
+export const SeventyFivePercent: Story = {
   args: {
     value: 75,
     max: 100,
-    low: 30,
-    high: 80,
-    optimum: 90,
   },
-  render: (args) => (
-    <Meter className={MeterStyle.Meter} {...args} />
-  ),
+  render: (args) => <MeterExample {...args} label="Performance" />,
 };
 
 export const LowValue: Story = {
   args: {
     value: 20,
     max: 100,
-    low: 30,
-    high: 80,
   },
-  render: (args) => (
-    <Meter className={MeterStyle.Meter} {...args} />
-  ),
+  render: (args) => <MeterExample {...args} label="Battery" />,
 };
 
 export const HighValue: Story = {
   args: {
     value: 90,
     max: 100,
-    low: 30,
-    high: 80,
   },
-  render: (args) => (
-    <Meter className={MeterStyle.Meter} {...args} />
-  ),
+  render: (args) => <MeterExample {...args} label="CPU" />,
 };
 
 export const MultipleMeters: Story = {
-  args: {},
   render: () => (
     <div style={{ display: "flex", flexDirection: "column", gap: "1rem", width: "300px" }}>
-      <div>
-        <label style={{ display: "block", marginBottom: "0.5rem" }}>Storage: 65%</label>
-        <Meter className={MeterStyle.Meter} value={65} max={100} />
-      </div>
-      <div>
-        <label style={{ display: "block", marginBottom: "0.5rem" }}>Battery: 25%</label>
-        <Meter className={MeterStyle.Meter} value={25} max={100} low={30} high={80} />
-      </div>
-      <div>
-        <label style={{ display: "block", marginBottom: "0.5rem" }}>CPU: 85%</label>
-        <Meter className={MeterStyle.Meter} value={85} max={100} low={30} high={80} />
-      </div>
+      <MeterExample label="Storage" value={65} max={100} />
+      <MeterExample label="Battery" value={25} max={100} />
+      <MeterExample label="CPU" value={85} max={100} />
     </div>
   ),
 };

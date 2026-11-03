@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { ContextMenu } from "@base-ui/react/context-menu";
+import { Menu } from "@base-ui/react/menu";
 import { ContextMenuStyle } from "@toutpt/lumen-baseui-css";
+import { MenuStyle } from "@toutpt/lumen-baseui-css";
+import { SeparatorStyle } from "@toutpt/lumen-baseui-css";
 
 const meta: Meta<typeof ContextMenu.Root> = {
   title: "Components/ContextMenu",
@@ -18,28 +21,28 @@ export const Default: Story = {
   render: () => (
     <div style={{ padding: "2rem", border: "1px dashed #ccc", position: "relative" }}>
       <p>Right-click anywhere in this area to see the context menu</p>
-      <ContextMenu.Root className={ContextMenuStyle.ContextMenu} modal={false}>
+      <ContextMenu.Root>
         <ContextMenu.Trigger className={ContextMenuStyle.Trigger}>
           <div style={{ width: "100%", height: "200px", background: "var(--lumen-color-surface-container)" }}>
             Context Menu Area (Right-click here)
           </div>
         </ContextMenu.Trigger>
-        <ContextMenu.Positioner className={ContextMenuStyle.Positioner}>
-          <ContextMenu.Content className={ContextMenuStyle.Content}>
-            <ContextMenu.Item className={ContextMenuStyle.Item} key="copy">
+        <ContextMenu.Positioner className={MenuStyle.Positioner}>
+          <ContextMenu.Popup className={MenuStyle.Popup}>
+            <ContextMenu.Item className={MenuStyle.Item} key="copy">
               Copy
             </ContextMenu.Item>
-            <ContextMenu.Item className={ContextMenuStyle.Item} key="paste">
+            <ContextMenu.Item className={MenuStyle.Item} key="paste">
               Paste
             </ContextMenu.Item>
-            <ContextMenu.Item className={ContextMenuStyle.Item} key="cut">
+            <ContextMenu.Item className={MenuStyle.Item} key="cut">
               Cut
             </ContextMenu.Item>
-            <ContextMenu.Separator className={ContextMenuStyle.Separator} />
-            <ContextMenu.Item className={ContextMenuStyle.Item} key="delete" data-destructive>
+            <ContextMenu.Separator className={SeparatorStyle.Separator} />
+            <ContextMenu.Item className={MenuStyle.Item} key="delete" data-destructive>
               Delete
             </ContextMenu.Item>
-          </ContextMenu.Content>
+          </ContextMenu.Popup>
         </ContextMenu.Positioner>
       </ContextMenu.Root>
     </div>
@@ -51,37 +54,39 @@ export const WithSubmenu: Story = {
   render: () => (
     <div style={{ padding: "2rem" }}>
       <p>Right-click for context menu with submenu</p>
-      <ContextMenu.Root className={ContextMenuStyle.ContextMenu} modal={false}>
+      <ContextMenu.Root>
         <ContextMenu.Trigger className={ContextMenuStyle.Trigger}>
           <div style={{ width: "100%", height: "200px", background: "var(--lumen-color-surface-container)" }}>
             Context Menu with Submenu
           </div>
         </ContextMenu.Trigger>
-        <ContextMenu.Positioner className={ContextMenuStyle.Positioner}>
-          <ContextMenu.Content className={ContextMenuStyle.Content}>
-            <ContextMenu.Item className={ContextMenuStyle.Item} key="new">
+        <ContextMenu.Positioner className={MenuStyle.Positioner}>
+          <ContextMenu.Popup className={MenuStyle.Popup}>
+            <ContextMenu.Item className={MenuStyle.Item} key="new">
               New
             </ContextMenu.Item>
-            <ContextMenu.Submenu className={ContextMenuStyle.Submenu}>
-              <ContextMenu.SubmenuTrigger className={ContextMenuStyle.SubmenuTrigger}>
+            <Menu.SubmenuRoot>
+              <Menu.SubmenuTrigger className={MenuStyle.SubmenuTrigger}>
                 Open
-              </ContextMenu.SubmenuTrigger>
-              <ContextMenu.SubmenuPositioner className={ContextMenuStyle.SubmenuPositioner}>
-                <ContextMenu.SubmenuContent className={ContextMenuStyle.SubmenuContent}>
-                  <ContextMenu.Item className={ContextMenuStyle.Item} key="file">
+              </Menu.SubmenuTrigger>
+              <Menu.Portal>
+                <Menu.Positioner className={MenuStyle.Positioner}>
+                  <Menu.Popup className={MenuStyle.Popup}>
+                  <Menu.Item className={MenuStyle.Item} key="file">
                     From File
-                  </ContextMenu.Item>
-                  <ContextMenu.Item className={ContextMenuStyle.Item} key="url">
+                  </Menu.Item>
+                  <Menu.Item className={MenuStyle.Item} key="url">
                     From URL
-                  </ContextMenu.Item>
-                </ContextMenu.SubmenuContent>
-              </ContextMenu.SubmenuPositioner>
-            </ContextMenu.Submenu>
-            <ContextMenu.Separator className={ContextMenuStyle.Separator} />
-            <ContextMenu.Item className={ContextMenuStyle.Item} key="save">
+                  </Menu.Item>
+                  </Menu.Popup>
+                </Menu.Positioner>
+              </Menu.Portal>
+            </Menu.SubmenuRoot>
+            <ContextMenu.Separator className={SeparatorStyle.Separator} />
+            <ContextMenu.Item className={MenuStyle.Item} key="save">
               Save
             </ContextMenu.Item>
-          </ContextMenu.Content>
+          </ContextMenu.Popup>
         </ContextMenu.Positioner>
       </ContextMenu.Root>
     </div>
@@ -93,33 +98,33 @@ export const WithCheckboxItems: Story = {
   render: () => (
     <div style={{ padding: "2rem" }}>
       <p>Right-click for context menu with checkbox items</p>
-      <ContextMenu.Root className={ContextMenuStyle.ContextMenu} modal={false}>
+      <ContextMenu.Root>
         <ContextMenu.Trigger className={ContextMenuStyle.Trigger}>
           <div style={{ width: "100%", height: "200px", background: "var(--lumen-color-surface-container)" }}>
             Context Menu with Checkboxes
           </div>
         </ContextMenu.Trigger>
-        <ContextMenu.Positioner className={ContextMenuStyle.Positioner}>
-          <ContextMenu.Content className={ContextMenuStyle.Content}>
+        <ContextMenu.Positioner className={MenuStyle.Positioner}>
+          <ContextMenu.Popup className={MenuStyle.Popup}>
             <ContextMenu.CheckboxItem 
-              className={ContextMenuStyle.CheckboxItem}
+              className={MenuStyle.CheckboxItem}
               key="bold"
             >
               Bold
             </ContextMenu.CheckboxItem>
             <ContextMenu.CheckboxItem 
-              className={ContextMenuStyle.CheckboxItem}
+              className={MenuStyle.CheckboxItem}
               key="italic"
             >
               Italic
             </ContextMenu.CheckboxItem>
             <ContextMenu.CheckboxItem 
-              className={ContextMenuStyle.CheckboxItem}
+              className={MenuStyle.CheckboxItem}
               key="underline"
             >
               Underline
             </ContextMenu.CheckboxItem>
-          </ContextMenu.Content>
+          </ContextMenu.Popup>
         </ContextMenu.Positioner>
       </ContextMenu.Root>
     </div>
