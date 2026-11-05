@@ -1,5 +1,11 @@
 # @toutpt/lumen-baseui-css
 
+## 0.0.2
+
+### Patch Changes
+
+- eba6872: Add a `main` field pointing at `lib/index.js`. The package only declared `module` and `types`, so resolvers that follow Node entry-point semantics (including Vite's) failed to resolve the bare `@toutpt/lumen-baseui-css` specifier.
+
 ## 0.0.1
 
 ### Patch Changes
