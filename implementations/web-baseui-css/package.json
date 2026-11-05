@@ -5,6 +5,9 @@
   "keywords": [],
   "license": "MIT",
   "author": "",
+  "files": [
+    "lib"
+  ],
   "module": "lib/index.js",
   "types": "lib/index.d.ts",
   "scripts": {
@@ -17,7 +20,8 @@
     "stylelint": "stylelint \"src/**/*.css\"",
     "stylelint:fix": "stylelint \"src/**/*.css\" --fix",
     "format:write": "oxfmt --write .",
-    "format:check": "oxfmt --check ."
+    "format:check": "oxfmt --check .",
+    "test:pack": "node scripts/check-pack.mjs"
   },
   "devDependencies": {
     "cpx2": "^9.0.0",

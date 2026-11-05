@@ -26,6 +26,9 @@ jobs:
       - name: Build
         run: pnpm build
 
+      - name: Check pack output
+        run: pnpm --filter @toutpt/lumen-baseui-css run test:pack
+
       - name: Lint
         run: |
           pnpm lint
