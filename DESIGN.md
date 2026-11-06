@@ -339,7 +339,7 @@ Lumen is an OEM-neutral shell: calm, dense enough for productivity, open enough 
 
 Implementations must feel native on each platform (web, Windows, Android) while sharing token names, spacing rhythm, type roles, and component anatomy. Brand expression is limited to theme values: color, optional typeface substitution, and radius scale.
 
-Default density is comfortable, not sparse. Interactive chrome uses a 44px minimum target. Motion is short and functional; respect reduced-motion.
+Default density is comfortable, not sparse. Interactive chrome uses a 44px minimum target on touch (pointer-adaptive — see Layout). Motion is short and functional; respect reduced-motion.
 
 ## Colors
 
@@ -370,12 +370,12 @@ Line length for reading: aim 45-75 characters. Never lock web text zoom.
 
 ## Layout
 
-4px base (`spacing.xs`) and an 8px rhythm for everything visible. Page margin and gutter start at 16px; large windows may increase margin but must not break the scale.
+Spacing is pointer-adaptive on web. The `spacing.*` table above holds the coarse-pointer (touch) values: a 4/8 grid (0, 4, 8, 16, 24, 32, 48, 64). On fine pointers (mouse/trackpad) — the default in `implementations/web-themes/themes.css` — a compact 2-based rhythm applies under the **same token names**: `xs` 2px, `sm` 4px, `md` 8px, `lg` 16px, `xl` 24px, `2xl` 32px, `3xl` 48px, `gutter`/`margin` 8px, `target` 32px (`grid-columns`, `content-max`, `focus-offset` unchanged). This is the documented exception to the single-rhythm rule: components consume `spacing.*` tokens only, so the pointer switch needs no component code change. Native platforms keep the touch rhythm until their input-modality API is adopted.
 
 - **Grid:** 12 columns at `content-max` 1200px for large canvases; collapse to 4 then 8 columns by breakpoint (see `specs/03-layout.md`). Native apps use the same spacing tokens, not CSS breakpoints copied blindly.
 - **Containment:** Related actions live in `card` surfaces. Do not nest cards more than one level.
 - **Safe areas:** Honor system insets (notch, taskbar, gesture bar). Content must not sit under persistent chrome.
-- **Targets:** `spacing.target` (44px) is the minimum interactive size, including icon-only controls (hit area may exceed the glyph).
+- **Targets:** `spacing.target` — 44px on touch, 32px on fine pointers (above the 24px WCAG 2.5.8 minimum) — is the minimum interactive size, including icon-only controls (hit area may exceed the glyph). Adjacent targets smaller than 44px keep at least 8px (`md` on the fine rhythm) between them.
 
 ## Elevation & Depth
 
@@ -395,9 +395,11 @@ OEMs may retune the `rounded` scale (see `oem-warm`). Do not mix sharp and fully
 
 Atoms below match YAML keys. Behavior, keyboard, and ARIA live in the
 individual specs under `specs/components/`, indexed by `specs/07-components.md`.
-Variants inherit unspecified properties from the base key.
+Variants inherit unspecified properties from the base key. Sizes quoting 44px or
+`spacing.target` are touch values; on fine pointers the compact rhythm applies
+(Layout).
 
-- **Buttons:** Primary = filled brand. Secondary = outlined container (implementations draw `outline` even if the token schema has no `borderColor`). Tertiary = text/ghost. One primary per region. Height 44px.
+- **Buttons:** Primary = filled brand. Secondary = outlined container (implementations draw `outline` even if the token schema has no `borderColor`). Tertiary = text/ghost. One primary per region. Height `spacing.target` (44px on touch / 32px on fine pointers).
 - **Input:** Container fill, 8px padding, 44px height. Focus uses `focus-ring` (2px offset). Error uses `error` border plus helper text in `on-error-container` on `error-container` — not color-only.
 - **Checkbox / radio:** 20px glyph, 44px hit target. Checked uses primary fill and on-primary mark.
 - **Chip:** Filter/choice. Selected inverts to primary.

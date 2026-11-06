@@ -3,6 +3,11 @@
  * Apply by setting data-theme on the document (or any subtree):
  *   <html data-theme="reference">
  * Values must stay aligned with DESIGN.md kits. Components use var(--*) only.
+ *
+ * Spacing is pointer-adaptive: the default values below are the compact
+ * fine-pointer rhythm (mouse/trackpad); @media (pointer: coarse) restores the
+ * touch 4/8 rhythm. Component CSS only consumes var(--lumen-space-*) and must
+ * not duplicate these values.
  */
 
 [data-theme="reference"],
@@ -69,21 +74,40 @@
   --lumen-radius-lg: 12px;
   --lumen-radius-xl: 16px;
   --lumen-radius-full: 9999px;
+  /* Fine-pointer (compact) rhythm — 2-based grid. */
   --lumen-space-none: 0;
-  --lumen-space-xs: 4px;
-  --lumen-space-sm: 8px;
-  --lumen-space-md: 16px;
-  --lumen-space-lg: 24px;
-  --lumen-space-xl: 32px;
-  --lumen-space-2xl: 48px;
-  --lumen-space-3xl: 64px;
-  --lumen-space-gutter: 16px;
-  --lumen-space-margin: 16px;
-  --lumen-space-target: 44px;
+  --lumen-space-xs: 2px;
+  --lumen-space-sm: 4px;
+  --lumen-space-md: 8px;
+  --lumen-space-lg: 16px;
+  --lumen-space-xl: 24px;
+  --lumen-space-2xl: 32px;
+  --lumen-space-3xl: 48px;
+  --lumen-space-gutter: 8px;
+  --lumen-space-margin: 8px;
+  --lumen-space-target: 32px;
   --lumen-space-focus-offset: 2px;
   --lumen-grid-columns: 12;
   --lumen-content-max: 1200px;
   --lumen-outline-width: 1px;
+}
+
+/* Coarse-pointer (touch) rhythm — original 4/8 grid values, unchanged. */
+@media (pointer: coarse) {
+  [data-theme="reference"],
+  [data-theme="dark"] {
+    --lumen-space-none: 0;
+    --lumen-space-xs: 4px;
+    --lumen-space-sm: 8px;
+    --lumen-space-md: 16px;
+    --lumen-space-lg: 24px;
+    --lumen-space-xl: 32px;
+    --lumen-space-2xl: 48px;
+    --lumen-space-3xl: 64px;
+    --lumen-space-gutter: 16px;
+    --lumen-space-margin: 16px;
+    --lumen-space-target: 44px;
+  }
 }
 
 [data-theme="reference"] {
@@ -213,17 +237,19 @@
   --lumen-radius-lg: 0;
   --lumen-radius-xl: 0;
   --lumen-radius-full: 0;
+  /* Fine-pointer (compact) rhythm — 2-based grid.
+     focus-offset stays 4px in both pointer modes. */
   --lumen-space-none: 0;
-  --lumen-space-xs: 4px;
-  --lumen-space-sm: 8px;
-  --lumen-space-md: 16px;
-  --lumen-space-lg: 24px;
-  --lumen-space-xl: 32px;
-  --lumen-space-2xl: 48px;
-  --lumen-space-3xl: 64px;
-  --lumen-space-gutter: 16px;
-  --lumen-space-margin: 16px;
-  --lumen-space-target: 44px;
+  --lumen-space-xs: 2px;
+  --lumen-space-sm: 4px;
+  --lumen-space-md: 8px;
+  --lumen-space-lg: 16px;
+  --lumen-space-xl: 24px;
+  --lumen-space-2xl: 32px;
+  --lumen-space-3xl: 48px;
+  --lumen-space-gutter: 8px;
+  --lumen-space-margin: 8px;
+  --lumen-space-target: 32px;
   --lumen-space-focus-offset: 4px;
   --lumen-grid-columns: 12;
   --lumen-content-max: 1200px;
@@ -256,6 +282,22 @@
   --lumen-color-disabled-on-surface: #4a4a4a;
   --lumen-color-inverse-surface: #000000;
   --lumen-color-inverse-on-surface: #ffffff;
+}
+
+@media (pointer: coarse) {
+  [data-theme="high-contrast"] {
+    --lumen-space-none: 0;
+    --lumen-space-xs: 4px;
+    --lumen-space-sm: 8px;
+    --lumen-space-md: 16px;
+    --lumen-space-lg: 24px;
+    --lumen-space-xl: 32px;
+    --lumen-space-2xl: 48px;
+    --lumen-space-3xl: 64px;
+    --lumen-space-gutter: 16px;
+    --lumen-space-margin: 16px;
+    --lumen-space-target: 44px;
+  }
 }
 
 [data-theme="oem-warm"] {
@@ -321,17 +363,18 @@
   --lumen-radius-lg: 24px;
   --lumen-radius-xl: 32px;
   --lumen-radius-full: 9999px;
+  /* Fine-pointer (compact) rhythm — 2-based grid. */
   --lumen-space-none: 0;
-  --lumen-space-xs: 4px;
-  --lumen-space-sm: 8px;
-  --lumen-space-md: 16px;
-  --lumen-space-lg: 24px;
-  --lumen-space-xl: 32px;
-  --lumen-space-2xl: 48px;
-  --lumen-space-3xl: 64px;
-  --lumen-space-gutter: 16px;
-  --lumen-space-margin: 16px;
-  --lumen-space-target: 44px;
+  --lumen-space-xs: 2px;
+  --lumen-space-sm: 4px;
+  --lumen-space-md: 8px;
+  --lumen-space-lg: 16px;
+  --lumen-space-xl: 24px;
+  --lumen-space-2xl: 32px;
+  --lumen-space-3xl: 48px;
+  --lumen-space-gutter: 8px;
+  --lumen-space-margin: 8px;
+  --lumen-space-target: 32px;
   --lumen-space-focus-offset: 2px;
   --lumen-grid-columns: 12;
   --lumen-content-max: 1200px;
@@ -364,4 +407,20 @@
   --lumen-color-disabled-on-surface: #7a7164;
   --lumen-color-inverse-surface: #1c1712;
   --lumen-color-inverse-on-surface: #f7f3ec;
+}
+
+@media (pointer: coarse) {
+  [data-theme="oem-warm"] {
+    --lumen-space-none: 0;
+    --lumen-space-xs: 4px;
+    --lumen-space-sm: 8px;
+    --lumen-space-md: 16px;
+    --lumen-space-lg: 24px;
+    --lumen-space-xl: 32px;
+    --lumen-space-2xl: 48px;
+    --lumen-space-3xl: 64px;
+    --lumen-space-gutter: 16px;
+    --lumen-space-margin: 16px;
+    --lumen-space-target: 44px;
+  }
 }

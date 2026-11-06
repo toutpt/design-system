@@ -322,7 +322,7 @@ Headlines: **Source Serif 4**. UI: **Source Sans 3**. Metrics match reference si
 
 ## Layout
 
-Same spacing scale. Larger radii must not overflow clipped parents — another common OEM failure.
+Same spacing scale as the reference kit, including the pointer-adaptive rule (compact rhythm on fine pointers under unchanged `spacing.*` names). Larger radii must not overflow clipped parents — another common OEM failure.
 
 ## Elevation & Depth
 

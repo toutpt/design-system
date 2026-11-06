@@ -9,7 +9,8 @@ implementation evidence.
 ## Shared rules
 
 - Buttons, inputs, list rows, and interactive hit areas use `spacing.target`
-  (44px) unless the component spec calls out a different visual size.
+  (44px on touch, 32px on fine pointers — see `02-accessibility.md`) unless the
+  component spec calls out a different visual size.
 - Each control is one tab stop unless it contains a separate interactive
   control, such as a pagination item or an input clear button.
 - Hover is optional on touch-only devices. Focus and pressed states are

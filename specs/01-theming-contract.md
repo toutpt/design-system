@@ -12,7 +12,7 @@ The DESIGN.md format (`alpha`) has no built-in theme map. Multiple files are the
 | `typography.*.fontFamily` | Yes | Metrics (`fontSize`, `lineHeight`, `fontWeight`) should stay within ±1px / one weight step unless the OEM documents a density variant. |
 | `typography.*` other fields | Discouraged | Size roles are a shared language across platforms. |
 | `rounded.*` | Yes | High-contrast may flatten to `0px`. |
-| `spacing.*` | No, except `margin` / `gutter` at large breakpoints | Rhythm stays 4/8. Do not invent `spacing.13px`. |
+| `spacing.*` | No, except `margin` / `gutter` at large breakpoints | Rhythm stays 4/8 (touch) — on web, `spacing.*` **values may be pointer-adaptive**: a compact 2-based rhythm replaces the touch rhythm on fine pointers, under the same key names (see `03-layout.md`). Do not invent `spacing.13px`. |
 | `components.*` keys | No | Same component ids and `{references}` everywhere. |
 | Component hex literals | No | Only `{colors.*}` / `{rounded.*}` / `{spacing.*}` / `{typography.*}`. Transparent `backgroundColor` may use `#00000000`. |
 
@@ -33,7 +33,7 @@ Pairing rule: `on-*` is the foreground for that fill. Do not use `on-primary` on
 Radius: `none`, `sm`, `md`, `lg`, `xl`, `full`  
 Spacing: `none`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`, `gutter`, `margin`, `target`, `focus-offset`, `grid-columns`, `content-max`
 
-`grid-columns` is unitless `12`. `content-max` is a dimension (`1200px`). `target` is `44px`.
+`grid-columns` is unitless `12`. `content-max` is a dimension (`1200px`). `target` is `44px` (coarse pointer); on web, `spacing.*` values may be pointer-adaptive under the same names (see `03-layout.md`).
 
 ## Runtime application
 

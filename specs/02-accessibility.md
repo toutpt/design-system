@@ -27,7 +27,7 @@ DESIGN.md `contrast-ratio` lint checks component `backgroundColor` / `textColor`
 - All actions available with pointer are available with keyboard (or a documented platform equivalent: D-pad, switch).
 - Visible focus at all times when navigating with keyboard.
 - Tab order follows reading order. No traps.
-- Touch/pointer targets: **44×44 px** minimum (`spacing.target`). Spacing between adjacent targets ≥ 8px when sizes are smaller than 44px *and* a 44px hit slop is not provided.
+- Touch/pointer targets: **44×44 px** minimum (`spacing.target`). **Fine-pointer exception (web):** `spacing.target` may be **32×32 px** on fine pointers (mouse/trackpad), which meets WCAG 2.2 AA 2.5.8 (24px minimum); coarse pointers keep 44×44. Spacing between adjacent targets ≥ 8px when sizes are smaller than 44px *and* a 44px hit slop is not provided — on the fine-pointer rhythm this means gaps between adjacent controls use `md` (8px) or larger, never `sm` (4px).
 
 ## Semantics
 

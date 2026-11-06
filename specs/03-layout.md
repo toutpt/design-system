@@ -4,6 +4,10 @@ Tokens: `spacing.*` in each DESIGN.md kit. Values are shared across validation t
 
 ## Scale
 
+The scale is **pointer-adaptive on web**: two rhythms under the same token names, switched by `@media (pointer: coarse)` in `implementations/web-themes/themes.css`. Native platforms use the coarse (touch) rhythm.
+
+Coarse-pointer (touch) rhythm — the values held in each DESIGN.md `spacing.*` table:
+
 | Token | Value | Use |
 | --- | --- | --- |
 | `xs` | 4px | Icon padding, hairline offsets |
@@ -16,7 +20,23 @@ Tokens: `spacing.*` in each DESIGN.md kit. Values are shared across validation t
 | `target` | 44px | Min height/width of hit targets |
 | `gutter` / `margin` | 16px | Grid gutter and page margin (increase on huge windows using the same scale) |
 
-Do not introduce off-scale values (10px, 13px). If a platform pixel snaps, snap to the nearest token.
+Fine-pointer (compact) rhythm — the web default, a 2-based grid:
+
+| Token | Value |
+| --- | --- |
+| `xs` | 2px |
+| `sm` | 4px |
+| `md` | 8px |
+| `lg` | 16px |
+| `xl` | 24px |
+| `2xl` | 32px |
+| `3xl` | 48px |
+| `gutter` / `margin` | 8px |
+| `target` | 32px |
+
+`none` (0), `grid-columns` (12), `content-max` (1200px), and `focus-offset` are identical in both rhythms. The two-rhythm split is an explicit exception to the single-rhythm rule; components consume `spacing.*` tokens only, so the switch requires no component code change.
+
+Values must come from the rhythm of the active pointer mode — do not mix rhythms or introduce off-scale values (10px, 13px). If a platform pixel snaps, snap to the nearest token of the active rhythm.
 
 ## Grid
 
@@ -40,7 +60,7 @@ Android uses window size classes with the same intent. Do not hide essential act
 
 ## Alignment and grouping
 
-- Related controls: 8px apart. Unrelated groups: 24px.
+- Related controls: 8px apart (`sm` on the touch rhythm, `md` on the fine rhythm). Unrelated groups: 24px (`lg`).
 - One primary button per card or dialog footer. Footer actions: secondary/tertiary left or dismiss, primary right in LTR (reverse in RTL).
 - Cards: one nesting level. Prefer lists plus section headers over card-in-card.
 
@@ -56,4 +76,4 @@ Mirror start/end padding, icons that imply direction, and grid flow. Do not mirr
 
 ## Density
 
-Default is comfortable. A future compact density must keep 44px targets (overlap visually, not shrink hit area below token) unless the platform documents an exception (for example mouse-only Windows tools) **and** a11y still meets AA.
+Default is comfortable. A future compact density must keep 44px targets on touch and 32px on fine pointers (overlap visually, not shrink hit area below token) unless the platform documents an exception (for example mouse-only Windows tools) **and** a11y still meets AA.

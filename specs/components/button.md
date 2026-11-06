@@ -14,7 +14,10 @@ do not nest interactive elements inside a button.
 - Use a native `<button>` with a nonempty visible label in `label-lg`.
 - Primary is the single highest-priority action in a region. Secondary uses
   the container surface with a strong outline; tertiary is a text/ghost action.
-- Minimum target is `spacing.target`; shape is `rounded.md`.
+- Minimum target is `spacing.target`; shape is `rounded.md`. Button height is
+  pointer-adaptive on web: **48px on coarse pointers** (touch) and **32px on
+  fine pointers** (mouse/trackpad), with no component code change — height
+  follows `spacing.target` and `spacing.md` padding.
 - An optional leading icon is 20px and decorative when the label already
   conveys the action. Icon-only actions use [Icon button](icon-button.md).
 - Space and Enter activate. Pointer down shows pressed; keyboard navigation
@@ -26,4 +29,7 @@ do not nest interactive elements inside a button.
 ## Evidence
 
 Capture the button examples in all four kits as
-`screenshots/components/button/{theme}-showcase.png`.
+`screenshots/components/button/{theme}-showcase-{pointer}.png` where
+`{pointer}` is `fine` or `coarse` (button height differs by pointer mode).
+`screenshots/` is not committed; keep captures alongside the review that
+references them.

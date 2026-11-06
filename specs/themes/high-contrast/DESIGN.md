@@ -323,7 +323,7 @@ Same sizes as reference; labels and headlines use weight 700 so thin type cannot
 
 ## Layout
 
-Unchanged grid. Focus offset is 4px — layouts must not clip rings.
+Unchanged grid. Spacing and targets are pointer-adaptive as in the reference kit (compact rhythm on fine pointers); `focus-offset` stays 4px in both pointer modes — layouts must not clip rings.
 
 ## Elevation & Depth
 

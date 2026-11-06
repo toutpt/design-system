@@ -323,7 +323,7 @@ Identical roles and metrics to reference. Do not lighten font weight to â€œfixâ€
 
 ## Layout
 
-Unchanged spacing, grid, and 44px targets.
+Same spacing, grid, and targets as the reference kit, including the pointer-adaptive rule: `spacing.*` names are unchanged and the compact rhythm applies on fine pointers.
 
 ## Elevation & Depth
 
