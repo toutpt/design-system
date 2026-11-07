@@ -2,7 +2,7 @@
   position: fixed;
   inset-inline-end: var(--lumen-space-lg);
   inset-block-end: var(--lumen-space-lg);
-  z-index: 1;
+  z-index: var(--lumen-elevation-highest);
   display: flex;
   flex-direction: column;
   inline-size: calc(var(--lumen-space-xl) * 9);
@@ -101,7 +101,7 @@
 }
 
 .Positioner {
-  z-index: 1;
+  z-index: var(--lumen-elevation-overlay);
 }
 
 .Arrow {

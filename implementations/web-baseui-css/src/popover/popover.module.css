@@ -10,7 +10,7 @@
 }
 
 .Positioner {
-  z-index: 1;
+  z-index: var(--lumen-elevation-overlay);
 }
 
 .Popup {

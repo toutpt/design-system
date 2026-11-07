@@ -98,6 +98,13 @@ rounded:
   lg: 12px
   xl: 16px
   full: 9999px
+elevation:
+  base: 0
+  backdrop: 99
+  modal: 100
+  overlay: 200
+  highest: 300
+  maximum: 9999
 spacing:
   none: 0px
   xs: 4px

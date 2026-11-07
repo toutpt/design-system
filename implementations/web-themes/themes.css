@@ -10,6 +10,15 @@
  * not duplicate these values.
  */
 
+[data-theme] {
+  --lumen-elevation-base: 0;
+  --lumen-elevation-backdrop: 99;
+  --lumen-elevation-modal: 100;
+  --lumen-elevation-overlay: 200;
+  --lumen-elevation-highest: 300;
+  --lumen-elevation-maximum: 9999;
+}
+
 [data-theme="reference"],
 [data-theme="dark"] {
   color-scheme: light;

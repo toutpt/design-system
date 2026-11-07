@@ -6,7 +6,7 @@
 .Backdrop {
   position: fixed;
   inset: 0;
-  z-index: 1;
+  z-index: var(--lumen-elevation-backdrop);
   background-color: var(--lumen-color-scrim);
 }
 
@@ -14,7 +14,7 @@
   position: fixed;
   inset-block-start: 50%;
   inset-inline-start: 50%;
-  z-index: 1;
+  z-index: var(--lumen-elevation-modal);
   box-sizing: border-box;
   inline-size: calc(var(--lumen-space-xl) * 12);
   max-inline-size: calc(100vw - var(--lumen-space-xl) * 2);

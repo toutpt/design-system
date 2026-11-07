@@ -1,6 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react";
+import { useState } from "react";
 import { Select } from "@base-ui/react/select";
-import { ComboboxStyle, SelectStyle } from "@toutpt/lumen-baseui-css";
+import { Dialog } from "@base-ui/react/dialog";
+import { ComboboxStyle, SelectStyle, DialogStyle } from "@toutpt/lumen-baseui-css";
+import { Button } from "@base-ui/react/button";
+import { ButtonStyle } from "@toutpt/lumen-baseui-css";
 
 const meta: Meta = {
   title: "Components/Select",
@@ -41,6 +45,59 @@ const SelectExample = ({
   </Select.Root>
 );
 
+const SelectInDialog = () => {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div style={{ padding: "2rem" }}>
+      <Button 
+        className={ButtonStyle.Button} 
+        data-variant="primary"
+        onClick={() => setOpen(true)}
+      >
+        Open Dialog with Select
+      </Button>
+      
+      <Dialog.Root
+        open={open}
+        onOpenChange={setOpen}
+        modal
+      >
+        <Dialog.Portal>
+          <Dialog.Backdrop className={DialogStyle.Backdrop} />
+          <Dialog.Popup className={DialogStyle.Popup}>
+            <Dialog.Title className={DialogStyle.Title}>
+              Dialog with Select
+            </Dialog.Title>
+            <Dialog.Description className={DialogStyle.Description}>
+              The Select dropdown should appear ABOVE the dialog, not behind it.
+            </Dialog.Description>
+            <div style={{ margin: "1rem 0" }}>
+              <SelectExample placeholder="Select an option in dialog..." />
+            </div>
+            <div style={{ display: "flex", gap: "1rem", justifyContent: "flex-end", marginTop: "1rem" }}>
+              <Button 
+                className={ButtonStyle.Button} 
+                data-variant="quiet"
+                onClick={() => setOpen(false)}
+              >
+                Cancel
+              </Button>
+              <Button 
+                className={ButtonStyle.Button} 
+                data-variant="primary"
+                onClick={() => setOpen(false)}
+              >
+                Confirm
+              </Button>
+            </div>
+          </Dialog.Popup>
+        </Dialog.Portal>
+      </Dialog.Root>
+    </div>
+  );
+};
+
 export const Default: Story = {
   render: () => <SelectExample />,
 };
@@ -55,4 +112,8 @@ export const Disabled: Story = {
 
 export const Required: Story = {
   render: () => <SelectExample placeholder="Required select" required />,
+};
+
+export const InDialog: Story = {
+  render: () => <SelectInDialog />,
 };

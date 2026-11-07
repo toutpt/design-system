@@ -6,7 +6,7 @@
 .Backdrop {
   position: fixed;
   inset: 0;
-  z-index: 1;
+  z-index: var(--lumen-elevation-backdrop);
   background-color: var(--lumen-color-scrim);
   opacity: calc(1 - var(--drawer-swipe-progress, 0));
 }
@@ -15,7 +15,7 @@
   position: fixed;
   inset-inline: 0;
   inset-block-end: 0;
-  z-index: 1;
+  z-index: var(--lumen-elevation-modal);
   max-block-size: 90vh;
   overflow: auto;
 }
