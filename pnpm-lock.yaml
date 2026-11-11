@@ -32,6 +32,9 @@ importers:
       '@toutpt/lumen-baseui-css':
         specifier: workspace:^
         version: link:../web-baseui-css
+      '@toutpt/lumen-react':
+        specifier: workspace:^
+        version: link:../web-react
       '@toutpt/lumen-web-themes':
         specifier: workspace:^
         version: link:../web-themes
