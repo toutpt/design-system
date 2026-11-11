@@ -1,0 +1,36 @@
+{
+  "name": "@toutpt/lumen-react",
+  "version": "0.0.0",
+  "description": "React components for the lumen design system",
+  "keywords": [
+    "react",
+    "design-system",
+    "lumen"
+  ],
+  "license": "MIT",
+  "author": "",
+  "main": "lib/index.js",
+  "files": [
+    "lib"
+  ],
+  "module": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "scripts": {
+    "build": "pnpm run build:tsc && pnpm run cp:css",
+    "build:tsc": "tsc -p tsconfig.json",
+    "build:tsc:watch": "tsc -p tsconfig.json --watch",
+    "clean": "rimraf lib",
+    "cp:css": "cpx \"src/**/*.css\" lib",
+    "cp:css:watch": "cpx \"src/**/*.css\" lib --watch"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "cpx2": "^9.0.0",
+    "react": "^19.3.1",
+    "rimraf": "^6.1.3",
+    "typescript": "^7.0.2"
+  }
+}
