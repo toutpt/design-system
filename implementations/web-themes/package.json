@@ -1,6 +1,6 @@
 {
     "name": "@toutpt/lumen-web-themes",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Web themes for the lumen design system",
     "exports": {
         "./themes.css": "./themes.css"

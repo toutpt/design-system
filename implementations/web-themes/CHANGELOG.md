@@ -1,5 +1,11 @@
 # @toutpt/lumen-web-themes
 
+## 0.1.1
+
+### Patch Changes
+
+- c4205f4: Add elevation tokens to DESIGN.md and themes.css for consistent z-index management across components. Fix Select dropdown appearing behind modal Dialog by establishing proper z-index hierarchy using semantic elevation tokens: base (0), backdrop (99), modal (100), overlay (200), highest (300), maximum (9999).
+
 ## 0.1.0
 
 ### Minor Changes
