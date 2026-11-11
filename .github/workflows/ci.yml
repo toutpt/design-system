@@ -27,7 +27,9 @@ jobs:
         run: pnpm build
 
       - name: Check pack output
-        run: pnpm --filter @toutpt/lumen-baseui-css run test:pack
+        run: |
+          pnpm --filter @toutpt/lumen-baseui-css run test:pack
+          pnpm --filter @toutpt/lumen-react run test:pack
 
       - name: Lint
         run: |

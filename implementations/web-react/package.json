@@ -21,7 +21,8 @@
     "build:tsc:watch": "tsc -p tsconfig.json --watch",
     "clean": "rimraf lib",
     "cp:css": "cpx \"src/**/*.css\" lib",
-    "cp:css:watch": "cpx \"src/**/*.css\" lib --watch"
+    "cp:css:watch": "cpx \"src/**/*.css\" lib --watch",
+    "test:pack": "node scripts/check-pack.mjs"
   },
   "peerDependencies": {
     "react": ">=18.0.0"
