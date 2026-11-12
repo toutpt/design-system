@@ -1,0 +1,223 @@
+.p-none {
+  padding: var(--lumen-space-none);
+}
+
+.px-none {
+  padding-inline: var(--lumen-space-none);
+}
+
+.py-none {
+  padding-block: var(--lumen-space-none);
+}
+
+.pt-none {
+  padding-block-start: var(--lumen-space-none);
+}
+
+.pr-none {
+  padding-inline-end: var(--lumen-space-none);
+}
+
+.pb-none {
+  padding-block-end: var(--lumen-space-none);
+}
+
+.pl-none {
+  padding-inline-start: var(--lumen-space-none);
+}
+
+.p-xs {
+  padding: var(--lumen-space-xs);
+}
+
+.px-xs {
+  padding-inline: var(--lumen-space-xs);
+}
+
+.py-xs {
+  padding-block: var(--lumen-space-xs);
+}
+
+.pt-xs {
+  padding-block-start: var(--lumen-space-xs);
+}
+
+.pr-xs {
+  padding-inline-end: var(--lumen-space-xs);
+}
+
+.pb-xs {
+  padding-block-end: var(--lumen-space-xs);
+}
+
+.pl-xs {
+  padding-inline-start: var(--lumen-space-xs);
+}
+
+.p-sm {
+  padding: var(--lumen-space-sm);
+}
+
+.px-sm {
+  padding-inline: var(--lumen-space-sm);
+}
+
+.py-sm {
+  padding-block: var(--lumen-space-sm);
+}
+
+.pt-sm {
+  padding-block-start: var(--lumen-space-sm);
+}
+
+.pr-sm {
+  padding-inline-end: var(--lumen-space-sm);
+}
+
+.pb-sm {
+  padding-block-end: var(--lumen-space-sm);
+}
+
+.pl-sm {
+  padding-inline-start: var(--lumen-space-sm);
+}
+
+.p-md {
+  padding: var(--lumen-space-md);
+}
+
+.px-md {
+  padding-inline: var(--lumen-space-md);
+}
+
+.py-md {
+  padding-block: var(--lumen-space-md);
+}
+
+.pt-md {
+  padding-block-start: var(--lumen-space-md);
+}
+
+.pr-md {
+  padding-inline-end: var(--lumen-space-md);
+}
+
+.pb-md {
+  padding-block-end: var(--lumen-space-md);
+}
+
+.pl-md {
+  padding-inline-start: var(--lumen-space-md);
+}
+
+.p-lg {
+  padding: var(--lumen-space-lg);
+}
+
+.px-lg {
+  padding-inline: var(--lumen-space-lg);
+}
+
+.py-lg {
+  padding-block: var(--lumen-space-lg);
+}
+
+.pt-lg {
+  padding-block-start: var(--lumen-space-lg);
+}
+
+.pr-lg {
+  padding-inline-end: var(--lumen-space-lg);
+}
+
+.pb-lg {
+  padding-block-end: var(--lumen-space-lg);
+}
+
+.pl-lg {
+  padding-inline-start: var(--lumen-space-lg);
+}
+
+.p-xl {
+  padding: var(--lumen-space-xl);
+}
+
+.px-xl {
+  padding-inline: var(--lumen-space-xl);
+}
+
+.py-xl {
+  padding-block: var(--lumen-space-xl);
+}
+
+.pt-xl {
+  padding-block-start: var(--lumen-space-xl);
+}
+
+.pr-xl {
+  padding-inline-end: var(--lumen-space-xl);
+}
+
+.pb-xl {
+  padding-block-end: var(--lumen-space-xl);
+}
+
+.pl-xl {
+  padding-inline-start: var(--lumen-space-xl);
+}
+
+.p-2xl {
+  padding: var(--lumen-space-2xl);
+}
+
+.px-2xl {
+  padding-inline: var(--lumen-space-2xl);
+}
+
+.py-2xl {
+  padding-block: var(--lumen-space-2xl);
+}
+
+.pt-2xl {
+  padding-block-start: var(--lumen-space-2xl);
+}
+
+.pr-2xl {
+  padding-inline-end: var(--lumen-space-2xl);
+}
+
+.pb-2xl {
+  padding-block-end: var(--lumen-space-2xl);
+}
+
+.pl-2xl {
+  padding-inline-start: var(--lumen-space-2xl);
+}
+
+.p-3xl {
+  padding: var(--lumen-space-3xl);
+}
+
+.px-3xl {
+  padding-inline: var(--lumen-space-3xl);
+}
+
+.py-3xl {
+  padding-block: var(--lumen-space-3xl);
+}
+
+.pt-3xl {
+  padding-block-start: var(--lumen-space-3xl);
+}
+
+.pr-3xl {
+  padding-inline-end: var(--lumen-space-3xl);
+}
+
+.pb-3xl {
+  padding-block-end: var(--lumen-space-3xl);
+}
+
+.pl-3xl {
+  padding-inline-start: var(--lumen-space-3xl);
+}

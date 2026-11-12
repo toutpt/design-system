@@ -1,0 +1,65 @@
+.display {
+  font: var(--lumen-font-weight-display) var(--lumen-font-size-display) /
+    var(--lumen-line-height-display) var(--lumen-font-family-display);
+  letter-spacing: var(--lumen-letter-spacing-display);
+}
+
+.headline-lg {
+  font: var(--lumen-font-weight-headline-lg) var(--lumen-font-size-headline-lg) /
+    var(--lumen-line-height-headline-lg) var(--lumen-font-family-headline-lg);
+  letter-spacing: var(--lumen-letter-spacing-headline-lg);
+}
+
+.headline-md {
+  font: var(--lumen-font-weight-headline-md) var(--lumen-font-size-headline-md) /
+    var(--lumen-line-height-headline-md) var(--lumen-font-family-headline-md);
+  letter-spacing: var(--lumen-letter-spacing-headline-md);
+}
+
+.headline-sm {
+  font: var(--lumen-font-weight-headline-sm) var(--lumen-font-size-headline-sm) /
+    var(--lumen-line-height-headline-sm) var(--lumen-font-family-headline-sm);
+  letter-spacing: var(--lumen-letter-spacing-headline-sm);
+}
+
+.title-md {
+  font: var(--lumen-font-weight-title-md) var(--lumen-font-size-title-md) /
+    var(--lumen-line-height-title-md) var(--lumen-font-family-title-md);
+  letter-spacing: var(--lumen-letter-spacing-title-md);
+}
+
+.body-lg {
+  font: var(--lumen-font-weight-body-lg) var(--lumen-font-size-body-lg) /
+    var(--lumen-line-height-body-lg) var(--lumen-font-family-body-lg);
+  letter-spacing: var(--lumen-letter-spacing-body-lg);
+}
+
+.body-md {
+  font: var(--lumen-font-weight-body-md) var(--lumen-font-size-body-md) /
+    var(--lumen-line-height-body-md) var(--lumen-font-family-body-md);
+  letter-spacing: var(--lumen-letter-spacing-body-md);
+}
+
+.body-sm {
+  font: var(--lumen-font-weight-body-sm) var(--lumen-font-size-body-sm) /
+    var(--lumen-line-height-body-sm) var(--lumen-font-family-body-sm);
+  letter-spacing: var(--lumen-letter-spacing-body-sm);
+}
+
+.label-lg {
+  font: var(--lumen-font-weight-label-lg) var(--lumen-font-size-label-lg) /
+    var(--lumen-line-height-label-lg) var(--lumen-font-family-label-lg);
+  letter-spacing: var(--lumen-letter-spacing-label-lg);
+}
+
+.label-md {
+  font: var(--lumen-font-weight-label-md) var(--lumen-font-size-label-md) /
+    var(--lumen-line-height-label-md) var(--lumen-font-family-label-md);
+  letter-spacing: var(--lumen-letter-spacing-label-md);
+}
+
+.caption {
+  font: var(--lumen-font-weight-caption) var(--lumen-font-size-caption) /
+    var(--lumen-line-height-caption) var(--lumen-font-family-caption);
+  letter-spacing: var(--lumen-letter-spacing-caption);
+}

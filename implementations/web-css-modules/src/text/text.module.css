@@ -1,0 +1,165 @@
+.text-start {
+  text-align: start;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-end {
+  text-align: end;
+}
+
+.text-justify {
+  text-align: justify;
+}
+
+.underline {
+  text-decoration-line: underline;
+}
+
+.line-through {
+  text-decoration-line: line-through;
+}
+
+.no-underline {
+  text-decoration-line: none;
+}
+
+.uppercase {
+  text-transform: uppercase;
+}
+
+.lowercase {
+  text-transform: lowercase;
+}
+
+.capitalize {
+  text-transform: capitalize;
+}
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.whitespace-nowrap {
+  white-space: nowrap;
+}
+
+.whitespace-pre {
+  white-space: pre;
+}
+
+.whitespace-pre-wrap {
+  white-space: pre-wrap;
+}
+
+.whitespace-pre-line {
+  white-space: pre-line;
+}
+
+.text-primary {
+  color: var(--lumen-color-primary);
+}
+
+.text-on-primary {
+  color: var(--lumen-color-on-primary);
+}
+
+.text-secondary {
+  color: var(--lumen-color-secondary);
+}
+
+.text-on-secondary {
+  color: var(--lumen-color-on-secondary);
+}
+
+.text-tertiary {
+  color: var(--lumen-color-tertiary);
+}
+
+.text-on-tertiary {
+  color: var(--lumen-color-on-tertiary);
+}
+
+.text-surface {
+  color: var(--lumen-color-surface);
+}
+
+.text-surface-container {
+  color: var(--lumen-color-surface-container);
+}
+
+.text-on-surface {
+  color: var(--lumen-color-on-surface);
+}
+
+.text-on-surface-variant {
+  color: var(--lumen-color-on-surface-variant);
+}
+
+.text-outline {
+  color: var(--lumen-color-outline);
+}
+
+.text-outline-strong {
+  color: var(--lumen-color-outline-strong);
+}
+
+.text-error {
+  color: var(--lumen-color-error);
+}
+
+.text-on-error {
+  color: var(--lumen-color-on-error);
+}
+
+.text-error-container {
+  color: var(--lumen-color-error-container);
+}
+
+.text-on-error-container {
+  color: var(--lumen-color-on-error-container);
+}
+
+.text-success {
+  color: var(--lumen-color-success);
+}
+
+.text-on-success {
+  color: var(--lumen-color-on-success);
+}
+
+.text-warning {
+  color: var(--lumen-color-warning);
+}
+
+.text-on-warning {
+  color: var(--lumen-color-on-warning);
+}
+
+.text-inverse-surface {
+  color: var(--lumen-color-inverse-surface);
+}
+
+.text-inverse-on-surface {
+  color: var(--lumen-color-inverse-on-surface);
+}
+
+.text-scrim {
+  color: var(--lumen-color-scrim);
+}
+
+.text-focus-ring {
+  color: var(--lumen-color-focus-ring);
+}
+
+.text-disabled-surface {
+  color: var(--lumen-color-disabled-surface);
+}
+
+.text-disabled-on-surface {
+  color: var(--lumen-color-disabled-on-surface);
+}

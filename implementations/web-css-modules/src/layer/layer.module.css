@@ -1,0 +1,23 @@
+.z-base {
+  z-index: var(--lumen-elevation-base);
+}
+
+.z-backdrop {
+  z-index: var(--lumen-elevation-backdrop);
+}
+
+.z-modal {
+  z-index: var(--lumen-elevation-modal);
+}
+
+.z-overlay {
+  z-index: var(--lumen-elevation-overlay);
+}
+
+.z-highest {
+  z-index: var(--lumen-elevation-highest);
+}
+
+.z-maximum {
+  z-index: var(--lumen-elevation-maximum);
+}

@@ -1,0 +1,23 @@
+.rounded-none {
+  border-radius: var(--lumen-radius-none);
+}
+
+.rounded-sm {
+  border-radius: var(--lumen-radius-sm);
+}
+
+.rounded-md {
+  border-radius: var(--lumen-radius-md);
+}
+
+.rounded-lg {
+  border-radius: var(--lumen-radius-lg);
+}
+
+.rounded-xl {
+  border-radius: var(--lumen-radius-xl);
+}
+
+.rounded-full {
+  border-radius: var(--lumen-radius-full);
+}

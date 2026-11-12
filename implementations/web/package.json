@@ -15,6 +15,7 @@
         "@storybook/react-vite": "^10.6.5",
         "@storybook/testing-library": "^0.2.2",
         "@toutpt/lumen-baseui-css": "workspace:^",
+        "@toutpt/lumen-css-modules": "workspace:^",
         "@toutpt/lumen-react": "workspace:^",
         "@toutpt/lumen-web-themes": "workspace:^",
         "@types/react": "^19.0.0",

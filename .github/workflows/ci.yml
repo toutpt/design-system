@@ -30,8 +30,10 @@ jobs:
         run: |
           pnpm --filter @toutpt/lumen-baseui-css run test:pack
           pnpm --filter @toutpt/lumen-react run test:pack
+          pnpm --filter @toutpt/lumen-css-modules run test:pack
 
       - name: Lint
         run: |
           pnpm lint
           pnpm --filter @toutpt/lumen-baseui-css run stylelint
+          pnpm --filter @toutpt/lumen-css-modules run stylelint

@@ -1,0 +1,32 @@
+type Css = {
+  "bg-primary": string;
+  "bg-on-primary": string;
+  "bg-secondary": string;
+  "bg-on-secondary": string;
+  "bg-tertiary": string;
+  "bg-on-tertiary": string;
+  "bg-surface": string;
+  "bg-surface-container": string;
+  "bg-on-surface": string;
+  "bg-on-surface-variant": string;
+  "bg-outline": string;
+  "bg-outline-strong": string;
+  "bg-error": string;
+  "bg-on-error": string;
+  "bg-error-container": string;
+  "bg-on-error-container": string;
+  "bg-success": string;
+  "bg-on-success": string;
+  "bg-warning": string;
+  "bg-on-warning": string;
+  "bg-inverse-surface": string;
+  "bg-inverse-on-surface": string;
+  "bg-scrim": string;
+  "bg-focus-ring": string;
+  "bg-disabled-surface": string;
+  "bg-disabled-on-surface": string;
+  "bg-transparent": string;
+};
+
+declare const classes: Css;
+export default classes;

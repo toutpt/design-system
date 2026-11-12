@@ -1,0 +1,107 @@
+.bg-primary {
+  background-color: var(--lumen-color-primary);
+}
+
+.bg-on-primary {
+  background-color: var(--lumen-color-on-primary);
+}
+
+.bg-secondary {
+  background-color: var(--lumen-color-secondary);
+}
+
+.bg-on-secondary {
+  background-color: var(--lumen-color-on-secondary);
+}
+
+.bg-tertiary {
+  background-color: var(--lumen-color-tertiary);
+}
+
+.bg-on-tertiary {
+  background-color: var(--lumen-color-on-tertiary);
+}
+
+.bg-surface {
+  background-color: var(--lumen-color-surface);
+}
+
+.bg-surface-container {
+  background-color: var(--lumen-color-surface-container);
+}
+
+.bg-on-surface {
+  background-color: var(--lumen-color-on-surface);
+}
+
+.bg-on-surface-variant {
+  background-color: var(--lumen-color-on-surface-variant);
+}
+
+.bg-outline {
+  background-color: var(--lumen-color-outline);
+}
+
+.bg-outline-strong {
+  background-color: var(--lumen-color-outline-strong);
+}
+
+.bg-error {
+  background-color: var(--lumen-color-error);
+}
+
+.bg-on-error {
+  background-color: var(--lumen-color-on-error);
+}
+
+.bg-error-container {
+  background-color: var(--lumen-color-error-container);
+}
+
+.bg-on-error-container {
+  background-color: var(--lumen-color-on-error-container);
+}
+
+.bg-success {
+  background-color: var(--lumen-color-success);
+}
+
+.bg-on-success {
+  background-color: var(--lumen-color-on-success);
+}
+
+.bg-warning {
+  background-color: var(--lumen-color-warning);
+}
+
+.bg-on-warning {
+  background-color: var(--lumen-color-on-warning);
+}
+
+.bg-inverse-surface {
+  background-color: var(--lumen-color-inverse-surface);
+}
+
+.bg-inverse-on-surface {
+  background-color: var(--lumen-color-inverse-on-surface);
+}
+
+.bg-scrim {
+  background-color: var(--lumen-color-scrim);
+}
+
+.bg-focus-ring {
+  background-color: var(--lumen-color-focus-ring);
+}
+
+.bg-disabled-surface {
+  background-color: var(--lumen-color-disabled-surface);
+}
+
+.bg-disabled-on-surface {
+  background-color: var(--lumen-color-disabled-on-surface);
+}
+
+.bg-transparent {
+  background-color: transparent;
+}

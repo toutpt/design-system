@@ -1,0 +1,11 @@
+.border {
+  border: var(--lumen-outline-width) solid var(--lumen-color-outline);
+}
+
+.border-strong {
+  border: var(--lumen-outline-width) solid var(--lumen-color-outline-strong);
+}
+
+.border-0 {
+  border: 0;
+}

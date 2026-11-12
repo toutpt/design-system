@@ -1,0 +1,71 @@
+.w-0 {
+  inline-size: 0;
+}
+
+.h-0 {
+  block-size: 0;
+}
+
+.w-auto {
+  inline-size: auto;
+}
+
+.h-auto {
+  block-size: auto;
+}
+
+.w-full {
+  inline-size: 100%;
+}
+
+.h-full {
+  block-size: 100%;
+}
+
+.w-screen {
+  inline-size: 100vw;
+}
+
+.h-screen {
+  block-size: 100vw;
+}
+
+.w-fit {
+  inline-size: fit-content;
+}
+
+.h-fit {
+  block-size: fit-content;
+}
+
+.w-min {
+  inline-size: min-content;
+}
+
+.h-min {
+  block-size: min-content;
+}
+
+.w-max {
+  inline-size: max-content;
+}
+
+.h-max {
+  block-size: max-content;
+}
+
+.min-w-0 {
+  min-inline-size: 0;
+}
+
+.min-h-0 {
+  min-block-size: 0;
+}
+
+.min-w-target {
+  min-inline-size: var(--lumen-space-target);
+}
+
+.min-h-target {
+  min-block-size: var(--lumen-space-target);
+}

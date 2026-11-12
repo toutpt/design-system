@@ -1,0 +1,46 @@
+{
+  "name": "@toutpt/lumen-css-modules",
+  "version": "0.0.0",
+  "description": "Core utility CSS modules for the lumen design system, exposed as a JavaScript package",
+  "keywords": [
+    "css-modules",
+    "design-system",
+    "lumen",
+    "utilities"
+  ],
+  "license": "MIT",
+  "author": "",
+  "files": [
+    "lib"
+  ],
+  "main": "lib/index.js",
+  "module": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": "./lib/index.js",
+    "./*.module.css": "./lib/*/*.module.css",
+    "./*": "./lib/*/index.js"
+  },
+  "scripts": {
+    "build": "pnpm run build:tsc && pnpm run cp:css",
+    "build:tsc": "tsc -p tsconfig.json",
+    "build:tsc:watch": "tsc -p tsconfig.json --watch",
+    "clean": "rimraf lib",
+    "cp:css": "cpx \"src/**/*.css\" lib",
+    "cp:css:watch": "cpx \"src/**/*.css\" lib --watch",
+    "stylelint": "stylelint \"src/**/*.css\"",
+    "stylelint:fix": "stylelint \"src/**/*.css\" --fix",
+    "format:write": "oxfmt --write .",
+    "format:check": "oxfmt --check .",
+    "test:pack": "node scripts/check-pack.mjs"
+  },
+  "devDependencies": {
+    "cpx2": "^9.0.0",
+    "oxfmt": "0.75.0",
+    "oxlint": "^1.90.0",
+    "rimraf": "^6.1.3",
+    "stylelint": "^17.16.0",
+    "stylelint-config-standard": "^40.0.0",
+    "typescript": "^7.0.2"
+  }
+}
