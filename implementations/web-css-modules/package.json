@@ -1,6 +1,6 @@
 {
   "name": "@toutpt/lumen-css-modules",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Core utility CSS modules for the lumen design system, exposed as a JavaScript package",
   "keywords": [
     "css-modules",

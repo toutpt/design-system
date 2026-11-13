@@ -1,6 +1,6 @@
 {
   "name": "@toutpt/lumen-cli",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "AI-native `lumen` CLI that exposes the Lumen design system knowledge base: list entities, read when-to-use docs, and fetch props tables.",
   "keywords": [
     "design-system",
