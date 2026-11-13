@@ -1,0 +1,65 @@
+/* Tree rows: VS Code explorer-style rows. Only row-specific rules live here;
+   everything else composes lumen-css-modules utilities (see TreeItem.tsx). */
+
+.Row {
+  display: flex;
+  align-items: center;
+  gap: var(--lumen-space-sm);
+  inline-size: 100%;
+  min-block-size: var(--lumen-space-target);
+  padding-inline-start: calc(
+    var(--lumen-space-sm) + var(--tree-item-depth, 0) * var(--lumen-space-md)
+  );
+  padding-inline-end: var(--lumen-space-sm);
+  border: 0;
+  border-inline-start: var(--lumen-outline-width) solid transparent;
+  background: transparent;
+  color: var(--lumen-color-on-surface);
+  font: inherit;
+  text-align: start;
+}
+
+.Interactive {
+  cursor: pointer;
+}
+
+.Interactive:hover,
+.Selected {
+  background-color: var(--lumen-color-surface);
+}
+
+.Selected {
+  border-inline-start-color: var(--lumen-color-primary);
+}
+
+.Row:focus-visible {
+  outline: var(--lumen-outline-width) solid var(--lumen-color-focus-ring);
+  outline-offset: calc(var(--lumen-space-focus-offset) * -1);
+}
+
+.Chevron {
+  color: var(--lumen-color-on-surface-variant);
+}
+
+.ChevronSpacer {
+  inline-size: 16px;
+  block-size: 16px;
+  flex: none;
+}
+
+.Leading {
+  display: inline-flex;
+  flex: none;
+  color: var(--lumen-color-on-surface-variant);
+}
+
+.Label {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.Trailing {
+  flex: none;
+  margin-inline-start: auto;
+  color: var(--lumen-color-on-surface-variant);
+}

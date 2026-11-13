@@ -71,7 +71,7 @@ An implementation is not done until it:
 | [`@toutpt/lumen-baseui-css`](implementations/web-baseui-css) | `implementations/web-baseui-css` | Base UI style maps wiring components to the semantic tokens. |
 | [`@toutpt/lumen-css-modules`](implementations/web-css-modules) | `implementations/web-css-modules` | CSS-modules-only layout utility classes, all resolved from the `--lumen-*` theme tokens. |
 | [`@toutpt/lumen-layout`](implementations/web-layout) | `implementations/web-layout` | React `AppShell` full-page layout components built on semantic tokens. |
-| [`@toutpt/lumen-react`](implementations/web-react) | `implementations/web-react` | React components for the design system (Banner). |
+| [`@toutpt/lumen-react`](implementations/web-react) | `implementations/web-react` | React components for the design system (`Banner`, `AccordionPanel`, `TreeItem`, `ChevronIcon`). |
 | [`@toutpt/lumen-icons`](icons/) | `icons/` | Shared monoline SVG icon set, one `currentColor` file per semantic name. |
 | [`@toutpt/lumen-cli`](tools/lumen-cli) | `tools/lumen-cli` | AI-native `lumen` command serving each package's knowledge base. |
 | [`@toutpt/web`](implementations/web) | `implementations/web` | Private Storybook application used to develop and document the web implementation. Not published. |

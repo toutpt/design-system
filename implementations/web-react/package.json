@@ -26,6 +26,10 @@
     "cp:css:watch": "cpx \"src/**/*.css\" lib --watch",
     "test:pack": "node scripts/check-pack.mjs"
   },
+  "dependencies": {
+    "@toutpt/lumen-css-modules": "workspace:^",
+    "@toutpt/lumen-icons": "workspace:^"
+  },
   "peerDependencies": {
     "react": ">=18.0.0"
   },

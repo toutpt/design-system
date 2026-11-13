@@ -14,7 +14,13 @@ try {
   const entries = execFileSync("tar", ["-tzf", join(dest, tarball)], { encoding: "utf8" }).split(
     "\n",
   );
-  const required = ["package/lib/index.js", "package/lib/banner/Banner.js"];
+  const required = [
+    "package/lib/index.js",
+    "package/lib/accordion-panel/AccordionPanel.js",
+    "package/lib/banner/Banner.js",
+    "package/lib/chevron-icon/ChevronIcon.js",
+    "package/lib/tree-item/TreeItem.js",
+  ];
   const missing = required.filter((entry) => !entries.includes(entry));
   if (missing.length > 0) {
     console.error(`Missing files in tarball: ${missing.join(", ")}`);

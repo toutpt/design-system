@@ -142,6 +142,13 @@ importers:
         version: 7.0.2
 
   implementations/web-react:
+    dependencies:
+      '@toutpt/lumen-css-modules':
+        specifier: workspace:^
+        version: link:../web-css-modules
+      '@toutpt/lumen-icons':
+        specifier: workspace:^
+        version: link:../../icons
     devDependencies:
       '@types/react':
         specifier: ^19.0.0
