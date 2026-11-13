@@ -1,14 +1,54 @@
 import type { Preview } from "@storybook/react";
 import "@toutpt/lumen-web-themes/themes.css";
+import {
+  registerVsxThemes,
+  lumenThemeItems,
+  vsxThemeItems,
+} from "../src/vsx-bridge";
+
+registerVsxThemes();
 
 const preview: Preview = {
   decorators: [
-    (Story) => (
-      <div data-theme="reference">
-        <Story />
-      </div>
-    ),
+    (Story, context) => {
+      const theme: string = context.globals?.lumenTheme ?? "reference";
+      // Paint the canvas with the theme's own surface token so dark themes
+      // (e.g. "dark", "vsx-dark-modern") get a dark background automatically.
+      const canvasStyle = {
+        minHeight: "100vh",
+        background: "var(--lumen-color-surface)",
+        color: "var(--lumen-color-on-surface)",
+      } as const;
+      if (theme.startsWith("vsx-")) {
+        // A VSX theme only overrides --lumen-color-*; wrap it in the
+        // reference kit so typography, spacing, radius and elevation tokens
+        // still resolve.
+        return (
+          <div data-theme="reference">
+            <div data-theme={theme} style={canvasStyle}>
+              <Story />
+            </div>
+          </div>
+        );
+      }
+      return (
+        <div data-theme={theme} style={canvasStyle}>
+          <Story />
+        </div>
+      );
+    },
   ],
+  globalTypes: {
+    lumenTheme: {
+      title: "Theme",
+      defaultValue: "reference",
+      toolbar: {
+        icon: "paintbrush",
+        dynamicTitle: true,
+        items: [...lumenThemeItems, ...vsxThemeItems],
+      },
+    },
+  },
   parameters: {
     controls: {
       matchers: {
