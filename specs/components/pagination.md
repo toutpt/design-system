@@ -2,6 +2,10 @@
 
 Pagination moves through pages within one result set.
 
+Inspiration: [shadcn/ui Pagination](https://ui.shadcn.com/docs/components/base/pagination)
+(nav landmark, previous/next with labelled chevrons, numbered items with
+`aria-current="page"` on the current one).
+
 ## YAML keys
 
 - `pagination` (+ `hover`, `focus`)

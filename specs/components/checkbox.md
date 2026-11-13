@@ -2,6 +2,10 @@
 
 Checkboxes select any number of independent options.
 
+Inspiration: [shadcn/ui Checkbox](https://ui.shadcn.com/docs/components/base/checkbox)
+(20px rounded-sm box, animated check indicator, indeterminate dash state,
+label on the trailing edge).
+
 ## YAML keys
 
 - `checkbox` (+ `checked`, `disabled`)

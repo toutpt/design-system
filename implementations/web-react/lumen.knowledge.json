@@ -13,6 +13,30 @@
       "slug": "form",
       "name": "FormPattern",
       "description": "Canonical form recipe for React apps: react-hook-form for state and validation, Base UI + Lumen styles, token-based gaps, one primary submit plus a cancel action."
+    },
+    {
+      "type": "component",
+      "slug": "checkbox",
+      "name": "Checkbox",
+      "description": "Native checkbox with clickable label, 20px glyph, check/dash shape state (never color alone), indeterminate support. Spec: specs/components/checkbox.md."
+    },
+    {
+      "type": "component",
+      "slug": "text-input",
+      "name": "TextInput",
+      "description": "Single-line or multiline text field with persistent label, helper/error text via aria-describedby, aria-invalid on error. Spec: specs/components/text-input.md."
+    },
+    {
+      "type": "component",
+      "slug": "select",
+      "name": "Select",
+      "description": "Native select with persistent label, chevron, helper/error text, disabled and required states. Spec: specs/components/select.md."
+    },
+    {
+      "type": "component",
+      "slug": "pagination",
+      "name": "Pagination",
+      "description": "Nav landmark with previous/next, windowed numbered pages, aria-current on the current page. Spec: specs/components/pagination.md."
     }
   ]
 }

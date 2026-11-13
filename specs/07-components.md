@@ -33,12 +33,17 @@ implementation evidence.
 ### Input and selection
 
 - [Text input](components/text-input.md)
+- [Select](components/select.md)
 - [Checkbox](components/checkbox.md)
 - [Radio](components/radio.md)
 - [Switch](components/switch.md)
 - [Chip](components/chip.md)
 - [Tabs](components/tabs.md)
 - [Pagination](components/pagination.md)
+
+### Data display
+
+- [Table](components/table.md)
 
 ### Containers and feedback
 

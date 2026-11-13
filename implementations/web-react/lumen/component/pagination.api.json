@@ -1,0 +1,11 @@
+{
+  "name": "PaginationProps",
+  "props": [
+    { "name": "currentPage", "type": "number", "required": true, "description": "Current page, 1-based; clamped into [1, totalPages]." },
+    { "name": "totalPages", "type": "number", "required": true, "description": "Total number of pages; values below 1 are treated as 1." },
+    { "name": "onPageChange", "type": "(page: number) => void", "required": false, "description": "Called with the 1-based page when a page control is activated." },
+    { "name": "disabled", "type": "boolean", "required": false, "description": "Disables the whole navigation." },
+    { "name": "siblingCount", "type": "number", "required": false, "default": "1", "description": "Sibling pages shown on each side of the current page." },
+    { "name": "className", "type": "string", "required": false, "description": "Additional class name." }
+  ]
+}

@@ -336,6 +336,40 @@ components:
   pagination-disabled:
     backgroundColor: "{colors.disabled-surface}"
     textColor: "{colors.disabled-on-surface}"
+  select:
+    backgroundColor: "{colors.surface-container}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.sm}"
+    height: "{spacing.target}"
+  select-hover:
+    backgroundColor: "{colors.surface}"
+  select-focus:
+    backgroundColor: "{colors.surface-container}"
+    textColor: "{colors.on-surface}"
+  select-disabled:
+    backgroundColor: "{colors.disabled-surface}"
+    textColor: "{colors.disabled-on-surface}"
+  select-error:
+    backgroundColor: "{colors.surface-container}"
+    textColor: "{colors.on-surface}"
+  table:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.body-md}"
+  table-header:
+    backgroundColor: "{colors.surface-container}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.label-md}"
+  table-row-hover:
+    backgroundColor: "{colors.surface-container}"
+  table-row-selected:
+    backgroundColor: "{colors.surface-container}"
+    textColor: "{colors.primary}"
+  table-row-disabled:
+    backgroundColor: "{colors.disabled-surface}"
+    textColor: "{colors.disabled-on-surface}"
 ---
 
 # Lumen (reference)

@@ -71,14 +71,15 @@ An implementation is not done until it:
 | [`@toutpt/lumen-baseui-css`](implementations/web-baseui-css) | `implementations/web-baseui-css` | Base UI style maps wiring components to the semantic tokens. |
 | [`@toutpt/lumen-css-modules`](implementations/web-css-modules) | `implementations/web-css-modules` | CSS-modules-only layout utility classes, all resolved from the `--lumen-*` theme tokens. |
 | [`@toutpt/lumen-layout`](implementations/web-layout) | `implementations/web-layout` | React `AppShell` full-page layout components built on semantic tokens. |
-| [`@toutpt/lumen-react`](implementations/web-react) | `implementations/web-react` | React components for the design system (`Banner`, `AccordionPanel`, `TreeItem`, `ChevronIcon`). |
+| [`@toutpt/lumen-react`](implementations/web-react) | `implementations/web-react` | React components for the design system (`Banner`, `AccordionPanel`, `TreeItem`, `ChevronIcon`, `Checkbox`, `TextInput`, `Select`, `Pagination`). |
+| [`@toutpt/lumen-table`](implementations/web-table) | `implementations/web-table` | TanStack Table based `LumenTable` data table with sorting, filtering, row selection and pagination, built on semantic tokens. |
 | [`@toutpt/lumen-icons`](icons/) | `icons/` | Shared monoline SVG icon set, one `currentColor` file per semantic name. |
 | [`@toutpt/lumen-cli`](tools/lumen-cli) | `tools/lumen-cli` | AI-native `lumen` command serving each package's knowledge base. |
 | [`@toutpt/web`](implementations/web) | `implementations/web` | Private Storybook application used to develop and document the web implementation. Not published. |
 
 ## Package releases
 
-The publishable packages are `@toutpt/lumen-web-themes`, `@toutpt/lumen-baseui-css`, `@toutpt/lumen-icons`, and `@toutpt/lumen-cli` (the AI-native `lumen` command that serves each package's `lumen.knowledge.json` knowledge base); `@toutpt/web` is a private application and is not published.
+The publishable packages are `@toutpt/lumen-web-themes`, `@toutpt/lumen-baseui-css`, `@toutpt/lumen-css-modules`, `@toutpt/lumen-layout`, `@toutpt/lumen-react`, `@toutpt/lumen-table`, `@toutpt/lumen-icons`, and `@toutpt/lumen-cli` (the AI-native `lumen` command that serves each package's `lumen.knowledge.json` knowledge base); `@toutpt/web` is a private application and is not published.
 
 For each package change that should be released, run `pnpm changeset` and select the affected package or packages, the semver bump (`patch`, `minor`, or `major`), and a summary. Commit the generated `.changeset/*.md` file with the change. Package selection and bump intent are explicit in that file; commit messages and changed paths do not determine releases.
 

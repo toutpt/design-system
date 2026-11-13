@@ -1,0 +1,260 @@
+.Container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lumen-space-sm);
+  box-sizing: border-box;
+  border: 1px solid var(--lumen-color-outline);
+  border-radius: var(--lumen-radius-md);
+  background-color: var(--lumen-color-surface);
+  color: var(--lumen-color-on-surface);
+  font: var(--lumen-font-weight-body-md) var(--lumen-font-size-body-md) /
+    var(--lumen-line-height-body-md) var(--lumen-font-family-body-md);
+  overflow: hidden;
+}
+
+.Toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--lumen-space-md);
+  padding: var(--lumen-space-sm) var(--lumen-space-md);
+  border-bottom: 1px solid var(--lumen-color-outline);
+}
+
+.GlobalFilter {
+  box-sizing: border-box;
+  min-inline-size: 240px;
+  min-block-size: var(--lumen-space-target);
+  padding: var(--lumen-space-xs) var(--lumen-space-sm);
+  border: 1px solid var(--lumen-color-outline-strong);
+  border-radius: var(--lumen-radius-sm);
+  background-color: var(--lumen-color-surface);
+  color: var(--lumen-color-on-surface);
+  font: inherit;
+}
+
+.GlobalFilter::placeholder {
+  color: var(--lumen-color-on-surface-variant);
+}
+
+.GlobalFilter:focus-visible {
+  outline: var(--lumen-outline-width) solid var(--lumen-color-focus-ring);
+  outline-offset: var(--lumen-space-focus-offset);
+}
+
+.ScrollContainer {
+  overflow-x: auto;
+}
+
+.Table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.Head {
+  background-color: var(--lumen-color-surface-container);
+}
+
+.HeadRow {
+  border-bottom: 1px solid var(--lumen-color-outline);
+}
+
+.HeadCell {
+  padding: var(--lumen-space-xs) var(--lumen-space-md);
+  text-align: start;
+  font: var(--lumen-font-weight-label-md) var(--lumen-font-size-label-md) /
+    var(--lumen-line-height-label-md) var(--lumen-font-family-label-md);
+  color: var(--lumen-color-on-surface);
+  vertical-align: middle;
+}
+
+.SelectHeadCell,
+.SelectCell {
+  inline-size: 1%;
+  padding: var(--lumen-space-xs) var(--lumen-space-sm);
+  text-align: center;
+  vertical-align: middle;
+}
+
+.SortButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lumen-space-xs);
+  min-block-size: var(--lumen-space-target);
+  margin: calc(var(--lumen-space-target) * -0.5) 0;
+  padding: 0 var(--lumen-space-xs);
+  border: none;
+  border-radius: var(--lumen-radius-sm);
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.SortButton:hover {
+  background-color: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.SortButton:active {
+  background-color: color-mix(in srgb, currentColor 16%, transparent);
+}
+
+.SortButton:focus-visible {
+  outline: var(--lumen-outline-width) solid var(--lumen-color-focus-ring);
+  outline-offset: var(--lumen-space-focus-offset);
+}
+
+.HeadCellLabel {
+  min-inline-size: 0;
+}
+
+.SortIcon {
+  display: inline-flex;
+  flex: none;
+  inline-size: 16px;
+  block-size: 16px;
+  color: var(--lumen-color-on-surface-variant);
+}
+
+.SortIcon svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.SortIcon .arrow-up,
+.SortIcon .arrow-down {
+  opacity: 0.35;
+}
+
+.SortIcon[data-sorted="asc"] .arrow-up,
+.SortIcon[data-sorted="desc"] .arrow-down {
+  opacity: 1;
+  color: var(--lumen-color-primary);
+}
+
+.Body {
+  background-color: var(--lumen-color-surface);
+}
+
+.Row {
+  border-bottom: 1px solid var(--lumen-color-outline);
+}
+
+.Row:last-child {
+  border-bottom: none;
+}
+
+.Row:hover {
+  background-color: color-mix(in srgb, var(--lumen-color-on-surface) 6%, transparent);
+}
+
+.Row[data-state="selected"] {
+  background-color: color-mix(in srgb, var(--lumen-color-primary) 12%, transparent);
+}
+
+.Row[data-state="selected"]:hover {
+  background-color: color-mix(in srgb, var(--lumen-color-primary) 18%, transparent);
+}
+
+.Cell {
+  padding: var(--lumen-space-sm) var(--lumen-space-md);
+  color: var(--lumen-color-on-surface);
+  vertical-align: middle;
+}
+
+.Empty {
+  padding: var(--lumen-space-xl) var(--lumen-space-md);
+  text-align: center;
+  color: var(--lumen-color-on-surface-variant);
+}
+
+.Checkbox {
+  inline-size: 18px;
+  block-size: 18px;
+  accent-color: var(--lumen-color-primary);
+  cursor: pointer;
+}
+
+.Pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lumen-space-md);
+  padding: var(--lumen-space-sm) var(--lumen-space-md);
+  border-top: 1px solid var(--lumen-color-outline);
+  color: var(--lumen-color-on-surface-variant);
+  font: var(--lumen-font-weight-body-sm) var(--lumen-font-size-body-sm) /
+    var(--lumen-line-height-body-sm) var(--lumen-font-family-body-sm);
+}
+
+.SelectedInfo {
+  margin-inline-end: auto;
+}
+
+.PageSizeLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lumen-space-xs);
+}
+
+.PageSize {
+  min-block-size: var(--lumen-space-target);
+  padding: var(--lumen-space-xs) var(--lumen-space-xs);
+  border: 1px solid var(--lumen-color-outline-strong);
+  border-radius: var(--lumen-radius-sm);
+  background-color: var(--lumen-color-surface);
+  color: var(--lumen-color-on-surface);
+  font: inherit;
+}
+
+.PageSize:focus-visible {
+  outline: var(--lumen-outline-width) solid var(--lumen-color-focus-ring);
+  outline-offset: var(--lumen-space-focus-offset);
+}
+
+.PageInfo {
+  white-space: nowrap;
+}
+
+.PageButtons {
+  display: inline-flex;
+  gap: var(--lumen-space-xs);
+  margin-inline-start: auto;
+}
+
+.PageButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--lumen-space-target);
+  block-size: var(--lumen-space-target);
+  padding: 0;
+  border: none;
+  border-radius: var(--lumen-radius-full);
+  background-color: transparent;
+  color: var(--lumen-color-on-surface);
+  cursor: pointer;
+}
+
+.PageButton svg {
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.PageButton:hover:not(:disabled) {
+  background-color: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.PageButton:active:not(:disabled) {
+  background-color: color-mix(in srgb, currentColor 20%, transparent);
+}
+
+.PageButton:focus-visible {
+  outline: var(--lumen-outline-width) solid var(--lumen-color-focus-ring);
+  outline-offset: var(--lumen-space-focus-offset);
+}
+
+.PageButton:disabled {
+  color: var(--lumen-color-disabled-on-surface);
+  cursor: default;
+}

@@ -1,0 +1,91 @@
+.Field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lumen-space-xs);
+  box-sizing: border-box;
+}
+
+.Label {
+  color: var(--lumen-color-on-surface);
+  font: var(--lumen-font-weight-label-md) var(--lumen-font-size-label-md) /
+    var(--lumen-line-height-label-md) var(--lumen-font-family-label-md);
+}
+
+.RequiredCue {
+  color: var(--lumen-color-on-surface-variant);
+  font: var(--lumen-font-weight-caption) var(--lumen-font-size-caption) /
+    var(--lumen-line-height-caption) var(--lumen-font-family-caption);
+}
+
+.Control {
+  box-sizing: border-box;
+  min-block-size: var(--lumen-space-target);
+  padding: var(--lumen-space-sm);
+  border: 1px solid var(--lumen-color-outline);
+  border-radius: var(--lumen-radius-md);
+  background-color: var(--lumen-color-surface-container);
+  color: var(--lumen-color-on-surface);
+  font: var(--lumen-font-weight-body-md) var(--lumen-font-size-body-md) /
+    var(--lumen-line-height-body-md) var(--lumen-font-family-body-md);
+}
+
+.Control::placeholder {
+  color: var(--lumen-color-on-surface-variant);
+}
+
+.Control:focus-visible {
+  outline: var(--lumen-outline-width) solid var(--lumen-color-focus-ring);
+  outline-offset: var(--lumen-space-focus-offset);
+}
+
+textarea.Control {
+  min-block-size: 88px;
+  resize: vertical;
+}
+
+.Field[data-invalid="true"] .Control {
+  border-color: var(--lumen-color-error);
+}
+
+.Control:disabled {
+  border-color: var(--lumen-color-disabled-on-surface);
+  background-color: var(--lumen-color-disabled-surface);
+  color: var(--lumen-color-disabled-on-surface);
+}
+
+.Control:disabled::placeholder {
+  color: var(--lumen-color-disabled-on-surface);
+}
+
+.Field[data-disabled="true"] .Label,
+.Field[data-disabled="true"] .RequiredCue,
+.Field[data-disabled="true"] .HelperText {
+  color: var(--lumen-color-disabled-on-surface);
+}
+
+.HelperText {
+  color: var(--lumen-color-on-surface-variant);
+  font: var(--lumen-font-weight-caption) var(--lumen-font-size-caption) /
+    var(--lumen-line-height-caption) var(--lumen-font-family-caption);
+}
+
+.ErrorText {
+  display: flex;
+  align-items: center;
+  gap: var(--lumen-space-xs);
+  color: var(--lumen-color-error);
+  font: var(--lumen-font-weight-caption) var(--lumen-font-size-caption) /
+    var(--lumen-line-height-caption) var(--lumen-font-family-caption);
+}
+
+.Icon {
+  display: inline-flex;
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.Icon svg {
+  inline-size: 100%;
+  block-size: 100%;
+}

@@ -1,0 +1,30 @@
+type Css = {
+  Container: string;
+  Toolbar: string;
+  GlobalFilter: string;
+  ScrollContainer: string;
+  Table: string;
+  Head: string;
+  HeadRow: string;
+  HeadCell: string;
+  HeadCellLabel: string;
+  SelectHeadCell: string;
+  SelectCell: string;
+  SortButton: string;
+  SortIcon: string;
+  Body: string;
+  Row: string;
+  Cell: string;
+  Empty: string;
+  Checkbox: string;
+  Pagination: string;
+  SelectedInfo: string;
+  PageSizeLabel: string;
+  PageSize: string;
+  PageInfo: string;
+  PageButtons: string;
+  PageButton: string;
+};
+
+declare const classes: Css;
+export default classes;

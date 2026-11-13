@@ -1,0 +1,79 @@
+.Pagination {
+  display: inline-flex;
+}
+
+.List {
+  display: flex;
+  align-items: center;
+  gap: var(--lumen-space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.Control {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--lumen-space-target);
+  min-block-size: var(--lumen-space-target);
+  box-sizing: border-box;
+  padding: var(--lumen-space-xs);
+  border: none;
+  border-radius: var(--lumen-radius-md);
+  background-color: var(--lumen-color-surface-container);
+  color: var(--lumen-color-on-surface);
+  font: var(--lumen-font-weight-label-lg) var(--lumen-font-size-label-lg) /
+    var(--lumen-line-height-label-lg) var(--lumen-font-family-label-lg);
+  cursor: pointer;
+}
+
+.Control svg {
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.Control:hover:not(:disabled):not([aria-current="page"]) {
+  background-color: var(--lumen-color-surface);
+}
+
+.Control:active:not(:disabled):not([aria-current="page"]) {
+  background-color: var(--lumen-color-surface);
+}
+
+.Control:focus-visible {
+  outline: var(--lumen-outline-width) solid var(--lumen-color-focus-ring);
+  outline-offset: var(--lumen-space-focus-offset);
+}
+
+/* Current page: filled primary shape plus on-primary text, never color alone. */
+.Control[aria-current="page"] {
+  background-color: var(--lumen-color-primary);
+  color: var(--lumen-color-on-primary);
+}
+
+.Control:disabled {
+  background-color: var(--lumen-color-disabled-surface);
+  color: var(--lumen-color-disabled-on-surface);
+  cursor: default;
+}
+
+.Ellipsis {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--lumen-space-target);
+  min-block-size: var(--lumen-space-target);
+  color: var(--lumen-color-on-surface);
+  font: var(--lumen-font-weight-label-lg) var(--lumen-font-size-label-lg) /
+    var(--lumen-line-height-label-lg) var(--lumen-font-family-label-lg);
+  user-select: none;
+}
+
+/* Directional chevrons mirror in RTL; page numbers do not. */
+[dir="rtl"] .Prev svg,
+[dir="rtl"] .Next svg {
+  transform: scaleX(-1);
+}

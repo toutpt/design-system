@@ -3,6 +3,10 @@
 Text inputs collect a single-line value. Multiline entry follows the same
 label, error, and focus rules.
 
+Inspiration: [shadcn/ui Input](https://ui.shadcn.com/docs/components/base/input)
+and [Field](https://ui.shadcn.com/docs/components/base/field) (label above the
+control, helper/error text below, focus ring, disabled treatment).
+
 ## YAML keys
 
 - `input` (+ `focus`, `disabled`, `error`)

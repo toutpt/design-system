@@ -1,0 +1,12 @@
+{
+  "$schema": "@toutpt/lumen-cli/knowledge.schema.json",
+  "package": "@toutpt/lumen-table",
+  "entities": [
+    {
+      "type": "component",
+      "slug": "table",
+      "name": "LumenTable",
+      "description": "Data table built on TanStack Table with sortable headers, global filter, row selection and pagination. Styled with --lumen-* semantic tokens; no MUI dependency."
+    }
+  ]
+}
