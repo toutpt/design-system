@@ -1,0 +1,88 @@
+/* Shell-specific rules only: grid areas, full-page height, centering cap,
+   panel widths, hairline separators, skip-link mechanics, and the compact
+   single-column stacking. Everything else composes lumen-css-modules
+   utilities (see AppShell.tsx). */
+
+.AppShell {
+  display: grid;
+  grid-template-areas:
+    "header header header"
+    "side-panel main property-panel"
+    "side-panel playground-panel property-panel"
+    "footer footer footer";
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  max-inline-size: var(--lumen-content-max);
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+}
+
+.SkipLink {
+  inset-block-start: var(--lumen-space-sm);
+  inset-inline-start: var(--lumen-space-sm);
+  clip-path: inset(50%);
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.SkipLink:focus-visible {
+  clip-path: none;
+  inline-size: auto;
+  block-size: auto;
+  outline: var(--lumen-outline-width) solid var(--lumen-color-focus-ring);
+  outline-offset: var(--lumen-space-focus-offset);
+}
+
+.Header {
+  grid-area: header;
+  border-block-end: var(--lumen-outline-width) solid var(--lumen-color-outline);
+}
+
+.Main {
+  grid-area: main;
+}
+
+.SidePanel {
+  grid-area: side-panel;
+  inline-size: clamp(240px, 22vw, 320px);
+  border-inline-end: var(--lumen-outline-width) solid var(--lumen-color-outline);
+}
+
+.PropertyPanel {
+  grid-area: property-panel;
+  inline-size: clamp(240px, 22vw, 320px);
+  border-inline-start: var(--lumen-outline-width) solid var(--lumen-color-outline);
+}
+
+.PlaygroundPanel {
+  grid-area: playground-panel;
+  border-block-start: var(--lumen-outline-width) solid var(--lumen-color-outline);
+}
+
+.Footer {
+  grid-area: footer;
+  border-block-start: var(--lumen-outline-width) solid var(--lumen-color-outline);
+}
+
+/* Below the expanded breakpoint (specs/03-layout.md) the panels no longer
+   fit side by side: everything stacks in a single column. */
+@media (width < 840px) {
+  .AppShell {
+    grid-template-areas:
+      "header"
+      "side-panel"
+      "main"
+      "playground-panel"
+      "property-panel"
+      "footer";
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto auto;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .SidePanel,
+  .PropertyPanel {
+    inline-size: auto;
+  }
+}
