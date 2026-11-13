@@ -48,21 +48,23 @@ const AutocompleteExample = () => {
         className={InputStyle.Input}
         placeholder="Search fruits..."
       />
-      <Autocomplete.Positioner className={ComboboxStyle.Positioner}>
-        <Autocomplete.Popup className={ComboboxStyle.Popup}>
-          <Autocomplete.List className={ComboboxStyle.List}>
-          {items.map((item) => (
-            <Autocomplete.Item 
-              key={item.value}
-              className={ComboboxStyle.Row}
-              value={item.label}
-            >
-              {item.label}
-            </Autocomplete.Item>
-          ))}
-          </Autocomplete.List>
-        </Autocomplete.Popup>
-      </Autocomplete.Positioner>
+      <Autocomplete.Portal>
+        <Autocomplete.Positioner className={ComboboxStyle.Positioner}>
+          <Autocomplete.Popup className={ComboboxStyle.Popup}>
+            <Autocomplete.List className={ComboboxStyle.List}>
+            {items.map((item) => (
+              <Autocomplete.Item 
+                key={item.value}
+                className={ComboboxStyle.Row}
+                value={item.label}
+              >
+                {item.label}
+              </Autocomplete.Item>
+            ))}
+            </Autocomplete.List>
+          </Autocomplete.Popup>
+        </Autocomplete.Positioner>
+      </Autocomplete.Portal>
     </Autocomplete.Root>
   );
 };
@@ -85,21 +87,23 @@ export const WithDefaultValue: Story = {
         className={InputStyle.Input}
         placeholder="Search fruits..."
       />
-      <Autocomplete.Positioner className={ComboboxStyle.Positioner}>
-        <Autocomplete.Popup className={ComboboxStyle.Popup}>
-          <Autocomplete.List className={ComboboxStyle.List}>
-          {items.map((item) => (
-            <Autocomplete.Item 
-              key={item.value}
-              className={ComboboxStyle.Row}
-              value={item.label}
-            >
-              {item.label}
-            </Autocomplete.Item>
-          ))}
-          </Autocomplete.List>
-        </Autocomplete.Popup>
-      </Autocomplete.Positioner>
+      <Autocomplete.Portal>
+        <Autocomplete.Positioner className={ComboboxStyle.Positioner}>
+          <Autocomplete.Popup className={ComboboxStyle.Popup}>
+            <Autocomplete.List className={ComboboxStyle.List}>
+            {items.map((item) => (
+              <Autocomplete.Item 
+                key={item.value}
+                className={ComboboxStyle.Row}
+                value={item.label}
+              >
+                {item.label}
+              </Autocomplete.Item>
+            ))}
+            </Autocomplete.List>
+          </Autocomplete.Popup>
+        </Autocomplete.Positioner>
+      </Autocomplete.Portal>
     </Autocomplete.Root>
   ),
 };

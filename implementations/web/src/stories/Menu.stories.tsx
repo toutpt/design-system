@@ -108,20 +108,22 @@ export const ContextMenu: Story = {
             Context Menu Area
           </div>
         </ContextMenuPrimitive.Trigger>
-        <ContextMenuPrimitive.Positioner className={MenuStyle.Positioner}>
-          <ContextMenuPrimitive.Popup className={MenuStyle.Popup}>
-            <ContextMenuPrimitive.Item className={MenuStyle.Item} key="copy">
-              Copy
-            </ContextMenuPrimitive.Item>
-            <ContextMenuPrimitive.Item className={MenuStyle.Item} key="paste">
-              Paste
-            </ContextMenuPrimitive.Item>
-            <ContextMenuPrimitive.Separator className={SeparatorStyle.Separator} />
-            <ContextMenuPrimitive.Item className={MenuStyle.Item} key="properties">
-              Properties
-            </ContextMenuPrimitive.Item>
-          </ContextMenuPrimitive.Popup>
-        </ContextMenuPrimitive.Positioner>
+        <ContextMenuPrimitive.Portal>
+          <ContextMenuPrimitive.Positioner className={MenuStyle.Positioner}>
+            <ContextMenuPrimitive.Popup className={MenuStyle.Popup}>
+              <ContextMenuPrimitive.Item className={MenuStyle.Item} key="copy">
+                Copy
+              </ContextMenuPrimitive.Item>
+              <ContextMenuPrimitive.Item className={MenuStyle.Item} key="paste">
+                Paste
+              </ContextMenuPrimitive.Item>
+              <ContextMenuPrimitive.Separator className={SeparatorStyle.Separator} />
+              <ContextMenuPrimitive.Item className={MenuStyle.Item} key="properties">
+                Properties
+              </ContextMenuPrimitive.Item>
+            </ContextMenuPrimitive.Popup>
+          </ContextMenuPrimitive.Positioner>
+        </ContextMenuPrimitive.Portal>
       </ContextMenuPrimitive.Root>
     </div>
   ),

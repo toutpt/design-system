@@ -45,16 +45,18 @@ const PopoverWithTrigger = () => {
         <Popover.Trigger className={ButtonStyle.Button}>
           Trigger
         </Popover.Trigger>
-        <Popover.Positioner className={PopoverStyle.Positioner}>
-          <Popover.Popup className={PopoverStyle.Popup}>
-            <Popover.Arrow className={PopoverStyle.ArRow} />
-            <div style={{ padding: "1rem" }}>
-              <h3 style={{ margin: "0 0 0.5rem 0" }}>Popover Title</h3>
-              <p style={{ margin: "0" }}>This is popover content with more information.</p>
-            </div>
-            <Popover.Close className={PopoverStyle.Close}>Close</Popover.Close>
-          </Popover.Popup>
-        </Popover.Positioner>
+        <Popover.Portal>
+          <Popover.Positioner className={PopoverStyle.Positioner}>
+            <Popover.Popup className={PopoverStyle.Popup}>
+              <Popover.Arrow className={PopoverStyle.ArRow} />
+              <div style={{ padding: "1rem" }}>
+                <h3 style={{ margin: "0 0 0.5rem 0" }}>Popover Title</h3>
+                <p style={{ margin: "0" }}>This is popover content with more information.</p>
+              </div>
+              <Popover.Close className={PopoverStyle.Close}>Close</Popover.Close>
+            </Popover.Popup>
+          </Popover.Positioner>
+        </Popover.Portal>
       </Popover.Root>
     </div>
   );
@@ -68,16 +70,18 @@ export const Default: Story = {
     <div style={{ padding: "2rem" }}>
       <Popover.Root {...args}>
         <Popover.Trigger className={ButtonStyle.Button}>Open Popover</Popover.Trigger>
-        <Popover.Positioner className={PopoverStyle.Positioner} side="bottom">
-          <Popover.Popup className={PopoverStyle.Popup}>
-            <Popover.Arrow className={PopoverStyle.ArRow} />
-            <div style={{ padding: "1rem" }}>
-              <h3>Popover Title</h3>
-              <p>This is a default popover.</p>
-            </div>
-            <Popover.Close className={PopoverStyle.Close}>Close</Popover.Close>
-          </Popover.Popup>
-        </Popover.Positioner>
+        <Popover.Portal>
+          <Popover.Positioner className={PopoverStyle.Positioner} side="bottom">
+            <Popover.Popup className={PopoverStyle.Popup}>
+              <Popover.Arrow className={PopoverStyle.ArRow} />
+              <div style={{ padding: "1rem" }}>
+                <h3>Popover Title</h3>
+                <p>This is a default popover.</p>
+              </div>
+              <Popover.Close className={PopoverStyle.Close}>Close</Popover.Close>
+            </Popover.Popup>
+          </Popover.Positioner>
+        </Popover.Portal>
       </Popover.Root>
     </div>
   ),
@@ -96,15 +100,17 @@ export const TopPlacement: Story = {
     <div style={{ padding: "5rem 2rem 2rem 2rem" }}>
       <Popover.Root {...args}>
         <Popover.Trigger className={ButtonStyle.Button}>Top Popover</Popover.Trigger>
-        <Popover.Positioner className={PopoverStyle.Positioner} side="top">
-          <Popover.Popup className={PopoverStyle.Popup}>
-            <Popover.Arrow className={PopoverStyle.ArRow} />
-            <div style={{ padding: "1rem" }}>
-              <h3>Top Popover</h3>
-              <p>This popover appears above the trigger.</p>
-            </div>
-          </Popover.Popup>
-        </Popover.Positioner>
+        <Popover.Portal>
+          <Popover.Positioner className={PopoverStyle.Positioner} side="top">
+            <Popover.Popup className={PopoverStyle.Popup}>
+              <Popover.Arrow className={PopoverStyle.ArRow} />
+              <div style={{ padding: "1rem" }}>
+                <h3>Top Popover</h3>
+                <p>This popover appears above the trigger.</p>
+              </div>
+            </Popover.Popup>
+          </Popover.Positioner>
+        </Popover.Portal>
       </Popover.Root>
     </div>
   ),

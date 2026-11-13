@@ -1,4 +1,5 @@
 import type { Preview } from "@storybook/react";
+import { themes } from "storybook/theming";
 import "@toutpt/lumen-web-themes/themes.css";
 import {
   registerVsxThemes,
@@ -58,7 +59,7 @@ const preview: Preview = {
     },
     docs: {
       theme: {
-        base: "light",
+        ...themes.light,
         brandTitle: "Lumen Design System - Base UI CSS",
         brandUrl: "https://github.com/toutpt/design-system",
       },

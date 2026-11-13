@@ -49,21 +49,23 @@ const ComboboxExample = () => {
       <Combobox.Trigger className={ButtonStyle.Button} aria-label="Toggle options">
         Options
       </Combobox.Trigger>
-      <Combobox.Positioner className={ComboboxStyle.Positioner}>
-        <Combobox.Popup className={ComboboxStyle.Popup}>
-          <Combobox.List className={ComboboxStyle.List}>
-          {items.map((item) => (
-            <Combobox.Item
-              key={item.value}
-              className={ComboboxStyle.Row}
-              value={item.value}
-            >
-              {item.label}
-            </Combobox.Item>
-          ))}
-          </Combobox.List>
-        </Combobox.Popup>
-      </Combobox.Positioner>
+      <Combobox.Portal>
+        <Combobox.Positioner className={ComboboxStyle.Positioner}>
+          <Combobox.Popup className={ComboboxStyle.Popup}>
+            <Combobox.List className={ComboboxStyle.List}>
+            {items.map((item) => (
+              <Combobox.Item
+                key={item.value}
+                className={ComboboxStyle.Row}
+                value={item.value}
+              >
+                {item.label}
+              </Combobox.Item>
+            ))}
+            </Combobox.List>
+          </Combobox.Popup>
+        </Combobox.Positioner>
+      </Combobox.Portal>
     </Combobox.Root>
   );
 };
@@ -86,21 +88,23 @@ export const WithDefaultValue: Story = {
       <Combobox.Trigger className={ButtonStyle.Button} aria-label="Toggle options">
         Options
       </Combobox.Trigger>
-      <Combobox.Positioner className={ComboboxStyle.Positioner}>
-        <Combobox.Popup className={ComboboxStyle.Popup}>
-          <Combobox.List className={ComboboxStyle.List}>
-          {items.map((item) => (
-            <Combobox.Item
-              key={item.value}
-              className={ComboboxStyle.Row}
-              value={item.value}
-            >
-              {item.label}
-            </Combobox.Item>
-          ))}
-          </Combobox.List>
-        </Combobox.Popup>
-      </Combobox.Positioner>
+      <Combobox.Portal>
+        <Combobox.Positioner className={ComboboxStyle.Positioner}>
+          <Combobox.Popup className={ComboboxStyle.Popup}>
+            <Combobox.List className={ComboboxStyle.List}>
+            {items.map((item) => (
+              <Combobox.Item
+                key={item.value}
+                className={ComboboxStyle.Row}
+                value={item.value}
+              >
+                {item.label}
+              </Combobox.Item>
+            ))}
+            </Combobox.List>
+          </Combobox.Popup>
+        </Combobox.Positioner>
+      </Combobox.Portal>
     </Combobox.Root>
   ),
 };

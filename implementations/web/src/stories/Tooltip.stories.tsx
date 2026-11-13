@@ -22,12 +22,14 @@ export const Default: Story = {
     <Tooltip.Root {...args}>
       <Tooltip.Trigger className={ButtonStyle.Button}>Hover me
       </Tooltip.Trigger>
-      <Tooltip.Positioner className={TooltipStyle.Positioner} side="top">
-        <Tooltip.Popup className={TooltipStyle.Popup}>
-          <Tooltip.Arrow className={TooltipStyle.ArRow} />
-          This is a tooltip
-        </Tooltip.Popup>
-      </Tooltip.Positioner>
+      <Tooltip.Portal>
+        <Tooltip.Positioner className={TooltipStyle.Positioner} side="top">
+          <Tooltip.Popup className={TooltipStyle.Popup}>
+            <Tooltip.Arrow className={TooltipStyle.ArRow} />
+            This is a tooltip
+          </Tooltip.Popup>
+        </Tooltip.Positioner>
+      </Tooltip.Portal>
     </Tooltip.Root>
   ),
 };
@@ -40,12 +42,14 @@ export const BottomPlacement: Story = {
       <Tooltip.Trigger className={ButtonStyle.Button}>
         Hover for bottom tooltip
       </Tooltip.Trigger>
-      <Tooltip.Positioner className={TooltipStyle.Positioner} side="bottom">
-        <Tooltip.Popup className={TooltipStyle.Popup}>
-          <Tooltip.Arrow className={TooltipStyle.ArRow} />
-          Tooltip on bottom
-        </Tooltip.Popup>
-      </Tooltip.Positioner>
+      <Tooltip.Portal>
+        <Tooltip.Positioner className={TooltipStyle.Positioner} side="bottom">
+          <Tooltip.Popup className={TooltipStyle.Popup}>
+            <Tooltip.Arrow className={TooltipStyle.ArRow} />
+            Tooltip on bottom
+          </Tooltip.Popup>
+        </Tooltip.Positioner>
+      </Tooltip.Portal>
     </Tooltip.Root>
   ),
 };
@@ -59,12 +63,14 @@ export const LeftPlacement: Story = {
         <Tooltip.Trigger className={ButtonStyle.Button}>
           Hover for left tooltip
         </Tooltip.Trigger>
-        <Tooltip.Positioner className={TooltipStyle.Positioner} side="left">
-          <Tooltip.Popup className={TooltipStyle.Popup}>
-            <Tooltip.Arrow className={TooltipStyle.ArRow} />
-            Tooltip on left
-          </Tooltip.Popup>
-        </Tooltip.Positioner>
+        <Tooltip.Portal>
+          <Tooltip.Positioner className={TooltipStyle.Positioner} side="left">
+            <Tooltip.Popup className={TooltipStyle.Popup}>
+              <Tooltip.Arrow className={TooltipStyle.ArRow} />
+              Tooltip on left
+            </Tooltip.Popup>
+          </Tooltip.Positioner>
+        </Tooltip.Portal>
       </Tooltip.Root>
     </div>
   ),
@@ -78,12 +84,14 @@ export const RightPlacement: Story = {
       <Tooltip.Trigger className={ButtonStyle.Button}>
         Hover for right tooltip
       </Tooltip.Trigger>
-      <Tooltip.Positioner className={TooltipStyle.Positioner} side="right">
-        <Tooltip.Popup className={TooltipStyle.Popup}>
-          <Tooltip.Arrow className={TooltipStyle.ArRow} />
-          Tooltip on right
-        </Tooltip.Popup>
-      </Tooltip.Positioner>
+      <Tooltip.Portal>
+        <Tooltip.Positioner className={TooltipStyle.Positioner} side="right">
+          <Tooltip.Popup className={TooltipStyle.Popup}>
+            <Tooltip.Arrow className={TooltipStyle.ArRow} />
+            Tooltip on right
+          </Tooltip.Popup>
+        </Tooltip.Positioner>
+      </Tooltip.Portal>
     </Tooltip.Root>
   ),
 };
@@ -95,45 +103,53 @@ export const AllPlacements: Story = {
       <Tooltip.Root>
         <Tooltip.Trigger className={ButtonStyle.Button}>Top
         </Tooltip.Trigger>
-        <Tooltip.Positioner className={TooltipStyle.Positioner} side="top">
-          <Tooltip.Popup className={TooltipStyle.Popup}>
-            <Tooltip.Arrow className={TooltipStyle.ArRow} />
-            Top tooltip
-          </Tooltip.Popup>
-        </Tooltip.Positioner>
+        <Tooltip.Portal>
+          <Tooltip.Positioner className={TooltipStyle.Positioner} side="top">
+            <Tooltip.Popup className={TooltipStyle.Popup}>
+              <Tooltip.Arrow className={TooltipStyle.ArRow} />
+              Top tooltip
+            </Tooltip.Popup>
+          </Tooltip.Positioner>
+        </Tooltip.Portal>
       </Tooltip.Root>
       
       <Tooltip.Root>
         <Tooltip.Trigger className={ButtonStyle.Button}>Bottom
         </Tooltip.Trigger>
-        <Tooltip.Positioner className={TooltipStyle.Positioner} side="bottom">
-          <Tooltip.Popup className={TooltipStyle.Popup}>
-            <Tooltip.Arrow className={TooltipStyle.ArRow} />
-            Bottom tooltip
-          </Tooltip.Popup>
-        </Tooltip.Positioner>
+        <Tooltip.Portal>
+          <Tooltip.Positioner className={TooltipStyle.Positioner} side="bottom">
+            <Tooltip.Popup className={TooltipStyle.Popup}>
+              <Tooltip.Arrow className={TooltipStyle.ArRow} />
+              Bottom tooltip
+            </Tooltip.Popup>
+          </Tooltip.Positioner>
+        </Tooltip.Portal>
       </Tooltip.Root>
       
       <Tooltip.Root>
         <Tooltip.Trigger className={ButtonStyle.Button}>Left
         </Tooltip.Trigger>
-        <Tooltip.Positioner className={TooltipStyle.Positioner} side="left">
-          <Tooltip.Popup className={TooltipStyle.Popup}>
-            <Tooltip.Arrow className={TooltipStyle.ArRow} />
-            Left tooltip
-          </Tooltip.Popup>
-        </Tooltip.Positioner>
+        <Tooltip.Portal>
+          <Tooltip.Positioner className={TooltipStyle.Positioner} side="left">
+            <Tooltip.Popup className={TooltipStyle.Popup}>
+              <Tooltip.Arrow className={TooltipStyle.ArRow} />
+              Left tooltip
+            </Tooltip.Popup>
+          </Tooltip.Positioner>
+        </Tooltip.Portal>
       </Tooltip.Root>
       
       <Tooltip.Root>
         <Tooltip.Trigger className={ButtonStyle.Button}>Right
         </Tooltip.Trigger>
-        <Tooltip.Positioner className={TooltipStyle.Positioner} side="right">
-          <Tooltip.Popup className={TooltipStyle.Popup}>
-            <Tooltip.Arrow className={TooltipStyle.ArRow} />
-            Right tooltip
-          </Tooltip.Popup>
-        </Tooltip.Positioner>
+        <Tooltip.Portal>
+          <Tooltip.Positioner className={TooltipStyle.Positioner} side="right">
+            <Tooltip.Popup className={TooltipStyle.Popup}>
+              <Tooltip.Arrow className={TooltipStyle.ArRow} />
+              Right tooltip
+            </Tooltip.Popup>
+          </Tooltip.Positioner>
+        </Tooltip.Portal>
       </Tooltip.Root>
     </div>
   ),
