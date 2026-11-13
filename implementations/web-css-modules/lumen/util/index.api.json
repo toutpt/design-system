@@ -1,0 +1,17 @@
+{
+  "name": "@toutpt/lumen-css-modules",
+  "props": [
+    {
+      "name": "clx",
+      "type": "(...args: ClassNameArg[]) => string",
+      "required": true,
+      "description": "Class-name combiner"
+    },
+    {
+      "name": "lumen",
+      "type": "LumenClasses",
+      "required": true,
+      "description": "Lumen class-map helper"
+    }
+  ]
+}

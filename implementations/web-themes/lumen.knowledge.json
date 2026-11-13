@@ -1,0 +1,30 @@
+{
+  "$schema": "@toutpt/lumen-cli/knowledge.schema.json",
+  "package": "@toutpt/lumen-web-themes",
+  "entities": [
+    {
+      "type": "theme",
+      "slug": "reference",
+      "name": "reference",
+      "description": "Default light OEM shell. Baseline for lint, contrast, and screenshots."
+    },
+    {
+      "type": "theme",
+      "slug": "dark",
+      "name": "dark",
+      "description": "Inverse surfaces. Catches hardcoded light colors."
+    },
+    {
+      "type": "theme",
+      "slug": "high-contrast",
+      "name": "high-contrast",
+      "description": "Maximum contrast and stronger focus. AAA / forced-colors stress test."
+    },
+    {
+      "type": "theme",
+      "slug": "oem-warm",
+      "name": "oem-warm",
+      "description": "Different brand hue and corner radius. Catches hardcoded brand color and shape."
+    }
+  ]
+}

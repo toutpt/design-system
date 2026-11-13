@@ -1,0 +1,240 @@
+{
+  "$schema": "@toutpt/lumen-cli/knowledge.schema.json",
+  "package": "@toutpt/lumen-baseui-css",
+  "entities": [
+    {
+      "type": "component",
+      "slug": "accordion",
+      "name": "AccordionStyle",
+      "description": "Lumen style map for the Base UI Accordion primitive."
+    },
+    {
+      "type": "component",
+      "slug": "autocomplete",
+      "name": "AutocompleteStyle",
+      "description": "Lumen style map for the Base UI Autocomplete primitive."
+    },
+    {
+      "type": "component",
+      "slug": "avatar",
+      "name": "AvatarStyle",
+      "description": "Lumen style map for the Base UI Avatar primitive."
+    },
+    {
+      "type": "component",
+      "slug": "button",
+      "name": "ButtonStyle",
+      "description": "Lumen style map for the Base UI Button primitive."
+    },
+    {
+      "type": "component",
+      "slug": "checkbox",
+      "name": "CheckboxStyle",
+      "description": "Lumen style map for the Base UI Checkbox primitive."
+    },
+    {
+      "type": "component",
+      "slug": "checkbox-group",
+      "name": "CheckboxGroupStyle",
+      "description": "Lumen style map for the Base UI CheckboxGroup primitive."
+    },
+    {
+      "type": "component",
+      "slug": "combobox",
+      "name": "ComboboxStyle",
+      "description": "Lumen style map for the Base UI Combobox primitive."
+    },
+    {
+      "type": "component",
+      "slug": "context-menu",
+      "name": "ContextMenuStyle",
+      "description": "Lumen style map for the Base UI ContextMenu primitive."
+    },
+    {
+      "type": "component",
+      "slug": "dialog",
+      "name": "DialogStyle",
+      "description": "Lumen style map for the Base UI Dialog primitive."
+    },
+    {
+      "type": "component",
+      "slug": "drawer",
+      "name": "DrawerStyle",
+      "description": "Lumen style map for the Base UI Drawer primitive."
+    },
+    {
+      "type": "component",
+      "slug": "field",
+      "name": "FieldStyle",
+      "description": "Lumen style map for the Base UI Field primitive."
+    },
+    {
+      "type": "component",
+      "slug": "fieldset",
+      "name": "FieldsetStyle",
+      "description": "Lumen style map for the Base UI Fieldset primitive."
+    },
+    {
+      "type": "component",
+      "slug": "form",
+      "name": "FormStyle",
+      "description": "Lumen style map for the Base UI Form primitive."
+    },
+    {
+      "type": "component",
+      "slug": "input",
+      "name": "InputStyle",
+      "description": "Lumen style map for the Base UI Input primitive."
+    },
+    {
+      "type": "component",
+      "slug": "input-group",
+      "name": "InputGroupStyle",
+      "description": "Lumen style map for the Base UI InputGroup primitive."
+    },
+    {
+      "type": "component",
+      "slug": "listbox",
+      "name": "ListboxStyle",
+      "description": "Lumen style map for the Base UI Listbox primitive."
+    },
+    {
+      "type": "component",
+      "slug": "menu",
+      "name": "MenuStyle",
+      "description": "Lumen style map for the Base UI Menu primitive."
+    },
+    {
+      "type": "component",
+      "slug": "menubar",
+      "name": "MenubarStyle",
+      "description": "Lumen style map for the Base UI Menubar primitive."
+    },
+    {
+      "type": "component",
+      "slug": "meter",
+      "name": "MeterStyle",
+      "description": "Lumen style map for the Base UI Meter primitive."
+    },
+    {
+      "type": "component",
+      "slug": "navigation-menu",
+      "name": "NavigationMenuStyle",
+      "description": "Lumen style map for the Base UI NavigationMenu primitive."
+    },
+    {
+      "type": "component",
+      "slug": "number-field",
+      "name": "NumberFieldStyle",
+      "description": "Lumen style map for the Base UI NumberField primitive."
+    },
+    {
+      "type": "component",
+      "slug": "option",
+      "name": "OptionStyle",
+      "description": "Lumen style map for the Base UI Option primitive."
+    },
+    {
+      "type": "component",
+      "slug": "otp-field",
+      "name": "OtpFieldStyle",
+      "description": "Lumen style map for the Base UI OtpField primitive."
+    },
+    {
+      "type": "component",
+      "slug": "popover",
+      "name": "PopoverStyle",
+      "description": "Lumen style map for the Base UI Popover primitive."
+    },
+    {
+      "type": "component",
+      "slug": "preview-card",
+      "name": "PreviewCardStyle",
+      "description": "Lumen style map for the Base UI PreviewCard primitive."
+    },
+    {
+      "type": "component",
+      "slug": "progress",
+      "name": "ProgressStyle",
+      "description": "Lumen style map for the Base UI Progress primitive."
+    },
+    {
+      "type": "component",
+      "slug": "radio",
+      "name": "RadioStyle",
+      "description": "Lumen style map for the Base UI Radio primitive."
+    },
+    {
+      "type": "component",
+      "slug": "radio-group",
+      "name": "RadioGroupStyle",
+      "description": "Lumen style map for the Base UI RadioGroup primitive."
+    },
+    {
+      "type": "component",
+      "slug": "scroll-area",
+      "name": "ScrollAreaStyle",
+      "description": "Lumen style map for the Base UI ScrollArea primitive."
+    },
+    {
+      "type": "component",
+      "slug": "select",
+      "name": "SelectStyle",
+      "description": "Lumen style map for the Base UI Select primitive."
+    },
+    {
+      "type": "component",
+      "slug": "separator",
+      "name": "SeparatorStyle",
+      "description": "Lumen style map for the Base UI Separator primitive."
+    },
+    {
+      "type": "component",
+      "slug": "slider",
+      "name": "SliderStyle",
+      "description": "Lumen style map for the Base UI Slider primitive."
+    },
+    {
+      "type": "component",
+      "slug": "switch",
+      "name": "SwitchStyle",
+      "description": "Lumen style map for the Base UI Switch primitive."
+    },
+    {
+      "type": "component",
+      "slug": "tabs",
+      "name": "TabsStyle",
+      "description": "Lumen style map for the Base UI Tabs primitive."
+    },
+    {
+      "type": "component",
+      "slug": "toast",
+      "name": "ToastStyle",
+      "description": "Lumen style map for the Base UI Toast primitive."
+    },
+    {
+      "type": "component",
+      "slug": "toggle",
+      "name": "ToggleStyle",
+      "description": "Lumen style map for the Base UI Toggle primitive."
+    },
+    {
+      "type": "component",
+      "slug": "toggle-group",
+      "name": "ToggleGroupStyle",
+      "description": "Lumen style map for the Base UI ToggleGroup primitive."
+    },
+    {
+      "type": "component",
+      "slug": "toolbar",
+      "name": "ToolbarStyle",
+      "description": "Lumen style map for the Base UI Toolbar primitive."
+    },
+    {
+      "type": "component",
+      "slug": "tooltip",
+      "name": "TooltipStyle",
+      "description": "Lumen style map for the Base UI Tooltip primitive."
+    }
+  ]
+}

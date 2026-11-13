@@ -7,7 +7,9 @@
   "author": "",
   "main": "lib/index.js",
   "files": [
-    "lib"
+    "lib",
+    "lumen.knowledge.json",
+    "lumen"
   ],
   "module": "lib/index.js",
   "types": "lib/index.d.ts",
@@ -22,7 +24,8 @@
     "stylelint:fix": "stylelint \"src/**/*.css\" --fix",
     "format:write": "oxfmt --write .",
     "format:check": "oxfmt --check .",
-    "test:pack": "node scripts/check-pack.mjs"
+    "test:pack": "node scripts/check-pack.mjs",
+    "generate:knowledge": "node scripts/generate-knowledge.mjs"
   },
   "devDependencies": {
     "cpx2": "^9.0.0",

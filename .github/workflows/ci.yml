@@ -31,6 +31,11 @@ jobs:
           pnpm --filter @toutpt/lumen-baseui-css run test:pack
           pnpm --filter @toutpt/lumen-react run test:pack
           pnpm --filter @toutpt/lumen-css-modules run test:pack
+          pnpm --filter @toutpt/lumen-cli run test:pack
+          pnpm --filter @toutpt/lumen-cli run test
+
+      - name: Validate knowledge base
+        run: node tools/lumen-cli/lib/cli.js doctor
 
       - name: Lint
         run: |

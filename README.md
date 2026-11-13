@@ -65,7 +65,7 @@ An implementation is not done until it:
 
 ## Package releases
 
-The publishable packages are `@toutpt/lumen-web-themes` and `@toutpt/lumen-baseui-css`; `@toutpt/web` is a private application and is not published.
+The publishable packages are `@toutpt/lumen-web-themes`, `@toutpt/lumen-baseui-css`, and `@toutpt/lumen-cli` (the AI-native `lumen` command that serves each package's `lumen.knowledge.json` knowledge base); `@toutpt/web` is a private application and is not published.
 
 For each package change that should be released, run `pnpm changeset` and select the affected package or packages, the semver bump (`patch`, `minor`, or `major`), and a summary. Commit the generated `.changeset/*.md` file with the change. Package selection and bump intent are explicit in that file; commit messages and changed paths do not determine releases.
 

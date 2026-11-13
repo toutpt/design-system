@@ -1,0 +1,59 @@
+{
+  "name": "AutocompleteStyle",
+  "props": [
+    {
+      "name": "Trigger",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class for the Trigger part of Autocomplete"
+    },
+    {
+      "name": "Value",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class for the Value part of Autocomplete"
+    },
+    {
+      "name": "Empty",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class for the Empty part of Autocomplete"
+    },
+    {
+      "name": "Field",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class for the Field part of Autocomplete"
+    },
+    {
+      "name": "Input",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class for the Input part of Autocomplete"
+    },
+    {
+      "name": "InputGroup",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class for the InputGroup part of Autocomplete"
+    },
+    {
+      "name": "Popup",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class for the Popup part of Autocomplete"
+    },
+    {
+      "name": "Item",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class for the Item part of Autocomplete"
+    },
+    {
+      "name": "List",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class for the List part of Autocomplete"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "@toutpt/lumen-cli/knowledge.schema.json",
+  "package": "@toutpt/lumen-react",
+  "entities": [
+    {
+      "type": "component",
+      "slug": "banner",
+      "name": "Banner",
+      "description": "Page-level status banner. Text label is always rendered; color is never the only cue."
+    }
+  ]
+}

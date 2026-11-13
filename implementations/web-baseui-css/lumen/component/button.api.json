@@ -1,0 +1,11 @@
+{
+  "name": "ButtonStyle",
+  "props": [
+    {
+      "name": "Button",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class for the Button part of Button"
+    }
+  ]
+}

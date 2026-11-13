@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/toutpt/design-system/lumen.knowledge.schema.json",
+  "title": "Lumen knowledge manifest",
+  "description": "Shipped by each @toutpt/* package as lumen.knowledge.json so the lumen CLI can index its entities. Entities are pointers, never normative token values.",
+  "type": "object",
+  "required": ["package", "entities"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "package": { "type": "string", "description": "Package name, must match package.json." },
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "slug", "name", "description"],
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Knowledge category, e.g. component, token, theme, util.",
+            "examples": ["component", "token", "theme", "util"]
+          },
+          "slug": {
+            "type": "string",
+            "description": "Import slug of the entity. Empty string means the package root."
+          },
+          "name": {
+            "type": "string",
+            "description": "Named import exposed at that slug."
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "One-line summary shown by `lumen <type>`."
+          }
+        }
+      }
+    }
+  }
+}

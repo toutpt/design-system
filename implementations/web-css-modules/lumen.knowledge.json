@@ -1,0 +1,114 @@
+{
+  "$schema": "@toutpt/lumen-cli/knowledge.schema.json",
+  "package": "@toutpt/lumen-css-modules",
+  "entities": [
+    {
+      "type": "util",
+      "slug": "",
+      "name": "clx",
+      "description": "Class-name combiner exported from the package root."
+    },
+    {
+      "type": "util",
+      "slug": "",
+      "name": "lumen",
+      "description": "Lumen class-map helper exported from the package root."
+    },
+    {
+      "type": "util",
+      "slug": "background",
+      "name": "Background",
+      "description": "Background utility classes from @toutpt/lumen-css-modules."
+    },
+    {
+      "type": "util",
+      "slug": "border",
+      "name": "Border",
+      "description": "Border utility classes from @toutpt/lumen-css-modules."
+    },
+    {
+      "type": "util",
+      "slug": "display",
+      "name": "Display",
+      "description": "Display utility classes from @toutpt/lumen-css-modules."
+    },
+    {
+      "type": "util",
+      "slug": "flex",
+      "name": "Flex",
+      "description": "Flex utility classes from @toutpt/lumen-css-modules."
+    },
+    {
+      "type": "util",
+      "slug": "font",
+      "name": "Font",
+      "description": "Font utility classes from @toutpt/lumen-css-modules."
+    },
+    {
+      "type": "util",
+      "slug": "grid",
+      "name": "Grid",
+      "description": "Grid utility classes from @toutpt/lumen-css-modules."
+    },
+    {
+      "type": "util",
+      "slug": "layer",
+      "name": "Layer",
+      "description": "Layer utility classes from @toutpt/lumen-css-modules."
+    },
+    {
+      "type": "util",
+      "slug": "layout",
+      "name": "Layout",
+      "description": "Layout utility classes from @toutpt/lumen-css-modules."
+    },
+    {
+      "type": "util",
+      "slug": "margin",
+      "name": "Margin",
+      "description": "Margin utility classes from @toutpt/lumen-css-modules."
+    },
+    {
+      "type": "util",
+      "slug": "overflow",
+      "name": "Overflow",
+      "description": "Overflow utility classes from @toutpt/lumen-css-modules."
+    },
+    {
+      "type": "util",
+      "slug": "padding",
+      "name": "Padding",
+      "description": "Padding utility classes from @toutpt/lumen-css-modules."
+    },
+    {
+      "type": "util",
+      "slug": "patterns",
+      "name": "Patterns",
+      "description": "Patterns utility classes from @toutpt/lumen-css-modules."
+    },
+    {
+      "type": "util",
+      "slug": "position",
+      "name": "Position",
+      "description": "Position utility classes from @toutpt/lumen-css-modules."
+    },
+    {
+      "type": "util",
+      "slug": "radius",
+      "name": "Radius",
+      "description": "Radius utility classes from @toutpt/lumen-css-modules."
+    },
+    {
+      "type": "util",
+      "slug": "sizing",
+      "name": "Sizing",
+      "description": "Sizing utility classes from @toutpt/lumen-css-modules."
+    },
+    {
+      "type": "util",
+      "slug": "text",
+      "name": "Text",
+      "description": "Text utility classes from @toutpt/lumen-css-modules."
+    }
+  ]
+}
