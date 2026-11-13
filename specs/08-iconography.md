@@ -18,7 +18,7 @@ Icons that convey meaning use `on-surface`, `primary`, or status `on-*` tokens â
 
 ## Style
 
-Simple, 2px stroke-like geometric set (platform default icon fonts are allowed if they meet size and contrast: Fluent, Material Symbols, and a web SVG set). Do not mix filled and outlined families in the same toolbar.
+Simple, 2px stroke-like geometric set (platform default icon fonts are allowed if they meet size and contrast: Fluent, Material Symbols, and a web SVG set). Do not mix filled and outlined families in the same toolbar. The shared web SVG set ships as [`@toutpt/lumen-icons`](../icons/) and follows the asset-level rules in [09-icon-assets.md](09-icon-assets.md).
 
 ## Accessibility
 

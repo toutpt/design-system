@@ -1,4 +1,5 @@
 packages:
+  - "icons"
   - "implementations/*"
   - "themes"
   - "example/*"

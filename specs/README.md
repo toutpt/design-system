@@ -16,6 +16,7 @@ If prose here and a theme kit disagree on a hex value, the kit wins. If they dis
 | [07-components.md](07-components.md) | Component index and shared rules |
 | [components/](components/) | Per-component anatomy, states, keyboard, and evidence |
 | [08-iconography.md](08-iconography.md) | Icons and contrast |
+| [09-icon-assets.md](09-icon-assets.md) | Icon asset authoring, naming, and SVG file rules |
 | [platforms/web.md](platforms/web.md) | CSS, DOM, browsers |
 | [platforms/windows.md](platforms/windows.md) | WinUI / native Windows |
 | [platforms/android.md](platforms/android.md) | Material / native Android |

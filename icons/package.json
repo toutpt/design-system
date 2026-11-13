@@ -1,0 +1,20 @@
+{
+  "name": "@toutpt/lumen-icons",
+  "version": "0.0.0",
+  "description": "Monoline SVG icon set for the lumen design system",
+  "keywords": [
+    "icons",
+    "svg",
+    "design-system",
+    "lumen"
+  ],
+  "license": "MIT",
+  "files": [
+    "*.svg",
+    "README.md"
+  ],
+  "exports": {
+    "./*.svg": "./*.svg",
+    "./README.md": "./README.md"
+  }
+}
