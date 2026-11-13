@@ -7,6 +7,12 @@
       "slug": "banner",
       "name": "Banner",
       "description": "Page-level status banner. Text label is always rendered; color is never the only cue."
+    },
+    {
+      "type": "pattern",
+      "slug": "form",
+      "name": "FormPattern",
+      "description": "Canonical form recipe for React apps: react-hook-form for state and validation, Base UI + Lumen styles, token-based gaps, one primary submit plus a cancel action."
     }
   ]
 }

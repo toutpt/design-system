@@ -7,3 +7,5 @@ import { Form } from "@base-ui/react/form";
 import { FormStyle } from "@toutpt/lumen-baseui-css";
 ```
 
+In a React app, build forms with the form pattern from `@toutpt/lumen-react` (`lumen pattern form`): react-hook-form for state and validation, these style maps for appearance.
+
