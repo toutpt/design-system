@@ -1,0 +1,15 @@
+.Dialog {
+  background: var(--lumen-color-surface);
+  color: var(--lumen-color-on-surface);
+  border: none;
+  border-radius: var(--lumen-radius-md);
+  padding: var(--lumen-space-md);
+  box-shadow: var(--lumen-elevation-modal);
+  max-inline-size: 90vw;
+  max-block-size: 90vh;
+  margin: auto;
+}
+
+.Dialog::backdrop {
+  background-color: var(--lumen-color-scrim);
+}

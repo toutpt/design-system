@@ -9,7 +9,7 @@ import { Button } from "@base-ui/react/button";
 import { ButtonStyle } from "@toutpt/lumen-baseui-css";
 
 const meta: Meta<typeof Menu.Root> = {
-  title: "Components/Menu",
+  title: "BaseUI/Menu",
   component: Menu.Root,
   argTypes: {
     open: {

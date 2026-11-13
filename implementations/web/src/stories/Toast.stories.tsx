@@ -5,7 +5,7 @@ import { Button } from "@base-ui/react/button";
 import { ButtonStyle } from "@toutpt/lumen-baseui-css";
 
 const meta: Meta = {
-  title: "Components/Toast",
+  title: "BaseUI/Toast",
   component: Toast.Provider,
   tags: ["autodocs"],
 };

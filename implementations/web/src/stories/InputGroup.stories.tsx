@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { InputGroupStyle } from "@toutpt/lumen-baseui-css";
 
 const meta: Meta = {
-  title: "Components/InputGroup",
+  title: "BaseUI/InputGroup",
   component: () => null,
   tags: ["autodocs"],
 };

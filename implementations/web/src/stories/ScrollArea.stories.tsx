@@ -3,7 +3,7 @@ import { ScrollArea } from "@base-ui/react/scroll-area";
 import { ScrollAreaStyle } from "@toutpt/lumen-baseui-css";
 
 const meta: Meta<typeof ScrollArea.Root> = {
-  title: "Components/ScrollArea",
+  title: "BaseUI/ScrollArea",
   component: ScrollArea.Root,
   tags: ["autodocs"],
 };

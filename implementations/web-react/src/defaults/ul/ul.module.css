@@ -1,0 +1,11 @@
+.Ul {
+  margin: 0;
+  padding-inline-start: var(--lumen-space-md);
+  color: var(--lumen-color-on-surface);
+  font: var(--lumen-font-weight-body-md) var(--lumen-font-size-body-md) /
+    var(--lumen-line-height-body-md) var(--lumen-font-family-body-md);
+}
+
+.Ul li:not(:last-child) {
+  margin-block-end: var(--lumen-space-xs);
+}

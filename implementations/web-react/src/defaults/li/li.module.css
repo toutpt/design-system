@@ -1,0 +1,10 @@
+.Li {
+  color: var(--lumen-color-on-surface);
+  padding-block: var(--lumen-space-xs);
+  font: var(--lumen-font-weight-body-md) var(--lumen-font-size-body-md) /
+    var(--lumen-line-height-body-md) var(--lumen-font-family-body-md);
+}
+
+.Li::marker {
+  color: var(--lumen-color-on-surface-variant);
+}

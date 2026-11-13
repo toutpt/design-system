@@ -27,6 +27,7 @@
     "test:pack": "node scripts/check-pack.mjs"
   },
   "dependencies": {
+    "@floating-ui/react": "^0.27.16",
     "@toutpt/lumen-css-modules": "workspace:^",
     "@toutpt/lumen-icons": "workspace:^"
   },

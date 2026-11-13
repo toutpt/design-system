@@ -4,7 +4,7 @@ import { TooltipStyle } from "@toutpt/lumen-baseui-css";
 import { ButtonStyle } from "@toutpt/lumen-baseui-css";
 
 const meta: Meta<typeof Tooltip.Root> = {
-  title: "Components/Tooltip",
+  title: "BaseUI/Tooltip",
   component: Tooltip.Root,
   argTypes: {
   },

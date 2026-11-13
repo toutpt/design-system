@@ -1,0 +1,17 @@
+.Option {
+  padding: var(--lumen-space-xs) var(--lumen-space-sm);
+  color: var(--lumen-color-on-surface);
+  background-color: var(--lumen-color-surface);
+  font: var(--lumen-font-weight-body-md) var(--lumen-font-size-body-md) /
+    var(--lumen-line-height-body-md) var(--lumen-font-family-body-md);
+}
+
+.Option:checked {
+  color: var(--lumen-color-on-primary);
+  background-color: var(--lumen-color-primary);
+}
+
+.Option:disabled {
+  color: var(--lumen-color-disabled-on-surface);
+  background-color: var(--lumen-color-disabled-surface);
+}

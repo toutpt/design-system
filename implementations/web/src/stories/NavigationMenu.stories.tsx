@@ -3,7 +3,7 @@ import { NavigationMenu } from "@base-ui/react/navigation-menu";
 import { NavigationMenuStyle } from "@toutpt/lumen-baseui-css";
 
 const meta: Meta<typeof NavigationMenu.Root> = {
-  title: "Components/NavigationMenu",
+  title: "BaseUI/NavigationMenu",
   component: NavigationMenu.Root,
   argTypes: {
     defaultValue: {

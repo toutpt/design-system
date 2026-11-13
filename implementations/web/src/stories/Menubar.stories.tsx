@@ -6,7 +6,7 @@ import { MenubarStyle } from "@toutpt/lumen-baseui-css";
 import { SeparatorStyle } from "@toutpt/lumen-baseui-css";
 
 const meta: Meta<typeof Menubar> = {
-  title: "Components/Menubar",
+  title: "BaseUI/Menubar",
   component: Menubar,
   tags: ["autodocs"],
 };

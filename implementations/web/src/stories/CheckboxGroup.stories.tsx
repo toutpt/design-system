@@ -4,7 +4,7 @@ import { CheckboxGroup } from "@base-ui/react/checkbox-group";
 import { CheckboxGroupStyle, CheckboxStyle } from "@toutpt/lumen-baseui-css";
 
 const meta: Meta<typeof CheckboxGroup> = {
-  title: "Components/CheckboxGroup",
+  title: "BaseUI/CheckboxGroup",
   component: CheckboxGroup,
   argTypes: {
     defaultValue: {

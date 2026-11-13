@@ -3,7 +3,7 @@ import { NumberField } from "@base-ui/react/number-field";
 import { NumberFieldStyle } from "@toutpt/lumen-baseui-css";
 
 const meta: Meta<typeof NumberField.Root> = {
-  title: "Components/NumberField",
+  title: "BaseUI/NumberField",
   component: NumberField.Root,
   argTypes: {
     defaultValue: {

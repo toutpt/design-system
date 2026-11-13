@@ -4,7 +4,7 @@ import { RadioGroup } from "@base-ui/react/radio-group";
 import { RadioStyle, RadioGroupStyle } from "@toutpt/lumen-baseui-css";
 
 const meta: Meta<typeof Radio.Root> = {
-  title: "Components/Radio",
+  title: "BaseUI/Radio",
   component: Radio.Root,
   argTypes: {
     value: {

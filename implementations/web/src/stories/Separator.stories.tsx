@@ -3,7 +3,7 @@ import { Separator } from "@base-ui/react/separator";
 import { SeparatorStyle } from "@toutpt/lumen-baseui-css";
 
 const meta: Meta<typeof Separator> = {
-  title: "Components/Separator",
+  title: "BaseUI/Separator",
   component: Separator,
   argTypes: {
     orientation: {

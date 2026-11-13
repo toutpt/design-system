@@ -4,7 +4,7 @@ import { Switch } from "@base-ui/react/switch";
 import { SwitchStyle } from "@toutpt/lumen-baseui-css";
 
 const meta: Meta<typeof Switch.Root> = {
-  title: "Components/Switch",
+  title: "BaseUI/Switch",
   component: Switch.Root,
   argTypes: {
     defaultChecked: {

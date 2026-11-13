@@ -3,7 +3,7 @@ import { Avatar } from "@base-ui/react/avatar";
 import { AvatarStyle } from "@toutpt/lumen-baseui-css";
 
 const meta: Meta = {
-  title: "Components/Avatar",
+  title: "BaseUI/Avatar",
   component: Avatar.Root,
   tags: ["autodocs"],
 };

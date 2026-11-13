@@ -6,7 +6,7 @@ import { Button } from "@base-ui/react/button";
 import { ButtonStyle } from "@toutpt/lumen-baseui-css";
 
 const meta: Meta<typeof Dialog.Root> = {
-  title: "Components/Dialog",
+  title: "BaseUI/Dialog",
   component: Dialog.Root,
   argTypes: {
     open: {

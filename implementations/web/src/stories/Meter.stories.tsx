@@ -4,7 +4,7 @@ import { Meter } from "@base-ui/react/meter";
 import { MeterStyle } from "@toutpt/lumen-baseui-css";
 
 const meta: Meta<typeof Meter.Root> = {
-  title: "Components/Meter",
+  title: "BaseUI/Meter",
   component: Meter.Root,
   argTypes: {
     value: {

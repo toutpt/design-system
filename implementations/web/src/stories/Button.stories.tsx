@@ -3,7 +3,7 @@ import { Button } from "@base-ui/react/button";
 import { ButtonStyle } from "@toutpt/lumen-baseui-css";
 
 const meta: Meta<typeof Button> = {
-  title: "Components/Button",
+  title: "BaseUI/Button",
   component: Button,
   argTypes: {
     children: {

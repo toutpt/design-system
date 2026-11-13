@@ -6,7 +6,7 @@ import { InputStyle } from "@toutpt/lumen-baseui-css";
 import { ButtonStyle } from "@toutpt/lumen-baseui-css";
 
 const meta: Meta<typeof Combobox.Root> = {
-  title: "Components/Combobox",
+  title: "BaseUI/Combobox",
   component: Combobox.Root,
   argTypes: {
     disabled: {

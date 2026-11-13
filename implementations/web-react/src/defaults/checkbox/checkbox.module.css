@@ -1,0 +1,56 @@
+.Checkbox {
+  appearance: none;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  inline-size: 20px;
+  block-size: 20px;
+  border: var(--lumen-outline-width) solid var(--lumen-color-outline-strong);
+  border-radius: var(--lumen-radius-sm);
+  background-color: var(--lumen-color-surface-container);
+  cursor: pointer;
+}
+
+.Checkbox:checked,
+.Checkbox:indeterminate {
+  border-color: var(--lumen-color-primary);
+  background-color: var(--lumen-color-primary);
+}
+
+/* Glyphs are drawn as masks so the visible color always comes from the
+   semantic on-primary token, never from a color literal in the SVG. */
+.Checkbox:checked::before,
+.Checkbox:indeterminate::before {
+  content: "";
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  background-color: var(--lumen-color-on-primary);
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+}
+
+.Checkbox:checked::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.5 3.5L15 7' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.Checkbox:indeterminate::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10h10' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.Checkbox:focus-visible {
+  outline: var(--lumen-outline-width) solid var(--lumen-color-focus-ring);
+  outline-offset: var(--lumen-space-focus-offset);
+}
+
+.Checkbox:disabled {
+  border-color: var(--lumen-color-disabled-on-surface);
+  background-color: var(--lumen-color-disabled-surface);
+  cursor: not-allowed;
+}
+
+.Checkbox:disabled:checked::before,
+.Checkbox:disabled:indeterminate::before {
+  background-color: var(--lumen-color-disabled-on-surface);
+}

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Banner } from "@toutpt/lumen-react";
 
 const meta: Meta<typeof Banner> = {
-  title: "Components/Banner",
+  title: "BaseUI/Banner",
   component: Banner,
   argTypes: {
     variant: {

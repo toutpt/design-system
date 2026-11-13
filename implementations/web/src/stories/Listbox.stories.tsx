@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { ListboxStyle } from "@toutpt/lumen-baseui-css";
 
 const meta: Meta = {
-  title: "Components/Listbox",
+  title: "BaseUI/Listbox",
   component: () => null,
   tags: ["autodocs"],
 };

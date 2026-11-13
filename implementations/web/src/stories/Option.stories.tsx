@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { OptionStyle } from "@toutpt/lumen-baseui-css";
 
 const meta: Meta = {
-  title: "Components/Option",
+  title: "BaseUI/Option",
   component: () => null,
   tags: ["autodocs"],
 };

@@ -4,7 +4,7 @@ import { ToggleGroup } from "@base-ui/react/toggle-group";
 import { ToggleGroupStyle, ToggleStyle } from "@toutpt/lumen-baseui-css";
 
 const meta: Meta<typeof ToggleGroup> = {
-  title: "Components/ToggleGroup",
+  title: "BaseUI/ToggleGroup",
   component: ToggleGroup,
   argTypes: {
     multiple: {

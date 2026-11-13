@@ -4,7 +4,7 @@ import { Progress } from "@base-ui/react/progress";
 import { ProgressStyle } from "@toutpt/lumen-baseui-css";
 
 const meta: Meta<typeof Progress.Root> = {
-  title: "Components/Progress",
+  title: "BaseUI/Progress",
   component: Progress.Root,
   argTypes: {
     value: {

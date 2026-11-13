@@ -4,7 +4,7 @@ import { Checkbox } from "@base-ui/react/checkbox";
 import { CheckboxStyle } from "@toutpt/lumen-baseui-css";
 
 const meta: Meta<typeof Checkbox.Root> = {
-  title: "Components/Checkbox",
+  title: "BaseUI/Checkbox",
   component: Checkbox.Root,
   argTypes: {
     defaultChecked: {

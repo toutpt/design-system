@@ -3,7 +3,7 @@ import { PreviewCard } from "@base-ui/react/preview-card";
 import { PreviewCardStyle } from "@toutpt/lumen-baseui-css";
 
 const meta: Meta = {
-  title: "Components/PreviewCard",
+  title: "BaseUI/PreviewCard",
   component: PreviewCard.Root,
   tags: ["autodocs"],
 };

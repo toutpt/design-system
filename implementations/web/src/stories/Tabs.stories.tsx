@@ -3,7 +3,7 @@ import { Tabs } from "@base-ui/react/tabs";
 import { TabsStyle } from "@toutpt/lumen-baseui-css";
 
 const meta: Meta<typeof Tabs.Root> = {
-  title: "Components/Tabs",
+  title: "BaseUI/Tabs",
   component: Tabs.Root,
   argTypes: {
     defaultValue: {

@@ -9,7 +9,7 @@ import { Field } from "@base-ui/react/field";
 import { FieldStyle } from "@toutpt/lumen-baseui-css";
 
 const meta: Meta<typeof Form> = {
-  title: "Components/Form",
+  title: "BaseUI/Form",
   component: Form,
   argTypes: {
     onSubmit: {

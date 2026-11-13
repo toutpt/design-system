@@ -4,7 +4,7 @@ import { Slider } from "@base-ui/react/slider";
 import { SliderStyle } from "@toutpt/lumen-baseui-css";
 
 const meta: Meta<typeof Slider.Root> = {
-  title: "Components/Slider",
+  title: "BaseUI/Slider",
   component: Slider.Root,
   argTypes: {
     defaultValue: {

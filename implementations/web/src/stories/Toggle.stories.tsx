@@ -3,7 +3,7 @@ import { Toggle } from "@base-ui/react/toggle";
 import { ToggleStyle } from "@toutpt/lumen-baseui-css";
 
 const meta: Meta<typeof Toggle> = {
-  title: "Components/Toggle",
+  title: "BaseUI/Toggle",
   component: Toggle,
   argTypes: {
     defaultPressed: {

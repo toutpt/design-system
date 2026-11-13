@@ -1,3 +1,4 @@
+export * as defaults from "./defaults";
 export * from "./accordion-panel";
 export * from "./banner";
 export * from "./chevron-icon";

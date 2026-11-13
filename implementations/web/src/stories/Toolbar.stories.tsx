@@ -3,7 +3,7 @@ import { Toolbar } from "@base-ui/react/toolbar";
 import { ToolbarStyle } from "@toutpt/lumen-baseui-css";
 
 const meta: Meta<typeof Toolbar.Root> = {
-  title: "Components/Toolbar",
+  title: "BaseUI/Toolbar",
   component: Toolbar.Root,
   argTypes: {
     orientation: {

@@ -6,7 +6,7 @@ import { Button } from "@base-ui/react/button";
 import { ButtonStyle } from "@toutpt/lumen-baseui-css";
 
 const meta: Meta<typeof Drawer.Root> = {
-  title: "Components/Drawer",
+  title: "BaseUI/Drawer",
   component: Drawer.Root,
   argTypes: {
     open: {

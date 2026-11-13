@@ -3,7 +3,7 @@ import { Accordion } from "@base-ui/react/accordion";
 import { AccordionStyle } from "@toutpt/lumen-baseui-css";
 
 const meta: Meta<typeof Accordion.Root> = {
-  title: "Components/Accordion",
+  title: "BaseUI/Accordion",
   component: Accordion.Root,
   argTypes: {
     multiple: {

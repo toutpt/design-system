@@ -3,7 +3,7 @@ import { OTPField } from "@base-ui/react/otp-field";
 import { OtpFieldStyle } from "@toutpt/lumen-baseui-css";
 
 const meta: Meta = {
-  title: "Components/OtpField",
+  title: "BaseUI/OtpField",
   component: OTPField.Root,
   tags: ["autodocs"],
 };

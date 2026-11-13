@@ -3,7 +3,7 @@ import { Input } from "@base-ui/react/input";
 import { InputStyle } from "@toutpt/lumen-baseui-css";
 
 const meta: Meta<typeof Input> = {
-  title: "Components/Input",
+  title: "BaseUI/Input",
   component: Input,
   argTypes: {
     placeholder: {

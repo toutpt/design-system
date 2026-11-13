@@ -7,7 +7,7 @@ import { Button } from "@base-ui/react/button";
 import { ButtonStyle } from "@toutpt/lumen-baseui-css";
 
 const meta: Meta = {
-  title: "Components/Select",
+  title: "BaseUI/Select",
   component: Select.Root,
   tags: ["autodocs"],
 };

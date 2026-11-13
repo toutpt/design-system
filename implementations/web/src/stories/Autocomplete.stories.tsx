@@ -5,7 +5,7 @@ import { ComboboxStyle } from "@toutpt/lumen-baseui-css";
 import { InputStyle } from "@toutpt/lumen-baseui-css";
 
 const meta: Meta<typeof Autocomplete.Root> = {
-  title: "Components/Autocomplete",
+  title: "BaseUI/Autocomplete",
   component: Autocomplete.Root,
   argTypes: {
     disabled: {

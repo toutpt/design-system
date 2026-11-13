@@ -5,7 +5,7 @@ import { Checkbox } from "@base-ui/react/checkbox";
 import { CheckboxStyle } from "@toutpt/lumen-baseui-css";
 
 const meta: Meta<typeof Fieldset.Root> = {
-  title: "Components/Fieldset",
+  title: "BaseUI/Fieldset",
   component: Fieldset.Root,
   argTypes: {
     disabled: {

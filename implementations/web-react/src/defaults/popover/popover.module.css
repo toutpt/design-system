@@ -1,0 +1,16 @@
+.Trigger {
+  display: inline-flex;
+}
+
+.Popover {
+  box-sizing: border-box;
+  z-index: var(--lumen-elevation-overlay);
+  max-inline-size: 90vw;
+  padding: var(--lumen-space-sm);
+  border: var(--lumen-outline-width) solid var(--lumen-color-outline);
+  border-radius: var(--lumen-radius-md);
+  background-color: var(--lumen-color-surface-container);
+  color: var(--lumen-color-on-surface);
+  font: var(--lumen-font-weight-body-sm) var(--lumen-font-size-body-sm) /
+    var(--lumen-line-height-body-sm) var(--lumen-font-family-body-sm);
+}

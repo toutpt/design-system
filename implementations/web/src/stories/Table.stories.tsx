@@ -36,7 +36,7 @@ const columns = [
 ];
 
 const meta: Meta<typeof LumenTable<Person>> = {
-  title: "Components/Table",
+  title: "BaseUI/Table",
   component: LumenTable<Person>,
   tags: ["autodocs"],
 };
