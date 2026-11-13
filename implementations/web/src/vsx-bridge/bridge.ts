@@ -13,14 +13,14 @@ function ruleFor(theme: VsxTheme): string {
       declarations.push(`${lumenVar}: ${value};`);
     }
   }
-  return `[data-theme="${theme.id}"] { ${declarations.join(" ")} }`;
+  return `[data-lumen-theme="${theme.id}"] { ${declarations.join(" ")} }`;
 }
 
 /**
- * Injects one `[data-theme="vsx-*"]` rule per VSX theme into the document.
+ * Injects one `[data-lumen-theme="vsx-*"]` rule per VSX theme into the document.
  * The rules only override `--lumen-color-*` variables; every other token
  * (typography, spacing, radius, elevation, and any unmapped color) keeps
- * the values of the enclosing Lumen `data-theme` scope. Idempotent.
+ * the values of the enclosing Lumen `data-lumen-theme` scope. Idempotent.
  */
 export function registerVsxThemes(themes: VsxTheme[] = vsxThemes): void {
   if (typeof document === "undefined") return;
@@ -35,10 +35,15 @@ export function registerVsxThemes(themes: VsxTheme[] = vsxThemes): void {
 
 /** Lumen theme kits already shipped in `@toutpt/lumen-web-themes`. */
 export const lumenThemeItems = [
-  { value: "reference", title: "Lumen · Reference" },
-  { value: "dark", title: "Lumen · Dark" },
+  { value: "lumen", title: "Lumen (system)" },
+  { value: "lumen-light", title: "Lumen · Light" },
+  { value: "lumen-dark", title: "Lumen · Dark" },
   { value: "high-contrast", title: "Lumen · High Contrast" },
+  { value: "high-contrast-light", title: "Lumen · HC Light" },
+  { value: "high-contrast-dark", title: "Lumen · HC Dark" },
   { value: "oem-warm", title: "Lumen · OEM Warm" },
+  { value: "oem-warm-light", title: "Lumen · OEM Warm Light" },
+  { value: "oem-warm-dark", title: "Lumen · OEM Warm Dark" },
 ];
 
 /** VSX themes available through the bridge. */

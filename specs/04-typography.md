@@ -17,14 +17,17 @@ Roles are defined in DESIGN.md `typography`. Implementations map roles to platfo
 | `label-lg` | 14px | 600 | Buttons, tabs, field labels |
 | `label-md` | 12px | 600 | Chips, badges |
 | `caption` | 12px | 400 | Meta, timestamps |
+| `code` | 14px | 400 | Code blocks, inline code, terminal output |
 
 Minimum readable UI copy is `body-sm` (14px). Helper text may use `caption` if contrast is AA.
 
 ## Families
 
-- Reference / dark / high-contrast: **Inter**.
-- OEM warm: **Source Serif 4** (headlines/display) + **Source Sans 3** (body/labels).
-- Fallback chain must include a metric-similar sans (and serif when used). Tests should fail if the OEM face never loads and Inter silently wins (see theming contract).
+Each theme assigns a distinct family per use case: a display face for headings, a text face for body/labels, and a monospace face for code.
+
+- Reference / dark / high-contrast: **Sora** (display/headlines) + **Inter** (title/body/labels/caption) + **JetBrains Mono** (`code`). High-contrast keeps the same faces at weight 700.
+- OEM warm: **Source Serif 4** (display/headlines) + **Source Sans 3** (title/body/labels/caption) + **Source Code Pro** (`code`).
+- All faces are OFL-licensed. Fallback chain must include a metric-similar sans (and serif when used); the `code` chain must end in a generic `monospace`. Tests should fail if the OEM face never loads and the fallback silently wins (see theming contract).
 
 License OEM fonts in the implementation repo, not in this spec repo, unless the license allows.
 

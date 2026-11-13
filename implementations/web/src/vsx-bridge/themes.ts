@@ -4,7 +4,7 @@ import lightModern from "./themes/light-modern.json";
 export type VsxUiTheme = "vs" | "vs-dark" | "hc-black" | "hc-light";
 
 export interface VsxTheme {
-  /** Value used for `data-theme` when this VSX theme is selected. */
+  /** Value used for `data-lumen-theme` when this VSX theme is selected. */
   id: string;
   label: string;
   uiTheme: VsxUiTheme;

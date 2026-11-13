@@ -1,0 +1,13 @@
+/**
+ * Lumen base tokens shared by every theme: elevation only.
+ * Private shared file (underscore prefix = not public API). Imported by each theme file under themes/ and by themes.css; do not import directly.
+ */
+
+[data-lumen-theme] {
+    --lumen-elevation-base: 0;
+    --lumen-elevation-backdrop: 99;
+    --lumen-elevation-modal: 100;
+    --lumen-elevation-overlay: 200;
+    --lumen-elevation-highest: 300;
+    --lumen-elevation-maximum: 9999;
+}

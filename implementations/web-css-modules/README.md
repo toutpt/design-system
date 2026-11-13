@@ -21,7 +21,7 @@ Utility classes are generic (no `md:` prefixes). Every value comes
 from the semantic Lumen theme tokens (`--lumen-*`, defined in
 `@toutpt/lumen-web-themes`), so utilities follow the active theme and the
 pointer-adaptive spacing rhythm automatically. Apply a theme with
-`<html data-theme="reference">` and import `@toutpt/lumen-web-themes/themes.css`.
+`<html data-lumen-theme="lumen">` and import `@toutpt/lumen-web-themes/themes.css`.
 
 ## Modules
 

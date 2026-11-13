@@ -33,64 +33,70 @@ colors:
   inverse-on-surface: "#121417"
 typography:
   display:
-    fontFamily: Inter
+    fontFamily: "Sora, Inter, 'Segoe UI', sans-serif"
     fontSize: 40px
     fontWeight: 600
     lineHeight: 1.15
     letterSpacing: -0.02em
   headline-lg:
-    fontFamily: Inter
+    fontFamily: "Sora, Inter, 'Segoe UI', sans-serif"
     fontSize: 32px
     fontWeight: 600
     lineHeight: 1.2
     letterSpacing: -0.015em
   headline-md:
-    fontFamily: Inter
+    fontFamily: "Sora, Inter, 'Segoe UI', sans-serif"
     fontSize: 24px
     fontWeight: 600
     lineHeight: 1.25
     letterSpacing: -0.01em
   headline-sm:
-    fontFamily: Inter
+    fontFamily: "Sora, Inter, 'Segoe UI', sans-serif"
     fontSize: 20px
     fontWeight: 600
     lineHeight: 1.3
   title-md:
-    fontFamily: Inter
+    fontFamily: "Inter, 'Segoe UI', sans-serif"
     fontSize: 16px
     fontWeight: 600
     lineHeight: 1.4
   body-lg:
-    fontFamily: Inter
+    fontFamily: "Inter, 'Segoe UI', sans-serif"
     fontSize: 18px
     fontWeight: 400
     lineHeight: 1.5
   body-md:
-    fontFamily: Inter
+    fontFamily: "Inter, 'Segoe UI', sans-serif"
     fontSize: 16px
     fontWeight: 400
     lineHeight: 1.5
   body-sm:
-    fontFamily: Inter
+    fontFamily: "Inter, 'Segoe UI', sans-serif"
     fontSize: 14px
     fontWeight: 400
     lineHeight: 1.45
   label-lg:
-    fontFamily: Inter
+    fontFamily: "Inter, 'Segoe UI', sans-serif"
     fontSize: 14px
     fontWeight: 600
     lineHeight: 1.3
   label-md:
-    fontFamily: Inter
+    fontFamily: "Inter, 'Segoe UI', sans-serif"
     fontSize: 12px
     fontWeight: 600
     lineHeight: 1.3
     letterSpacing: 0.02em
   caption:
-    fontFamily: Inter
+    fontFamily: "Inter, 'Segoe UI', sans-serif"
     fontSize: 12px
     fontWeight: 400
     lineHeight: 1.4
+  code:
+    fontFamily: "JetBrains Mono, 'SF Mono', Menlo, monospace"
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 1.6
+    letterSpacing: 0
 rounded:
   none: 0px
   sm: 4px

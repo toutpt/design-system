@@ -12,7 +12,7 @@ registerVsxThemes();
 const preview: Preview = {
   decorators: [
     (Story, context) => {
-      const theme: string = context.globals?.lumenTheme ?? "reference";
+      const theme: string = context.globals?.lumenTheme ?? "lumen";
       // Paint the canvas with the theme's own surface token so dark themes
       // (e.g. "dark", "vsx-dark-modern") get a dark background automatically.
       const canvasStyle = {
@@ -22,18 +22,18 @@ const preview: Preview = {
       } as const;
       if (theme.startsWith("vsx-")) {
         // A VSX theme only overrides --lumen-color-*; wrap it in the
-        // reference kit so typography, spacing, radius and elevation tokens
+        // lumen kit so typography, spacing, radius and elevation tokens
         // still resolve.
         return (
-          <div data-theme="reference">
-            <div data-theme={theme} style={canvasStyle}>
+          <div data-lumen-theme="lumen">
+            <div data-lumen-theme={theme} style={canvasStyle}>
               <Story />
             </div>
           </div>
         );
       }
       return (
-        <div data-theme={theme} style={canvasStyle}>
+        <div data-lumen-theme={theme} style={canvasStyle}>
           <Story />
         </div>
       );
@@ -42,7 +42,7 @@ const preview: Preview = {
   globalTypes: {
     lumenTheme: {
       title: "Theme",
-      defaultValue: "reference",
+      defaultValue: "lumen",
       toolbar: {
         icon: "paintbrush",
         dynamicTitle: true,

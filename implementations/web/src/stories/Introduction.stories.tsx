@@ -88,7 +88,7 @@ export const Welcome: Story = {
         }}
       >
         Components use CSS custom properties (--lumen-*) for all theme values.
-        Switch themes by changing the <code>data-theme</code> attribute on the HTML element,
+        Switch themes by changing the <code>data-lumen-theme</code> attribute on the HTML element,
         or by importing different theme CSS files from
         <code>@toutpt/lumen-web-themes</code>.
       </p>

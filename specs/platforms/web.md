@@ -4,7 +4,7 @@ Map kits to **CSS custom properties** (or equivalent) generated from DESIGN.md (
 
 ## Requirements
 
-- One class or `data-theme` on `html` selects the kit. Components use `var(--color-primary)`, never hex.
+- One `data-lumen-theme` attribute on `html` selects the kit: `data-lumen-theme="<name>"` follows the system color scheme via `prefers-color-scheme`, while `data-lumen-theme="<name>-light"` / `"<name>-dark"` force a mode. Components use `var(--color-primary)`, never hex.
 - Use semantic HTML (`button`, `input`, `a`, headings) before ARIA.
 - Visible focus via `:focus-visible` with `focus-ring`. Do not remove outlines globally.
 - `prefers-reduced-motion: reduce` disables non-essential transitions.

@@ -1,4 +1,35 @@
-# Validation themes
+# Web themes
+
+Each theme ships as its own autonomous CSS file under `themes/`, with **light and dark mode** in the same file and the **font faces bundled** via `@fontsource/*` imports. Installing this package and importing one theme file is enough to get the tokens, both modes, and the fonts:
+
+```css
+@import "@toutpt/lumen-web-themes/themes/lumen.css";
+/* or the full set: */
+@import "@toutpt/lumen-web-themes/themes.css";
+```
+
+Apply a theme by setting `data-lumen-theme` on the document (or any subtree):
+
+```html
+<html data-lumen-theme="lumen">        <!-- follows the system color scheme -->
+<html data-lumen-theme="lumen-light">  <!-- forced light -->
+<html data-lumen-theme="lumen-dark">   <!-- forced dark -->
+```
+
+Every theme `<name>` supports all three forms: `data-lumen-theme="<name>"` (system preference via `prefers-color-scheme`), `"<name>-light"` and `"<name>-dark"` (forced).
+
+| Export | Theme file | Fonts bundled |
+| --- | --- | --- |
+| `./themes.css` | all of the below | all |
+| `./themes/lumen.css` | `themes/lumen.css` | Sora, Inter, JetBrains Mono |
+| `./themes/high-contrast.css` | `themes/high-contrast.css` | Sora, Inter, JetBrains Mono |
+| `./themes/oem-warm.css` | `themes/oem-warm.css` | Source Serif 4, Source Sans 3, Source Code Pro |
+
+Each theme file is **autonomous**: importing it pulls in everything it needs (its dark mode via `prefers-color-scheme`, plus its `@font-face` fonts). The only shared file is `themes/_base.css` (elevation tokens) — the underscore prefix marks it as **private**: it is imported internally by every theme file but is not part of the public `exports` map, so don't import it directly.
+
+Font packages (`@fontsource/*`) are regular `dependencies` of this package, so `pnpm install` / `npm install` fetches the `@font-face` files together with the theme.
+
+## Validation themes
 
 DESIGN.md has no `themes` token group. Each OEM or mode is a **complete kit** (front matter + sections) with the **same token names** as the root [`DESIGN.md`](../DESIGN.md).
 

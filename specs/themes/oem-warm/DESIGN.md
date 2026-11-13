@@ -33,64 +33,70 @@ colors:
   inverse-on-surface: "#F7F3EC"
 typography:
   display:
-    fontFamily: Source Serif 4
+    fontFamily: "Source Serif 4, Georgia, serif"
     fontSize: 40px
     fontWeight: 600
     lineHeight: 1.15
     letterSpacing: -0.02em
   headline-lg:
-    fontFamily: Source Serif 4
+    fontFamily: "Source Serif 4, Georgia, serif"
     fontSize: 32px
     fontWeight: 600
     lineHeight: 1.2
     letterSpacing: -0.015em
   headline-md:
-    fontFamily: Source Serif 4
+    fontFamily: "Source Serif 4, Georgia, serif"
     fontSize: 24px
     fontWeight: 600
     lineHeight: 1.25
     letterSpacing: -0.01em
   headline-sm:
-    fontFamily: Source Serif 4
+    fontFamily: "Source Serif 4, Georgia, serif"
     fontSize: 20px
     fontWeight: 600
     lineHeight: 1.3
   title-md:
-    fontFamily: Source Sans 3
+    fontFamily: "Source Sans 3, 'Segoe UI', sans-serif"
     fontSize: 16px
     fontWeight: 600
     lineHeight: 1.4
   body-lg:
-    fontFamily: Source Sans 3
+    fontFamily: "Source Sans 3, 'Segoe UI', sans-serif"
     fontSize: 18px
     fontWeight: 400
     lineHeight: 1.5
   body-md:
-    fontFamily: Source Sans 3
+    fontFamily: "Source Sans 3, 'Segoe UI', sans-serif"
     fontSize: 16px
     fontWeight: 400
     lineHeight: 1.5
   body-sm:
-    fontFamily: Source Sans 3
+    fontFamily: "Source Sans 3, 'Segoe UI', sans-serif"
     fontSize: 14px
     fontWeight: 400
     lineHeight: 1.45
   label-lg:
-    fontFamily: Source Sans 3
+    fontFamily: "Source Sans 3, 'Segoe UI', sans-serif"
     fontSize: 14px
     fontWeight: 600
     lineHeight: 1.3
   label-md:
-    fontFamily: Source Sans 3
+    fontFamily: "Source Sans 3, 'Segoe UI', sans-serif"
     fontSize: 12px
     fontWeight: 600
     lineHeight: 1.3
     letterSpacing: 0.02em
   caption:
-    fontFamily: Source Sans 3
+    fontFamily: "Source Sans 3, 'Segoe UI', sans-serif"
     fontSize: 12px
     fontWeight: 400
     lineHeight: 1.4
+  code:
+    fontFamily: "Source Code Pro, 'JetBrains Mono', monospace"
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 1.6
+    letterSpacing: 0
 rounded:
   none: 0px
   sm: 8px

@@ -26,7 +26,9 @@ Pairing rule: `on-*` is the foreground for that fill. Do not use `on-primary` on
 
 ## Required type roles
 
-`display`, `headline-lg`, `headline-md`, `headline-sm`, `title-md`, `body-lg`, `body-md`, `body-sm`, `label-lg`, `label-md`, `caption`
+`display`, `headline-lg`, `headline-md`, `headline-sm`, `title-md`, `body-lg`, `body-md`, `body-sm`, `label-lg`, `label-md`, `caption`, `code`
+
+`code` is the monospace role for code blocks, inline code, and terminal output. Its `fontFamily` must end in a generic `monospace` fallback.
 
 ## Required radius and spacing keys
 
@@ -37,7 +39,7 @@ Spacing: `none`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`, `gutter`, `margin`,
 
 ## Runtime application
 
-1. Load one kit into a **single token table** (CSS custom properties, WinUI resources, Android theme overlays).
+1. Load one kit into a **single token table** (CSS custom properties, WinUI resources, Android theme overlays). On web, kits shipped by `@toutpt/lumen-web-themes` are selected with `data-lumen-theme="<name>"` (follows `prefers-color-scheme`) or `data-lumen-theme="<name>-light"` / `"<name>-dark"` (forced mode).
 2. Changing theme must not remount a different component tree for the same screen.
 3. User or OEM default may follow OS light/dark; high-contrast must follow OS contrast / forced-colors when the platform exposes it.
 4. Screenshot CI must render **reference, dark, high-contrast, oem-warm** for every shipped screen class (or a documented subset plus a waiver).
