@@ -1,6 +1,6 @@
 # Platform: Native macOS
 
-Target SwiftUI unless a product documents AppKit. Map each DESIGN.md kit to one theme value set injected into the view hierarchy; components consume semantic tokens, not system colors or literal values.
+Target SwiftUI unless a product documents AppKit. Map each `tokens/<name>.json` file to one theme value set injected into the view hierarchy; components consume semantic tokens, not system colors or literal values.
 
 ## Requirements
 

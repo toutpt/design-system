@@ -1,0 +1,50 @@
+{
+  "name": "@toutpt/lumen-layout",
+  "version": "0.1.0",
+  "description": "Full-page app layout components for the lumen design system",
+  "keywords": [
+    "react",
+    "design-system",
+    "lumen",
+    "layout"
+  ],
+  "license": "MIT",
+  "author": "",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/toutpt/design-system.git",
+    "directory": "implementations/lumen-layout"
+  },
+  "bugs": {
+    "url": "https://github.com/toutpt/design-system/issues"
+  },
+  "homepage": "https://github.com/toutpt/design-system/tree/main/implementations/lumen-layout",
+  "main": "lib/index.js",
+  "files": [
+    "lib"
+  ],
+  "module": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "scripts": {
+    "build": "pnpm run build:tsc && pnpm run cp:css",
+    "build:tsc": "tsc -p tsconfig.json",
+    "build:tsc:watch": "tsc -p tsconfig.json --watch",
+    "clean": "rimraf lib",
+    "cp:css": "cpx \"src/**/*.css\" lib",
+    "cp:css:watch": "cpx \"src/**/*.css\" lib --watch",
+    "test:pack": "node scripts/check-pack.mjs"
+  },
+  "dependencies": {
+    "@toutpt/lumen-css-modules": "workspace:^"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "cpx2": "^9.0.0",
+    "react": "^19.3.1",
+    "rimraf": "^6.1.3",
+    "typescript": "^7.0.2"
+  }
+}

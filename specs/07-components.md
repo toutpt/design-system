@@ -2,8 +2,8 @@
 
 Component anatomy, states, keyboard behavior, and accessibility requirements
 are maintained in one file per component under [`components/`](components/).
-DESIGN.md YAML keys define the visual tokens; component specs define behavior.
-Adding or changing a component requires updating every theme kit and its
+The `tokens/*.json` files define the visual tokens; component specs define behavior.
+Adding or changing a component requires updating every theme token file and its
 implementation evidence.
 
 ## Shared rules

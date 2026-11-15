@@ -1,8 +1,6 @@
 # Specs
 
-Contracts for implementers and reviewers. YAML in `DESIGN.md` files is normative for **values**. These documents are normative for **behavior**, **token names**, **accessibility**, and **platform mapping**.
-
-If prose here and a theme kit disagree on a hex value, the kit wins. If they disagree on a rule (for example “targets are 44px”), this folder wins and the kit must be updated.
+Contracts for implementers and reviewers. These documents are normative for **behavior**, **token names**, **accessibility**, and **platform mapping**. Per-component specs live next to each component in the React package (`implementations/lumen-react/src/<component>/spec.md`).
 
 | File | Topic |
 | --- | --- |

@@ -1,0 +1,25 @@
+{
+    "name": "@toutpt/lumen-web-themes",
+    "version": "0.1.1",
+    "description": "Web themes for the lumen design system, with bundled font faces",
+    "scripts": {
+        "build": "node scripts/build-themes.mjs"
+    },
+    "exports": {
+        "./themes.css": "./themes.css",
+        "./themes/lumen.css": "./themes/lumen.css",
+        "./themes/high-contrast.css": "./themes/high-contrast.css",
+        "./themes/oem-warm.css": "./themes/oem-warm.css"
+    },
+    "sideEffects": [
+        "*.css"
+    ],
+    "dependencies": {
+        "@fontsource/inter": "^5.3.0",
+        "@fontsource/jetbrains-mono": "^5.3.0",
+        "@fontsource/sora": "^5.3.0",
+        "@fontsource/source-code-pro": "^5.3.1",
+        "@fontsource/source-sans-3": "^5.3.1",
+        "@fontsource/source-serif-4": "^5.3.1"
+    }
+}

@@ -1,8 +1,8 @@
 # Theming contract (OEM)
 
-A **theme** is a complete DESIGN.md kit whose YAML **keys** match this contract. Implementations bind UI to keys, never to the reference hex list.
+A **theme** is a `tokens/<name>.json` DTCG token file whose token paths match this contract (e.g. `tokens/reference.json`, `tokens/dark.json`). Implementations bind UI to token paths, never to the reference hex list.
 
-The DESIGN.md format (`alpha`) has no built-in theme map. Multiple files are the supported pattern (same approach as other production kits).
+DTCG JSON has no built-in theme map. One file per theme under `tokens/` is the supported pattern (same approach as other production kits). References use DTCG notation, e.g. `{colors.primary.$value}` (or plain path `colors.primary`).
 
 ## What an OEM may change
 
@@ -13,12 +13,12 @@ The DESIGN.md format (`alpha`) has no built-in theme map. Multiple files are the
 | `typography.*` other fields | Discouraged | Size roles are a shared language across platforms. |
 | `rounded.*` | Yes | High-contrast may flatten to `0px`. |
 | `spacing.*` | No, except `margin` / `gutter` at large breakpoints | Rhythm stays 4/8 (touch) — on web, `spacing.*` **values may be pointer-adaptive**: a compact 2-based rhythm replaces the touch rhythm on fine pointers, under the same key names (see `03-layout.md`). Do not invent `spacing.13px`. |
-| `components.*` keys | No | Same component ids and `{references}` everywhere. |
-| Component hex literals | No | Only `{colors.*}` / `{rounded.*}` / `{spacing.*}` / `{typography.*}`. Transparent `backgroundColor` may use `#00000000`. |
+| `components.*` | N/A | Component anatomy is spec, not tokens — token files contain only `colors`, `typography`, `rounded`, `elevation`, `spacing`. Component references use `{path.$value}` everywhere. |
+| Component hex literals | No | Only `{colors.*.$value}` / `{rounded.*.$value}` / `{spacing.*.$value}` / `{typography.*.$value}`. Transparent `backgroundColor` may use `#00000000`. |
 
 ## Required color keys
 
-Every kit must define:
+Every token file must define:
 
 `primary`, `on-primary`, `primary-hover`, `primary-pressed`, `secondary`, `on-secondary`, `tertiary`, `on-tertiary`, `surface`, `surface-container`, `on-surface`, `on-surface-variant`, `outline`, `outline-strong`, `error`, `on-error`, `error-container`, `on-error-container`, `success`, `on-success`, `warning`, `on-warning`, `focus-ring`, `scrim`, `disabled-surface`, `disabled-on-surface`, `inverse-surface`, `inverse-on-surface`
 
@@ -39,22 +39,22 @@ Spacing: `none`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`, `gutter`, `margin`,
 
 ## Runtime application
 
-1. Load one kit into a **single token table** (CSS custom properties, WinUI resources, Android theme overlays). On web, kits shipped by `@toutpt/lumen-web-themes` are selected with `data-lumen-theme="<name>"` (follows `prefers-color-scheme`) or `data-lumen-theme="<name>-light"` / `"<name>-dark"` (forced mode).
+1. Load one token file (`tokens/<name>.json`) into a **single token table** (CSS custom properties, WinUI resources, Android theme overlays). On web, themes shipped by `@toutpt/lumen-web-themes` are selected with `data-lumen-theme="<name>"` (follows `prefers-color-scheme`) or `data-lumen-theme="<name>-light"` / `"<name>-dark"` (forced mode).
 2. Changing theme must not remount a different component tree for the same screen.
 3. User or OEM default may follow OS light/dark; high-contrast must follow OS contrast / forced-colors when the platform exposes it.
 4. Screenshot CI must render **reference, dark, high-contrast, oem-warm** for every shipped screen class (or a documented subset plus a waiver).
 
 ## Validation themes
 
-| Kit | Failure mode it is designed to catch |
+| Token file | Failure mode it is designed to catch |
 | --- | --- |
-| Reference | Baseline |
-| Dark | Light hardcoded fills/text, shadows as black smudges |
-| High contrast | Missing borders, missing focus, radius hardcoded, color-only selected/error |
-| OEM warm | Hardcoded blue, Inter, 8px radius |
+| `tokens/reference.json` | Baseline |
+| `tokens/dark.json` | Light hardcoded fills/text, shadows as black smudges |
+| `tokens/high-contrast.json` | Missing borders, missing focus, radius hardcoded, color-only selected/error |
+| `tokens/oem-warm.json` | Hardcoded blue, Inter, 8px radius |
 
-If two kits look identical, the implementation is not themed.
+If two themes look identical, the implementation is not themed.
 
-## Adding OEM production kits
+## Adding OEM production themes
 
-Place production OEM files under `themes/<oem-id>/` (or a private repo that still uses these key names). Do not fork `specs/07-components.md` per OEM.
+Place production OEM token files under `tokens/` (or a private repo that still uses these token paths). Do not fork `specs/07-components.md` per OEM.

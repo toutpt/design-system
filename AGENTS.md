@@ -7,7 +7,6 @@ This repository specifies a design system. It does not yet contain product UI.
 Use `asdf install` to install env then `pnpm install` and `pnpm build`.
 
 - Do not assume `git` or `npm` exist on the agent shell `PATH`. Many Windows agent shells do not inherit the app’s Git/Node. Locate the binaries first; if they are missing, skip CLI git/npm and tell the user what to run in the app instead of failing as if the repo were broken.
-- Prefer the `designmd` CLI alias on Windows (`npx -p @google/design.md designmd …`) when Node is available. The `@google/design.md` bin name collides with Markdown file associations.
 - Paths in this repo are Windows-capable; use the workspace root as given. Do not “fix” path separators unless a tool requires it.
 
 ## GitHub Actions
@@ -17,27 +16,20 @@ Use `asdf install` to install env then `pnpm install` and `pnpm build`.
 ## Read order
 
 1. This file.
-2. Root [`DESIGN.md`](DESIGN.md) — YAML tokens are normative; prose is rationale.
-3. [`specs/01-theming-contract.md`](specs/01-theming-contract.md) — OEM theming rules.
+2. [`specs/01-theming-contract.md`](specs/01-theming-contract.md) — OEM theming rules.
+3. [`tokens/`](tokens/) — DTCG JSON theme tokens (`reference.json`, `dark.json`, …): the source of truth for themes; theme CSS is generated from these files.
 4. [`specs/02-accessibility.md`](specs/02-accessibility.md) — non-negotiable a11y.
 5. Specs for the work at hand (`03-layout`, `04-typography`, `07-components`, platform notes).
-6. Screenshots cited by those specs, when present.
+6. The spec colocated with the component being changed: `implementations/lumen-react/src/<component>/spec.md`.
+7. Screenshots cited by those specs, when present.
 
 Do not invent a parallel token set. Do not put hex colors, font sizes, or radii in component implementations.
 
-## DESIGN.md usage
-
-- The format is [DESIGN.md](https://github.com/google-labs-code/design.md) (`version: alpha`). Canonical section order: Overview, Colors, Typography, Layout, Elevation & Depth, Shapes, Components, Do's and Don'ts.
-- Token references use `{path.to.token}` (for example `{colors.primary}`).
-- Component variants are sibling keys with state suffixes: `hover`, `active`, `pressed`, `disabled`, `focus`, `selected`, `checked`.
-- Root `DESIGN.md` is the **reference theme**. Alternate kits live under `themes/<name>/DESIGN.md`. The official format has no `themes` YAML group; theming is multiple files with the **same token names**.
-- After editing any `DESIGN.md`, run `npm run lint`. Contrast warnings on `disabled` pairs are expected; do not “fix” disabled text by making it high-contrast against the disabled fill if that hides the disabled state. Do not ship new `broken-ref` errors.
-
 ## Theming
 
-Components consume **semantic** tokens only (`primary`, `on-primary`, `surface`, `on-surface`, `error`, …). A theme is valid if it supplies every required name in the theming contract. Implementations must apply a theme as a single token table (CSS variables, WinUI `ResourceDictionary`, Android `MaterialTheme`, and so on).
+Components consume **semantic** tokens only (`primary`, `on-primary`, `surface`, `on-surface`, `error`, …). A theme is valid if it supplies every required name in the theming contract. Token values live in [`tokens/`](tokens/) as DTCG JSON (e.g. `tokens/reference.json`, `tokens/dark.json`); web theme CSS is generated from those files at build time by `@toutpt/lumen-web-themes`. Implementations must apply a theme as a single token table (CSS variables, WinUI `ResourceDictionary`, Android `MaterialTheme`, and so on).
 
-When asked to “check theming”, switch kits and confirm layout, type, and components still resolve. If a screen looks broken on `oem-warm` or `high-contrast`, treat that as a spec or implementation defect.
+When asked to “check theming”, confirm layout, type, and components resolve against the semantic token names in the theming contract.
 
 ## Accessibility
 
@@ -45,12 +37,20 @@ Follow `specs/02-accessibility.md`. Do not use color as the only state cue. Visi
 
 ## Screenshots
 
-Place evidence under `screenshots/` using the naming in `screenshots/README.md`. Cite relative paths from specs. Do not embed large binaries in `DESIGN.md`.
+Place evidence under `screenshots/` using the naming in `screenshots/README.md`. Cite relative paths from specs.
 
 ## Implementations
 
-Code belongs under `implementations/<platform>/` when a platform is started. Specs stay platform-neutral except files in `specs/platforms/`.
+Implementations live under [`implementations/`](implementations/), one folder per package, with folder names matching the package subname:
+
+- `lumen-react/` — `@toutpt/lumen-react`, React components. Per-component specs live next to each component at `src/<component>/spec.md`.
+- `lumen-css-modules/` — `@toutpt/lumen-css-modules`, core utility CSS modules.
+- `lumen-layout/` — `@toutpt/lumen-layout`, full-page app layout components.
+- `lumen-table/` — `@toutpt/lumen-table`, TanStack Table based data-table components.
+- `lumen-web-themes/` — `@toutpt/lumen-web-themes`, web themes; CSS is generated from [`tokens/`](tokens/) at build time (generated CSS is not committed).
+
+Shared packages: [`icons/`](icons/) (`@toutpt/lumen-icons`) and [`tools/lumen-cli/`](tools/lumen-cli/) (`@toutpt/lumen-cli`). `android/`, `windows/`, and `macos-swiftui/` are platform stubs. Cross-cutting specs stay platform-neutral in `specs/` except files in `specs/platforms/`.
 
 ## Package releases
 
-For every change to a publishable package that should be released, run `pnpm changeset`. Select the affected package or packages, the intended semver bump, and a concise summary; commit the generated `.changeset/*.md` file with the implementation. Do not rely on Conventional Commit messages or changed paths to infer release intent, and do not manually edit package versions or changelogs. Changesets opens or updates the version PR on `main`; merging it publishes the bumped packages to GitHub Packages and creates GitHub releases. `@toutpt/web` is private and is not published.
+For every change to a publishable package that should be released, run `pnpm changeset`. Select the affected package or packages, the intended semver bump, and a concise summary; commit the generated `.changeset/*.md` file with the implementation. Do not rely on Conventional Commit messages or changed paths to infer release intent, and do not manually edit package versions or changelogs. Changesets opens or updates the version PR on `main`; merging it publishes the bumped packages to GitHub Packages and creates GitHub releases.

@@ -27,7 +27,7 @@ Do not use success green as a second brand color.
 - `outline-strong` — high-emphasis or high-contrast separation.  
 - High-contrast kit: both are black; implementations should increase thickness to 2px.
 
-DESIGN.md component tokens cannot yet express `borderColor`. Implementations **must** still paint borders from `outline` / `outline-strong` / `error` as described in `07-components.md`.
+Token files have no `components` group, so `borderColor` is not expressible as a token. Implementations **must** still paint borders from `colors.outline` / `colors.outline-strong` / `colors.error` as described in `07-components.md`.
 
 ## Focus and scrim
 
@@ -40,9 +40,9 @@ DESIGN.md component tokens cannot yet express `borderColor`. Implementations **m
 
 ## Contrast workflow
 
-1. Lint `DESIGN.md` (`contrast-ratio` on labeled pairs).  
+1. Lint `tokens/*.json` (contrast-ratio on labeled pairs).  
 2. Manually check icons, borders, and charts.  
-3. Repeat on dark and high-contrast kits.
+3. Repeat on `tokens/dark.json` and `tokens/high-contrast.json`.
 
 ## Screenshots
 

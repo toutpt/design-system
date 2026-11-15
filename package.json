@@ -1,25 +1,14 @@
 {
   "name": "design-system-spec",
   "private": true,
-  "description": "OEM-themable, multi-platform design system specifications in DESIGN.md plus implementation contracts.",
+  "description": "OEM-themable design system specifications plus the React implementation.",
   "scripts": {
     "build": "pnpm -r --if-present run build",
-    "lint": "npm run lint:reference && npm run lint:themes",
-    "lint:reference": "designmd lint DESIGN.md",
-    "lint:themes": "designmd lint specs/themes/dark/DESIGN.md && designmd lint specs/themes/high-contrast/DESIGN.md && designmd lint specs/themes/oem-warm/DESIGN.md",
-    "diff:dark": "designmd diff DESIGN.md specs/themes/dark/DESIGN.md",
-    "diff:hc": "designmd diff DESIGN.md specs/themes/high-contrast/DESIGN.md",
-    "diff:oem": "designmd diff DESIGN.md specs/themes/oem-warm/DESIGN.md",
-    "export:dtcg": "designmd export --format dtcg DESIGN.md",
-    "spec": "designmd spec",
     "changeset": "changeset",
     "version-packages": "changeset version",
-    "release": "pnpm build && changeset publish",
-    "storybook": "pnpm --filter @toutpt/web run storybook",
-    "storybook:build": "pnpm --filter @toutpt/web run build-storybook"
+    "release": "pnpm build && changeset publish"
   },
   "devDependencies": {
-    "@changesets/cli": "^3.0.3",
-    "@google/design.md": "^0.4.0"
+    "@changesets/cli": "^3.0.3"
   }
 }

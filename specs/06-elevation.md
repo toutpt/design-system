@@ -1,6 +1,6 @@
 # Elevation
 
-DESIGN.md `alpha` has no shadow token group. Elevation is specified here; kits describe intent in **Elevation & Depth**.
+Token files have an `elevation` group (unitless z-order scale) but no shadow token group. Shadow elevation is specified here; theme files carry the z-order values.
 
 ## Reference and OEM warm
 

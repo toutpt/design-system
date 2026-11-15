@@ -1,6 +1,6 @@
 # Typography
 
-Roles are defined in DESIGN.md `typography`. Implementations map roles to platform text styles, not to raw `TextView` sizes in screens.
+Roles are defined in the `typography` group of `tokens/*.json`. Implementations map roles to platform text styles, not to raw `TextView` sizes in screens.
 
 ## Roles
 

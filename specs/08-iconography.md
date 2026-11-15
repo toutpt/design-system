@@ -1,6 +1,6 @@
 # Iconography
 
-DESIGN.md `alpha` has no icon token group. Until it does, this file is normative.
+The token files have no icon token group. Until they do, this file is normative.
 
 ## Size
 

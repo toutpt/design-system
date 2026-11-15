@@ -1,12 +1,12 @@
 # Layout
 
-Tokens: `spacing.*` in each DESIGN.md kit. Values are shared across validation themes except `focus-offset` in high-contrast (4px).
+Tokens: `spacing.*` in each `tokens/*.json` theme file. Values are shared across validation themes except `spacing.focus-offset` in `tokens/high-contrast.json` (4px).
 
 ## Scale
 
 The scale is **pointer-adaptive on web**: two rhythms under the same token names, switched by `@media (pointer: coarse)` in `implementations/web-themes/themes.css`. Native platforms use the coarse (touch) rhythm.
 
-Coarse-pointer (touch) rhythm — the values held in each DESIGN.md `spacing.*` table:
+Coarse-pointer (touch) rhythm — the values held in each theme file's `spacing.*` group:
 
 | Token | Value | Use |
 | --- | --- | --- |
@@ -48,7 +48,7 @@ Columns and gutters are layout, not a requirement to use CSS Grid on every nativ
 
 ## Breakpoints (web and large Windows)
 
-Informative, not YAML (DESIGN.md has no breakpoint group):
+Informative, not tokens (the token files have no breakpoint group):
 
 | Name | Min width | Columns |
 | --- | --- | --- |

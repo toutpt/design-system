@@ -28,17 +28,15 @@ jobs:
 
       - name: Check pack output
         run: |
-          pnpm --filter @toutpt/lumen-baseui-css run test:pack
-          pnpm --filter @toutpt/lumen-react run test:pack
           pnpm --filter @toutpt/lumen-css-modules run test:pack
+          pnpm --filter @toutpt/lumen-layout run test:pack
+          pnpm --filter @toutpt/lumen-react run test:pack
+          pnpm --filter @toutpt/lumen-table run test:pack
           pnpm --filter @toutpt/lumen-cli run test:pack
           pnpm --filter @toutpt/lumen-cli run test
 
       - name: Validate knowledge base
         run: node tools/lumen-cli/lib/cli.js doctor
 
-      - name: Lint
-        run: |
-          pnpm lint
-          pnpm --filter @toutpt/lumen-baseui-css run stylelint
-          pnpm --filter @toutpt/lumen-css-modules run stylelint
+      - name: Lint styles
+        run: pnpm --filter @toutpt/lumen-css-modules run stylelint

@@ -1,0 +1,17 @@
+.body-sm {
+  font: var(--lumen-font-weight-body-sm) var(--lumen-font-size-body-sm) /
+    var(--lumen-line-height-body-sm) var(--lumen-font-family-body-sm);
+  letter-spacing: var(--lumen-letter-spacing-body-sm);
+}
+
+.label-md {
+  font: var(--lumen-font-weight-label-md) var(--lumen-font-size-label-md) /
+    var(--lumen-line-height-label-md) var(--lumen-font-family-label-md);
+  letter-spacing: var(--lumen-letter-spacing-label-md);
+}
+
+.caption {
+  font: var(--lumen-font-weight-caption) var(--lumen-font-size-caption) /
+    var(--lumen-line-height-caption) var(--lumen-font-family-caption);
+  letter-spacing: var(--lumen-letter-spacing-caption);
+}

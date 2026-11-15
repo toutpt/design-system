@@ -1,9 +1,6 @@
 packages:
   - "icons"
   - "implementations/*"
-  - "themes"
-  - "example/*"
-  - "private/*"
   - "tools/*"
 allowBuilds:
   "@swc/core": true

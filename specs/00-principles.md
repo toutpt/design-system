@@ -8,20 +8,20 @@ Ship one design **language** with many **skins**. An OEM (or a product line) sup
 
 1. **Specify once, implement many times** — web, native Windows, native Android first; other platforms follow the same tokens.
 2. **OEM themable** — no brand locked into components. Theme = data.
-3. **Accessible by default** — WCAG 2.2 Level AA on reference and dark; high-contrast kit as a stress test. Platform assistive tech must work.
-4. **Agent-readable** — root `DESIGN.md` plus this folder. Screenshots are evidence, not the only spec.
-5. **Quality is enforceable** — lint kits, screenshot all themes, reject hardcoded values.
+3. **Accessible by default** — WCAG 2.2 Level AA on reference and dark; `tokens/high-contrast.json` as a stress test. Platform assistive tech must work.
+4. **Agent-readable** — the `tokens/` directory plus this folder. Screenshots are evidence, not the only spec.
+5. **Quality is enforceable** — lint token files, screenshot all themes, reject hardcoded values.
 
 ## Non-goals
 
 - A pixel-identical look on every OS. Native conventions (title bar, back gesture, context menus) stay native.
 - Replacing Figma for marketing exploration. This repo is the contract for engineering and agents.
-- A complete component catalog on day one. Grow atoms in `DESIGN.md` and `07-components.md` together.
+- A complete component catalog on day one. Grow atoms in `tokens/*.json` and `07-components.md` together.
 
 ## Layering
 
 ```
-Theme kit (DESIGN.md)     values: color, typeface, radius
+Theme token file (`tokens/<name>.json`)  values: color, typeface, radius
         ↓
 Shared specs              names, rhythm, a11y, anatomy
         ↓

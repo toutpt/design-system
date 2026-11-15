@@ -1,0 +1,4 @@
+# Generated build output — do not edit or commit.
+# Produced by `pnpm build` (scripts/build-themes.mjs) from ../../tokens/*.json.
+/themes.css
+/themes/

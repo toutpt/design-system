@@ -12,7 +12,7 @@ Normative for every implementation. Themes cannot weaken these rules.
 | Native Android | Content descriptions, `minTouchTargetSize`, TalkBack, switch access |
 | Web | Accessible name, role, state; keyboard; no keyboard trap; honor `prefers-reduced-motion` and `prefers-contrast` |
 
-DESIGN.md `contrast-ratio` lint checks component `backgroundColor` / `textColor` pairs at 4.5:1. That is necessary and **not sufficient** (icons, borders, focus, non-text contrast, motion, semantics).
+A contrast lint over token color pairs (fill vs `on-*` foreground) checks 4.5:1. That is necessary and **not sufficient** (icons, borders, focus, non-text contrast, motion, semantics).
 
 ## Color and contrast
 

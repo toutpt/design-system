@@ -1,15 +1,12 @@
 # Implementations
 
-Platform libraries that **consume** the spec. This folder stays empty of product code until a stack is chosen.
+Platform libraries that **consume** the spec.
 
-| Directory | Target |
-| --- | --- |
-| [web/](web/) | CSS/TS (or other) web library |
-| [windows/](windows/) | Native Windows (WinUI) |
-| [android/](android/) | Native Android (Compose/XML) |
+| Directory | Package | Target |
+| --- | --- | --- |
+| [lumen-react/](lumen-react/) | `@toutpt/lumen-react` | React components and styled native elements |
 
 Rules:
 
 1. Tokens in, hex out of components.
-2. Theme switcher must load all kits under `themes/` plus root `DESIGN.md`.
-3. Do not copy specs into the library README as a second source of truth; link here.
+2. Do not copy specs into the library README as a second source of truth; the per-component spec lives next to each component (`src/<component>/spec.md`), cross-cutting contracts live in [`specs/`](../specs/).

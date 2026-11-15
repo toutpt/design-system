@@ -1,6 +1,6 @@
 # Platform: Web
 
-Map kits to **CSS custom properties** (or equivalent) generated from DESIGN.md (`designmd export --format css-tailwind` is a starting point; rename to semantic names in this contract if the exporter’s naming differs).
+Map theme files to **CSS custom properties** (or equivalent) generated from `tokens/*.json` (any DTCG exporter, e.g. Style Dictionary, is a starting point; rename to semantic names in this contract if the exporter’s naming differs).
 
 ## Requirements
 
