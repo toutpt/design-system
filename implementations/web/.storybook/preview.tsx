@@ -3,8 +3,8 @@ import { themes } from "storybook/theming";
 import "@toutpt/lumen-web-themes/themes.css";
 
 const themeItems = [
-  { value: "lumen", title: "Reference (system)" },
-  { value: "lumen-dark", title: "Dark" },
+  { value: "reference", title: "Reference (system)" },
+  { value: "reference-dark", title: "Dark" },
   { value: "high-contrast", title: "High contrast" },
   { value: "oem-warm", title: "OEM warm" },
 ];
@@ -12,7 +12,7 @@ const themeItems = [
 const preview: Preview = {
   decorators: [
     (Story, context) => {
-      const theme: string = context.globals?.lumenTheme ?? "lumen";
+      const theme: string = context.globals?.lumenTheme ?? "reference";
       // Paint the canvas with the theme's own surface token so dark themes
       // get a dark background automatically.
       const canvasStyle = {
@@ -30,7 +30,7 @@ const preview: Preview = {
   globalTypes: {
     lumenTheme: {
       title: "Theme",
-      defaultValue: "lumen",
+      defaultValue: "reference",
       toolbar: {
         icon: "paintbrush",
         dynamicTitle: true,

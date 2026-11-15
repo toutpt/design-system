@@ -392,8 +392,12 @@ for (const f of files) {
   tokenFiles.set(name, JSON.parse(readFileSync(join(tokensDir, f), 'utf8')));
 }
 
-// Reference theme: "lumen" when present, otherwise the first file alphabetically.
-const referenceName = tokenFiles.has('lumen') ? 'lumen' : [...tokenFiles.keys()][0];
+// Reference theme: "lumen" or "reference" when present, otherwise the first file alphabetically.
+const referenceName = tokenFiles.has('lumen')
+  ? 'lumen'
+  : tokenFiles.has('reference')
+    ? 'reference'
+    : [...tokenFiles.keys()][0];
 
 // Dark companion for a theme: <name>-dark.json, or dark.json for the reference theme.
 function darkCompanionFor(name) {

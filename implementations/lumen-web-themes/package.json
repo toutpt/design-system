@@ -7,7 +7,8 @@
     },
     "exports": {
         "./themes.css": "./themes.css",
-        "./themes/lumen.css": "./themes/lumen.css",
+        "./themes/reference.css": "./themes/reference.css",
+        "./themes/dark.css": "./themes/dark.css",
         "./themes/high-contrast.css": "./themes/high-contrast.css",
         "./themes/oem-warm.css": "./themes/oem-warm.css"
     },
