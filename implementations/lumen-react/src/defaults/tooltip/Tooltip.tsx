@@ -1,18 +1,6 @@
-import { useState, type ReactNode } from "react";
-import {
-  autoUpdate,
-  flip,
-  FloatingPortal,
-  offset,
-  shift,
-  useDismiss,
-  useFloating,
-  useFocus,
-  useHover,
-  useInteractions,
-  useRole,
-  type Placement,
-} from "@floating-ui/react";
+import type { ReactNode } from "react";
+import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
+import { toSideAlign, type Placement } from "../placement";
 import styles from "./tooltip.module.css";
 
 export interface TooltipProps {
@@ -25,38 +13,28 @@ export interface TooltipProps {
 }
 
 export function Tooltip({ content, children, placement = "top" }: TooltipProps) {
-  const [open, setOpen] = useState(false);
-
-  const { refs, floatingStyles, context } = useFloating({
-    open,
-    onOpenChange: setOpen,
-    placement,
-    middleware: [offset(6), flip(), shift({ padding: 8 })],
-    whileElementsMounted: autoUpdate,
-  });
-
-  const { getReferenceProps, getFloatingProps } = useInteractions([
-    useHover(context, { delay: { open: 200, close: 100 } }),
-    useFocus(context),
-    useDismiss(context),
-    useRole(context, { role: "tooltip" }),
-  ]);
+  const { side, align } = toSideAlign(placement);
 
   return (
-    <span ref={refs.setReference} {...getReferenceProps()} className={styles.Wrapper}>
-      {children}
-      {open && (
-        <FloatingPortal>
-          <div
-            ref={refs.setFloating}
-            style={floatingStyles}
-            className={styles.Tooltip}
-            {...getFloatingProps()}
-          >
-            {content}
-          </div>
-        </FloatingPortal>
-      )}
-    </span>
+    <BaseTooltip.Root>
+      <BaseTooltip.Trigger
+        render={<span />}
+        className={styles.Wrapper}
+        delay={200}
+        closeDelay={100}
+      >
+        {children}
+      </BaseTooltip.Trigger>
+      <BaseTooltip.Portal>
+        <BaseTooltip.Positioner
+          side={side}
+          align={align}
+          sideOffset={6}
+          collisionPadding={8}
+        >
+          <BaseTooltip.Popup className={styles.Tooltip}>{content}</BaseTooltip.Popup>
+        </BaseTooltip.Positioner>
+      </BaseTooltip.Portal>
+    </BaseTooltip.Root>
   );
 }

@@ -1,17 +1,6 @@
-import { useState, type ReactNode } from "react";
-import {
-  autoUpdate,
-  flip,
-  FloatingPortal,
-  offset,
-  shift,
-  useClick,
-  useDismiss,
-  useFloating,
-  useInteractions,
-  useRole,
-  type Placement,
-} from "@floating-ui/react";
+import type { ReactNode } from "react";
+import { Popover as BasePopover } from "@base-ui/react/popover";
+import { toSideAlign, type Placement } from "../placement";
 import styles from "./popover.module.css";
 
 export interface PopoverProps {
@@ -37,45 +26,23 @@ export function Popover({
   onOpenChange,
   placement = "bottom-start",
 }: PopoverProps) {
-  const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen ?? false);
-  const isControlled = open !== undefined;
-  const isOpen = isControlled ? open : uncontrolledOpen;
-
-  const { refs, floatingStyles, context } = useFloating({
-    open: isOpen,
-    onOpenChange: (nextOpen: boolean) => {
-      if (!isControlled) {
-        setUncontrolledOpen(nextOpen);
-      }
-      onOpenChange?.(nextOpen);
-    },
-    placement,
-    middleware: [offset(8), flip(), shift({ padding: 8 })],
-    whileElementsMounted: autoUpdate,
-  });
-
-  const click = useClick(context);
-  const dismiss = useDismiss(context);
-  const role = useRole(context, { role: "dialog" });
-  const { getReferenceProps, getFloatingProps } = useInteractions([click, dismiss, role]);
+  const { side, align } = toSideAlign(placement);
 
   return (
-    <>
-      <span className={styles.Trigger} ref={refs.setReference} {...getReferenceProps()}>
+    <BasePopover.Root open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
+      <BasePopover.Trigger render={<span />} nativeButton={false} className={styles.Trigger}>
         {trigger}
-      </span>
-      {isOpen && (
-        <FloatingPortal>
-          <div
-            ref={refs.setFloating}
-            style={floatingStyles}
-            className={styles.Popover}
-            {...getFloatingProps()}
-          >
-            {children}
-          </div>
-        </FloatingPortal>
-      )}
-    </>
+      </BasePopover.Trigger>
+      <BasePopover.Portal>
+        <BasePopover.Positioner
+          side={side}
+          align={align}
+          sideOffset={8}
+          collisionPadding={8}
+        >
+          <BasePopover.Popup className={styles.Popover}>{children}</BasePopover.Popup>
+        </BasePopover.Positioner>
+      </BasePopover.Portal>
+    </BasePopover.Root>
   );
 }
