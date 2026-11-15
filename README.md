@@ -58,3 +58,35 @@ On each push to `main`, Changesets opens or updates a version PR with package ve
 The repository must allow GitHub Actions to create pull requests in its Actions settings.
 
 Consumers must configure the `@toutpt` scope to use `https://npm.pkg.github.com` and authenticate with GitHub Packages to install packages.
+
+## Quick start: initialize a consumer project
+
+Copy-paste this prompt into your AI coding agent to scaffold a new project with every available Lumen package:
+
+```
+Initialize a new project that uses the Lumen design system from @toutpt. Install every available package and configure the project so it's ready to build UI immediately.
+
+Registry setup (required — packages are on GitHub Packages):
+1. Create a `.npmrc` in the project root with:
+   @toutpt:registry=https://npm.pkg.github.com
+2. Authenticate with a GitHub PAT that has `read:packages` scope:
+   npm login --scope=@toutpt --registry=https://npm.pkg.github.com
+   (or set NODE_AUTH_TOKEN / GITHUB_TOKEN in env)
+
+Install all seven packages:
+- @toutpt/lumen-react        — React components (Banner, AccordionPanel, TreeItem, ChevronIcon, Checkbox, TextInput, Select, Pagination) + styled native elements via the ./defaults subpath export
+- @toutpt/lumen-css-modules  — core utility CSS modules
+- @toutpt/lumen-layout       — full-page app layout components
+- @toutpt/lumen-table        — TanStack Table based data-table components
+- @toutpt/lumen-web-themes   — web themes with bundled font faces (CSS generated from DTCG tokens)
+- @toutpt/lumen-icons        — monoline SVG icon set (currentColor)
+- @toutpt/lumen-cli          — AI-native `lumen` command for design-system knowledge
+
+Project setup:
+- Use the framework/build tool appropriate for the stack (React + Vite/Next as fits).
+- Import a theme from @toutpt/lumen-web-themes and apply it globally (CSS variables).
+- Do NOT hard-code hex colors, font sizes, or radii — use semantic tokens only (primary, on-primary, surface, on-surface, error, …).
+- Components are not customizable via className/style props — compose with wrapper elements instead.
+- Run `lumen` (from @toutpt/lumen-cli) to list available entities and read when-to-use docs before choosing components.
+- Verify the app builds and renders at least one component from @toutpt/lumen-react with the theme applied.
+```
