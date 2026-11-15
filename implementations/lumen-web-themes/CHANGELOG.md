@@ -1,5 +1,20 @@
 # @toutpt/lumen-web-themes
 
+## 0.2.0
+
+### Minor Changes
+
+- 0d4865d: Add composed `borders.*` tokens (DTCG `border` type: color + width + style) to
+  every theme token file and generate `--lumen-border-*` CSS variables from
+  them (`outline`, `outline-strong`, `error`, `focus-ring`, `none`). The
+  variables keep live `var(--*)` references to the color and width tokens, so
+  theme switching and high-contrast widths still cascade. Components and
+  utilities now use one `--lumen-border-*` variable instead of composing width,
+  style, and color at each call site. The flat `outlineWidth` / `focusRingWidth`
+  tokens remain and are what the composed tokens reference.
+- 9d382bf: Fix missing theme stylesheets: regenerate `themes.css`/`themes/*.css` from `tokens/*.json` (the entry point imported `themes/dark.css` and `themes/reference.css`, which were never generated, leaving every `--lumen-*` variable undefined), treat `tokens/reference.json` as the reference theme so it gets `dark.json` as its dark companion, and replace the stale `./themes/lumen.css` export with `./themes/reference.css` and `./themes/dark.css`. Storybook now builds the themes before starting.
+- 7a362b8: CSS themes are now generated from `tokens/*.json` at build time; generated theme CSS is no longer committed to the repository.
+
 ## 0.1.1
 
 ### Patch Changes

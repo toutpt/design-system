@@ -1,6 +1,6 @@
 {
     "name": "@toutpt/lumen-web-themes",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "description": "Web themes for the lumen design system, with bundled font faces",
     "scripts": {
         "build": "node scripts/build-themes.mjs"

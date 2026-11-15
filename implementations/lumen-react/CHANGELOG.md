@@ -1,5 +1,33 @@
 # @toutpt/lumen-react
 
+## 1.0.0
+
+### Major Changes
+
+- 07b8a12: Make `@toutpt/lumen-react` components non-customizable: remove the `className` prop from `AccordionPanel`, `Banner`, `Checkbox`, `ChevronIcon`, `Pagination`, `Select`, `TextInput`, and `TreeItem`, and enforce the restriction at the TypeScript level (`className?: never; style?: never;` on composite props, `Omit<…, "className" | "style">` on native-element wrappers). Styling is now exclusively through the design-system theme tokens.
+
+### Minor Changes
+
+- 6663903: Replace `@floating-ui/react` with `@base-ui/react` as the underlying implementation of the default `Popover` and `Tooltip` components. The public props are unchanged: `placement` still accepts values like `"top"` or `"bottom-start"`, and `Popover` keeps its controlled/uncontrolled `open` API. Hover/focus delays (200 ms open, 100 ms close) and Escape dismissal behave as before.
+- b0b31fe: Add `AccordionPanel` (IDE side-panel accordion section with chevron header, badge, and actions slot) and `TreeItem` (tree row with chevron disclosure, depth indentation, and selected state) to `@toutpt/lumen-react`, plus a `ChevronIcon` wrapper; showcased in the `AppShell` story side panel. Add `chevron-right.svg` and `chevron-down.svg` disclosure assets to `@toutpt/lumen-icons`.
+- 980b204: Add a `defaults` namespace of styled-by-default components wrapping native HTML elements: `Button`, `Checkbox`, `Input`, `Select`, `Option`, `Ul`, `Li`, `Dialog`, `Form`, `Popover`, `Tooltip`, and `Hr`. Their props omit `className` and `style`, so styling is fixed to the design tokens. `Popover` and `Tooltip` are built on `@floating-ui/react` (new dependency). Each component ships with a Storybook story under `Defaults/*`.
+- 757fe73: Add Checkbox, TextInput, Select, and Pagination components to @toutpt/lumen-react, implemented per specs/components/{checkbox,text-input,select,pagination}.md with semantic --lumen-* tokens only.
+- 7a362b8: Restructure the package: folder renamed from `implementations/web-react` to `implementations/lumen-react` (matching the package subname), root export now exposes only core components with styled native elements under the `./defaults` subpath export, per-component specs colocated at `src/<component>/spec.md`, and the `@toutpt/lumen-css-modules` dependency inlined away.
+- a15ec80: Add a `form` pattern to the knowledge base (`lumen pattern form`): react-hook-form is the required way to manage form state and validation in React apps, composed with Base UI `Form`/`Field` primitives and Lumen style maps. The pattern documents the standard field gap (`spacing.lg` via `FormStyle.Form`), token-based group spacing, the one-primary-submit-plus-cancel action footer, `register`/`Controller` usage, and `Field.Error` error rendering, with basic examples. The Base UI `form` component doc now cross-references the pattern.
+
+### Patch Changes
+
+- 0d4865d: Add composed `borders.*` tokens (DTCG `border` type: color + width + style) to
+  every theme token file and generate `--lumen-border-*` CSS variables from
+  them (`outline`, `outline-strong`, `error`, `focus-ring`, `none`). The
+  variables keep live `var(--*)` references to the color and width tokens, so
+  theme switching and high-contrast widths still cascade. Components and
+  utilities now use one `--lumen-border-*` variable instead of composing width,
+  style, and color at each call site. The flat `outlineWidth` / `focusRingWidth`
+  tokens remain and are what the composed tokens reference.
+- Updated dependencies [b0b31fe]
+  - @toutpt/lumen-icons@0.2.0
+
 ## 0.1.2
 
 ### Patch Changes
