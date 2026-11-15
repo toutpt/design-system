@@ -29,7 +29,7 @@ const labelStyle = {
 
 const inputStyle = {
   padding: "var(--lumen-space-sm)",
-  border: "var(--lumen-outline-width) solid var(--lumen-color-outline-strong)",
+  border: "var(--lumen-border-outline-strong)",
   borderRadius: "var(--lumen-radius-sm)",
   backgroundColor: "var(--lumen-color-surface-container)",
   color: "var(--lumen-color-on-surface)",

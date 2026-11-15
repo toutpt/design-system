@@ -13,7 +13,8 @@ do not nest interactive elements inside a button.
 
 - Use a native `<button>` with a nonempty visible label in `label-lg`.
 - Primary is the single highest-priority action in a region. Secondary uses
-  the container surface with a strong outline; tertiary is a text/ghost action.
+  the container surface with a `borders.outline-strong` border; tertiary is a
+  text/ghost action.
 - Minimum target is `spacing.target`; shape is `rounded.md`. Button height is
   pointer-adaptive on web: **48px on coarse pointers** (touch) and **32px on
   fine pointers** (mouse/trackpad), with no component code change — height

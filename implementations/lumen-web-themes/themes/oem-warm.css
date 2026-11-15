@@ -96,6 +96,11 @@
     --lumen-grid-columns: 12;
     --lumen-content-max: 1200px;
     --lumen-outline-width: 1px;
+    --lumen-border-outline: var(--lumen-outline-width) solid var(--lumen-color-outline);
+    --lumen-border-outline-strong: var(--lumen-outline-width) solid var(--lumen-color-outline-strong);
+    --lumen-border-error: var(--lumen-outline-width) solid var(--lumen-color-error);
+    --lumen-border-focus-ring: var(--lumen-focus-ring-width) solid var(--lumen-color-focus-ring);
+    --lumen-border-none: 0px none transparent;
     --lumen-color-primary: #9B2C1F;
     --lumen-color-on-primary: #FFFFFF;
     --lumen-color-primary-hover: #822419;

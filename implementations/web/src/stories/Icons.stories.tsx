@@ -112,7 +112,7 @@ export const AllIcons: Story = {
             style={{
               padding: "0.5rem 0.75rem",
               borderRadius: "var(--lumen-shape-radius-sm, 4px)",
-              border: "1px solid var(--lumen-color-outline)",
+              border: "var(--lumen-border-outline)",
               background: "var(--lumen-color-surface)",
               color: "var(--lumen-color-on-surface)",
               minInlineSize: "16rem",

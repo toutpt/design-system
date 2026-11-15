@@ -13,7 +13,7 @@ the card itself provide a specific action.
   content forms a named region.
 - Use `surface-container`, `on-surface`, `body-md`, `rounded.lg`, and
   `spacing.lg` padding.
-- Resting cards use a 1px `outline` and no shadow.
+- Resting cards use a `borders.outline` border and no shadow.
 - A whole-card action is one link or button. Do not nest controls in a
   whole-card button or make a noninteractive card look clickable.
 - Preserve focus rings of child controls; do not clip focus with overflow.

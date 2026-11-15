@@ -31,13 +31,13 @@
   clip-path: none;
   inline-size: auto;
   block-size: auto;
-  outline: var(--lumen-outline-width) solid var(--lumen-color-focus-ring);
+  outline: var(--lumen-border-focus-ring);
   outline-offset: var(--lumen-space-focus-offset);
 }
 
 .Header {
   grid-area: header;
-  border-block-end: var(--lumen-outline-width) solid var(--lumen-color-outline);
+  border-block-end: var(--lumen-border-outline);
 }
 
 .Main {
@@ -47,23 +47,23 @@
 .SidePanel {
   grid-area: side-panel;
   inline-size: clamp(240px, 22vw, 320px);
-  border-inline-end: var(--lumen-outline-width) solid var(--lumen-color-outline);
+  border-inline-end: var(--lumen-border-outline);
 }
 
 .PropertyPanel {
   grid-area: property-panel;
   inline-size: clamp(240px, 22vw, 320px);
-  border-inline-start: var(--lumen-outline-width) solid var(--lumen-color-outline);
+  border-inline-start: var(--lumen-border-outline);
 }
 
 .PlaygroundPanel {
   grid-area: playground-panel;
-  border-block-start: var(--lumen-outline-width) solid var(--lumen-color-outline);
+  border-block-start: var(--lumen-border-outline);
 }
 
 .Footer {
   grid-area: footer;
-  border-block-start: var(--lumen-outline-width) solid var(--lumen-color-outline);
+  border-block-start: var(--lumen-border-outline);
 }
 
 /* Below the expanded breakpoint (specs/03-layout.md) the panels no longer

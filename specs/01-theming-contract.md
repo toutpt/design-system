@@ -13,8 +13,9 @@ DTCG JSON has no built-in theme map. One file per theme under `tokens/` is the s
 | `typography.*` other fields | Discouraged | Size roles are a shared language across platforms. |
 | `rounded.*` | Yes | High-contrast may flatten to `0px`. |
 | `spacing.*` | No, except `margin` / `gutter` at large breakpoints | Rhythm stays 4/8 (touch) — on web, `spacing.*` **values may be pointer-adaptive**: a compact 2-based rhythm replaces the touch rhythm on fine pointers, under the same key names (see `03-layout.md`). Do not invent `spacing.13px`. |
-| `components.*` | N/A | Component anatomy is spec, not tokens — token files contain only `colors`, `typography`, `rounded`, `elevation`, `spacing`. Component references use `{path.$value}` everywhere. |
-| Component hex literals | No | Only `{colors.*.$value}` / `{rounded.*.$value}` / `{spacing.*.$value}` / `{typography.*.$value}`. Transparent `backgroundColor` may use `#00000000`. |
+| `borders.*` | Yes | Composed `border` tokens (color + width + style). Values should reference `{colors.*.$value}` / `{outlineWidth.$value}` / `{focusRingWidth.$value}` so one change re-themes every border. |
+| `components.*` | N/A | Component anatomy is spec, not tokens — token files contain only `colors`, `typography`, `rounded`, `elevation`, `spacing`, `borders`. Component references use `{path.$value}` everywhere. |
+| Component hex literals | No | Only `{colors.*.$value}` / `{rounded.*.$value}` / `{spacing.*.$value}` / `{typography.*.$value}` / `{borders.*.$value}`. Transparent `backgroundColor` may use `#00000000`. |
 
 ## Required color keys
 
@@ -36,6 +37,14 @@ Radius: `none`, `sm`, `md`, `lg`, `xl`, `full`
 Spacing: `none`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`, `gutter`, `margin`, `target`, `focus-offset`, `grid-columns`, `content-max`
 
 `grid-columns` is unitless `12`. `content-max` is a dimension (`1200px`). `target` is `44px` (coarse pointer); on web, `spacing.*` values may be pointer-adaptive under the same names (see `03-layout.md`).
+
+## Required border keys
+
+Every token file must define composed `border` tokens under `borders.*`:
+
+`outline`, `outline-strong`, `error`, `focus-ring`, `none`
+
+Each is a DTCG composite (`$type: "border"`) with `color`, `width`, and `style`. `outline` / `outline-strong` / `error` use `{outlineWidth.$value}` as width; `focus-ring` uses `{focusRingWidth.$value}`. On web these generate `--lumen-border-<key>` CSS variables; use one token for a whole border instead of composing color, width, and style at the call site.
 
 ## Runtime application
 

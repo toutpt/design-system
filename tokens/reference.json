@@ -468,5 +468,47 @@
   "focusRingWidth": {
     "$value": "2px",
     "$type": "dimension"
+  },
+  "borders": {
+    "outline": {
+      "$type": "border",
+      "$value": {
+        "color": "{colors.outline.$value}",
+        "width": "{outlineWidth.$value}",
+        "style": "solid"
+      }
+    },
+    "outline-strong": {
+      "$type": "border",
+      "$value": {
+        "color": "{colors.outline-strong.$value}",
+        "width": "{outlineWidth.$value}",
+        "style": "solid"
+      }
+    },
+    "error": {
+      "$type": "border",
+      "$value": {
+        "color": "{colors.error.$value}",
+        "width": "{outlineWidth.$value}",
+        "style": "solid"
+      }
+    },
+    "focus-ring": {
+      "$type": "border",
+      "$value": {
+        "color": "{colors.focus-ring.$value}",
+        "width": "{focusRingWidth.$value}",
+        "style": "solid"
+      }
+    },
+    "none": {
+      "$type": "border",
+      "$value": {
+        "color": "transparent",
+        "width": "0px",
+        "style": "none"
+      }
+    }
   }
 }

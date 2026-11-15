@@ -5,7 +5,7 @@
   padding: 0;
   inline-size: 20px;
   block-size: 20px;
-  border: var(--lumen-outline-width) solid var(--lumen-color-outline-strong);
+  border: var(--lumen-border-outline-strong);
   border-radius: var(--lumen-radius-sm);
   background-color: var(--lumen-color-surface-container);
   cursor: pointer;
@@ -40,7 +40,7 @@
 }
 
 .Checkbox:focus-visible {
-  outline: var(--lumen-outline-width) solid var(--lumen-color-focus-ring);
+  outline: var(--lumen-border-focus-ring);
   outline-offset: var(--lumen-space-focus-offset);
 }
 

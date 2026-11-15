@@ -13,7 +13,7 @@ Switches immediately enable or disable a setting.
 - Track and thumb are distinct shapes: checked state must be recognizable
   without color. The interactive target is at least `spacing.target` by
   `spacing.target`; the thumb is 20px.
-- Unchecked track uses `outline-strong` on `surface-container`. Checked track
+- Unchecked track uses a `borders.outline-strong` border on `surface-container`. Checked track
   uses `primary`; checked thumb uses `on-primary`.
 - Space toggles the switch. Do not add a separate submit action for a setting
   that takes effect immediately.

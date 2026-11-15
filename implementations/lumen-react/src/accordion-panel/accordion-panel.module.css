@@ -3,7 +3,7 @@
    AccordionPanel.tsx). */
 
 .Panel {
-  border-block-end: var(--lumen-outline-width) solid var(--lumen-color-outline);
+  border-block-end: var(--lumen-border-outline);
 }
 
 .Heading {
@@ -30,7 +30,7 @@
 }
 
 .Trigger:focus-visible {
-  outline: var(--lumen-outline-width) solid var(--lumen-color-focus-ring);
+  outline: var(--lumen-border-focus-ring);
   outline-offset: calc(var(--lumen-space-focus-offset) * -1);
 }
 

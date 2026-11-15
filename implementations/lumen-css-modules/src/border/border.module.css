@@ -1,11 +1,11 @@
 .border {
-  border: var(--lumen-outline-width) solid var(--lumen-color-outline);
+  border: var(--lumen-border-outline);
 }
 
 .border-strong {
-  border: var(--lumen-outline-width) solid var(--lumen-color-outline-strong);
+  border: var(--lumen-border-outline-strong);
 }
 
 .border-0 {
-  border: 0;
+  border: var(--lumen-border-none);
 }

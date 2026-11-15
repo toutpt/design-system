@@ -16,7 +16,7 @@ label on the trailing edge).
   `body-md` label.
 - The visual glyph is 20px; the interactive hit target is at least
   `spacing.target` in both dimensions.
-- Unchecked uses `outline-strong` on `surface-container`. Checked uses
+- Unchecked uses a `borders.outline-strong` border on `surface-container`. Checked uses
   `primary` with an on-primary check mark. A visible check shape is required;
   color alone does not convey selection.
 - Space toggles the focused checkbox. Disabled state uses disabled tokens and

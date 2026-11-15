@@ -44,7 +44,7 @@ export const Full: Story = {
     children: mainContent,
   },
   render: (args) => (
-    <div style={{ height: "70vh", border: "1px solid var(--lumen-color-outline)" }}>
+    <div style={{ height: "70vh", border: "var(--lumen-border-outline)" }}>
       <AppShell {...args} />
     </div>
   ),
@@ -55,7 +55,7 @@ export const WithoutOptionalPanels: Story = {
     children: mainContent,
   },
   render: (args) => (
-    <div style={{ height: "50vh", border: "1px solid var(--lumen-color-outline)" }}>
+    <div style={{ height: "50vh", border: "var(--lumen-border-outline)" }}>
       <AppShell {...args} />
     </div>
   ),
@@ -69,7 +69,7 @@ export const CustomMaxWidth: Story = {
     children: mainContent,
   },
   render: (args) => (
-    <div style={{ height: "50vh", border: "1px solid var(--lumen-color-outline)" }}>
+    <div style={{ height: "50vh", border: "var(--lumen-border-outline)" }}>
       <AppShell {...args} />
     </div>
   ),
@@ -82,7 +82,7 @@ export const HeaderWithPlaygroundPanelOnly: Story = {
     children: mainContent,
   },
   render: (args) => (
-    <div style={{ height: "50vh", border: "1px solid var(--lumen-color-outline)" }}>
+    <div style={{ height: "50vh", border: "var(--lumen-border-outline)" }}>
       <AppShell {...args} />
     </div>
   ),
@@ -191,7 +191,7 @@ export const WithSidePanelSections: Story = {
     children: mainContent,
   },
   render: (args) => (
-    <div style={{ height: "70vh", border: "1px solid var(--lumen-color-outline)" }}>
+    <div style={{ height: "70vh", border: "var(--lumen-border-outline)" }}>
       <AppShell {...args} sidePanel={<SidePanelDemo />} />
     </div>
   ),

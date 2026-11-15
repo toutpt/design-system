@@ -21,7 +21,7 @@
   box-sizing: border-box;
   min-block-size: var(--lumen-space-target);
   padding: var(--lumen-space-sm);
-  border: 1px solid var(--lumen-color-outline);
+  border: var(--lumen-border-outline);
   border-radius: var(--lumen-radius-md);
   background-color: var(--lumen-color-surface-container);
   color: var(--lumen-color-on-surface);
@@ -34,7 +34,7 @@
 }
 
 .Control:focus-visible {
-  outline: var(--lumen-outline-width) solid var(--lumen-color-focus-ring);
+  outline: var(--lumen-border-focus-ring);
   outline-offset: var(--lumen-space-focus-offset);
 }
 
@@ -44,7 +44,7 @@ textarea.Control {
 }
 
 .Field[data-invalid="true"] .Control {
-  border-color: var(--lumen-color-error);
+  border: var(--lumen-border-error);
 }
 
 .Control:disabled {

@@ -12,7 +12,7 @@ Radio buttons select exactly one option from a group.
   associated clickable `body-md` labels.
 - The visual glyph is 20px; the interactive hit target is at least
   `spacing.target` in both dimensions.
-- Unchecked uses `outline-strong` on `surface-container`. Checked uses
+- Unchecked uses a `borders.outline-strong` border on `surface-container`. Checked uses
   `primary` with an on-primary dot. The inner dot remains visible so selection
   is not color-only.
 - Group choices in a `<fieldset>` with a descriptive `<legend>`.

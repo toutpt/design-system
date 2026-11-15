@@ -23,8 +23,9 @@ control, helper/error text below, focus ring, disabled treatment).
   `aria-describedby`. Invalid state also sets `aria-invalid="true"`.
 - Errors are readable text; do not rely on border color alone. Use the
   error-container/on-error-container pair or inline error text and an icon.
-- Focus uses a 2px `focus-ring` outline. Disabled controls expose the native
-  disabled state and do not accept input.
+- Resting controls use a `borders.outline` border; invalid state uses
+  `borders.error`. Focus uses the `borders.focus-ring` outline. Disabled
+  controls expose the native disabled state and do not accept input.
 
 ## Evidence
 

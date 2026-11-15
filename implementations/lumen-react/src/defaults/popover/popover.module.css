@@ -7,7 +7,7 @@
   z-index: var(--lumen-elevation-overlay);
   max-inline-size: 90vw;
   padding: var(--lumen-space-sm);
-  border: var(--lumen-outline-width) solid var(--lumen-color-outline);
+  border: var(--lumen-border-outline);
   border-radius: var(--lumen-radius-md);
   background-color: var(--lumen-color-surface-container);
   color: var(--lumen-color-on-surface);

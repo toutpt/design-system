@@ -15,7 +15,7 @@ keyboard navigation, label association).
 - Use a native `<button>` (or a labelled wrapper around a native
   `<select>`-equivalent behavior) as the trigger: `body-md` text, chevron
   icon on the trailing edge, minimum `spacing.target` height and hit area,
-  `rounded.md`, `outline-strong` border on `surface-container`.
+  `rounded.md`, a `borders.outline-strong` border on `surface-container`.
 - The trigger exposes `aria-haspopup="listbox"`, `aria-expanded`, and is
   programmatically associated with a persistent visible label. A placeholder
   is never the only label.
@@ -27,8 +27,8 @@ keyboard navigation, label association).
   returns to the trigger on close. Typeahead moves to matching options.
 - Focus uses the 2px `focus-ring` outline on both trigger and active option.
   Hover uses `select-hover`. Disabled uses disabled tokens and cannot open.
-- Invalid state sets `aria-invalid="true"` and pairs an error border/text
-  with an icon, following [Text input](text-input.md) error rules.
+- Invalid state sets `aria-invalid="true"` and pairs a `borders.error` border
+  and error text with an icon, following [Text input](text-input.md) error rules.
 - The chevron is directional and mirrored for RTL.
 
 ## Evidence

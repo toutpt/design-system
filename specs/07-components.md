@@ -57,8 +57,9 @@ implementation evidence.
 ## Focus appearance
 
 Unless a component spec requires a stronger treatment, focus is a visible
-2px `focus-ring` outline offset by `spacing.focus-offset` (2px; 4px in
-high-contrast). Focus must not rely on hover fill or be clipped by a container.
+`borders.focus-ring` outline (2px `focus-ring` width) offset by
+`spacing.focus-offset` (2px; 4px in high-contrast). Focus must not rely on
+hover fill or be clipped by a container.
 
 ## Evidence
 

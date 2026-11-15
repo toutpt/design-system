@@ -4,7 +4,7 @@
   padding: var(--lumen-space-sm);
   background: var(--lumen-color-surface-container);
   color: var(--lumen-color-on-surface);
-  border: var(--lumen-outline-width) solid var(--lumen-color-outline);
+  border: var(--lumen-border-outline);
   border-radius: var(--lumen-radius-sm);
   font: var(--lumen-font-weight-body-md) var(--lumen-font-size-body-md) /
     var(--lumen-line-height-body-md) var(--lumen-font-family-body-md);
@@ -16,7 +16,7 @@
 
 .Input:focus-visible {
   border-color: var(--lumen-color-primary);
-  outline: var(--lumen-outline-width) solid var(--lumen-color-focus-ring);
+  outline: var(--lumen-border-focus-ring);
   outline-offset: var(--lumen-space-focus-offset);
 }
 
@@ -32,5 +32,5 @@
 }
 
 .Input:user-invalid {
-  border-color: var(--lumen-color-error);
+  border: var(--lumen-border-error);
 }

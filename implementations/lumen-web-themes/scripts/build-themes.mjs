@@ -31,8 +31,13 @@
  *       except spacing.grid-columns     -> --lumen-grid-columns
  *       except spacing.content-max      -> --lumen-content-max
  *   outlineWidth (scalar)               -> --lumen-outline-width
+ *   borders.<k> (composite border)      -> --lumen-border-<k>      ("<width> <style> <color>")
  *   elevation.<k>                       -> --lumen-elevation-<k>   (in themes/_base.css)
  *   any other group <g>.<k>             -> --lumen-<g>-<k>         (generic fallback)
+ *
+ * DTCG references ({path.$value}) inside composite values are translated to
+ * var(--*) references instead of being resolved to literals, so theme
+ * switching (colors) and pointer-adaptive spacing keep cascading.
  *
  * Values may be plain JSON values or DTCG token objects ({ "$value": ... }).
  * Keys may be camelCase or kebab-case.
@@ -96,6 +101,33 @@ function unwrap(node) {
 const kebab = (s) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
 const isScalar = (v) => v !== null && typeof v !== 'object';
 
+/**
+ * Map a DTCG reference ("{colors.outline.$value}") to the CSS variable this
+ * build emits for that token path. Returns null when the value is not a
+ * reference.
+ */
+function refToCssVar(ref) {
+  if (typeof ref !== 'string') return null;
+  const m = ref.match(/^\{([^}]+)\}$/);
+  if (!m) return null;
+  const segs = m[1].replace(/\.\$value$/, '').split('.').map(kebab);
+  if (segs[0] === 'colors') return `--lumen-color-${segs.slice(1).join('-')}`;
+  if (segs[0] === 'rounded') return `--lumen-radius-${segs.slice(1).join('-')}`;
+  if (segs[0] === 'spacing') {
+    if (segs[1] === 'grid-columns') return '--lumen-grid-columns';
+    if (segs[1] === 'content-max') return '--lumen-content-max';
+    return `--lumen-space-${segs.slice(1).join('-')}`;
+  }
+  if (segs[0] === 'typography' && segs.length === 3) return `--lumen-${segs[2]}-${segs[1]}`;
+  return `--lumen-${segs.join('-')}`;
+}
+
+/** Token value -> CSS value, translating DTCG references to var(--*) refs. */
+function cssValue(v) {
+  const ref = refToCssVar(v);
+  return ref ? `var(${ref})` : fmt(v);
+}
+
 /** Flatten a group node into ordered [key, value] pairs, unwrapping $value. */
 function entries(group) {
   const out = [];
@@ -129,7 +161,7 @@ function fmt(v) {
  * layout scalars, colors, then anything else).
  */
 function varsForTheme(tokens) {
-  const groups = { typography: [], radius: [], space: [], layout: [], color: [], other: [] };
+  const groups = { typography: [], radius: [], space: [], layout: [], border: [], color: [], other: [] };
 
   for (const [group, node] of Object.entries(tokens)) {
     if (group.startsWith('$')) continue;
@@ -157,6 +189,20 @@ function varsForTheme(tokens) {
       for (const [k, v] of entries(node)) groups.color.push([`--lumen-color-${k}`, fmt(v)]);
     } else if (g === 'elevation') {
       // handled separately for _base.css
+    } else if (g === 'borders' && value === undefined) {
+      // borders.<k> holds a DTCG composite border token -> --lumen-border-<k>
+      for (const [k, v] of Object.entries(node)) {
+        if (k.startsWith('$')) continue;
+        const u = unwrap(v);
+        if (u && typeof u === 'object' && 'color' in u && 'width' in u && 'style' in u) {
+          groups.border.push([
+            `--lumen-border-${kebab(k)}`,
+            `${cssValue(u.width)} ${cssValue(u.style)} ${cssValue(u.color)}`,
+          ]);
+        } else {
+          groups.other.push([`--lumen-border-${kebab(k)}`, fmt(u)]);
+        }
+      }
     } else if ((g === 'outline-width' || g === 'outlinewidth') && isScalar(value)) {
       groups.layout.push(['--lumen-outline-width', fmt(value)]);
     } else if (value !== undefined && isScalar(value)) {
@@ -171,6 +217,7 @@ function varsForTheme(tokens) {
     ...groups.radius,
     ...groups.space,
     ...groups.layout,
+    ...groups.border,
     ...groups.color,
     ...groups.other,
   ];

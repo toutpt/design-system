@@ -35,8 +35,8 @@ row, empty state, bordered rounded container, caption-side pagination).
   `data-state="selected"` visual state in addition to the checkbox.
 - Empty and loading states render a single full-width row with readable text
   (`body-md`); they are never conveyed by blank space alone.
-- Borders use `outline` between rows and around the container; the container
-  is `surface` with `rounded.md` and an `outline` border. Header row uses
+- Borders use `borders.outline` between rows and around the container; the
+  container is `surface` with `rounded.md` and a `borders.outline` border. Header row uses
   `table-header` (surface-container, label-md). Body text is `body-md`; dense
   tables may use `body-sm` per the typography spec.
 - Interactive elements inside the table (sort buttons, checkboxes, pagination)

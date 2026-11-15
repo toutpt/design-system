@@ -18,7 +18,7 @@ may be open at a time unless the spec explicitly allows multiple expansion.
   `spacing.md` padding. Height is `spacing.target` to meet minimum touch size.
 - Content uses `surface-container`, `on-surface`, `body-md`, with
   `spacing.md` padding top and bottom.
-- A 1px divider in `outline` separates sections.
+- A `borders.outline` divider separates sections.
 - An indicator icon (chevron) in the header rotates to reflect expanded
   (down) / collapsed (right) states. In RTL, mirror the chevron direction.
 - Space and Enter toggle expansion; Escape collapses the current panel. Arrow

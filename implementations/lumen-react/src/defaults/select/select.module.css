@@ -5,7 +5,7 @@
   min-block-size: var(--lumen-space-target);
   padding: var(--lumen-space-sm) var(--lumen-space-md);
   padding-inline-end: calc(var(--lumen-space-md) + 20px + var(--lumen-space-sm));
-  border: var(--lumen-outline-width) solid var(--lumen-color-outline);
+  border: var(--lumen-border-outline);
   border-radius: var(--lumen-radius-sm);
   background-color: var(--lumen-color-surface-container);
   color: var(--lumen-color-on-surface);
@@ -38,7 +38,7 @@
 
 .Select:focus-visible {
   border-color: var(--lumen-color-primary);
-  outline: var(--lumen-outline-width) solid var(--lumen-color-focus-ring);
+  outline: var(--lumen-border-focus-ring);
   outline-offset: var(--lumen-space-focus-offset);
 }
 

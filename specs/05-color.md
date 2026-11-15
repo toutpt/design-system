@@ -27,7 +27,7 @@ Do not use success green as a second brand color.
 - `outline-strong` — high-emphasis or high-contrast separation.  
 - High-contrast kit: both are black; implementations should increase thickness to 2px.
 
-Token files have no `components` group, so `borderColor` is not expressible as a token. Implementations **must** still paint borders from `colors.outline` / `colors.outline-strong` / `colors.error` as described in `07-components.md`.
+Whole borders are composed tokens: `borders.outline` (`outline` color), `borders.outline-strong` (`outline-strong` color), `borders.error` (`error` color), and `borders.focus-ring` (`focus-ring` color), each with width and style. Use one `borders.*` token for a border instead of composing color, width, and style at the call site; on web these are the `--lumen-border-*` CSS variables. See `01-theming-contract.md` for the required keys.
 
 ## Focus and scrim
 
