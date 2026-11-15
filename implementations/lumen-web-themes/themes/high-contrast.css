@@ -95,6 +95,7 @@
     --lumen-space-focus-offset: 4px;
     --lumen-grid-columns: 12;
     --lumen-content-max: 1200px;
+    --lumen-outline-width: 2px;
     --lumen-color-primary: #000000;
     --lumen-color-on-primary: #FFFFFF;
     --lumen-color-primary-hover: #1A1A1A;
@@ -123,6 +124,7 @@
     --lumen-color-disabled-on-surface: #4A4A4A;
     --lumen-color-inverse-surface: #000000;
     --lumen-color-inverse-on-surface: #FFFFFF;
+    --lumen-focus-ring-width: 2px;
 }
 
 @media (pointer: coarse) {

@@ -460,5 +460,13 @@
       "$value": "1200px",
       "$type": "dimension"
     }
+  },
+  "outlineWidth": {
+    "$value": "1px",
+    "$type": "dimension"
+  },
+  "focusRingWidth": {
+    "$value": "2px",
+    "$type": "dimension"
   }
 }
