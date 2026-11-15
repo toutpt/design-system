@@ -1,0 +1,19 @@
+/* Divider: noninteractive hairline separator. Only divider-specific rules
+   live here; all values come from semantic tokens. */
+
+.Horizontal {
+  display: block;
+  inline-size: 100%;
+  block-size: var(--lumen-outline-width);
+  margin-block: var(--lumen-space-sm);
+  border: none;
+  background: var(--lumen-color-outline);
+}
+
+.Vertical {
+  display: block;
+  inline-size: var(--lumen-outline-width);
+  block-size: 100%;
+  border: none;
+  background: var(--lumen-color-outline);
+}

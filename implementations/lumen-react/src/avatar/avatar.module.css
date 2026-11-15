@@ -1,0 +1,60 @@
+/* Avatar: purely presentational identity circle. Only avatar-specific rules
+   live here; all values come from semantic tokens. */
+
+.Avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: var(--lumen-radius-full);
+  background-color: var(--lumen-color-secondary);
+  color: var(--lumen-color-on-secondary);
+  /* Size defaults to md (space.xl = 32px); sm/lg override below. */
+  inline-size: var(--lumen-space-xl);
+  block-size: var(--lumen-space-xl);
+  user-select: none;
+}
+
+.Avatar[data-size="sm"] {
+  inline-size: var(--lumen-space-lg);
+  block-size: var(--lumen-space-lg);
+}
+
+.Avatar[data-size="md"] {
+  inline-size: var(--lumen-space-xl);
+  block-size: var(--lumen-space-xl);
+}
+
+.Avatar[data-size="lg"] {
+  inline-size: var(--lumen-space-2xl);
+  block-size: var(--lumen-space-2xl);
+}
+
+.Image {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.Initials {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--lumen-color-on-secondary);
+  font: var(--lumen-font-weight-label-lg) var(--lumen-font-size-label-lg) /
+    var(--lumen-line-height-label-lg) var(--lumen-font-family-label-lg);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.Avatar[data-size="sm"] .Initials {
+  font: var(--lumen-font-weight-label-md) var(--lumen-font-size-label-md) /
+    var(--lumen-line-height-label-md) var(--lumen-font-family-label-md);
+}
+
+.Avatar[data-size="lg"] .Initials {
+  font: var(--lumen-font-weight-title-md) var(--lumen-font-size-title-md) /
+    var(--lumen-line-height-title-md) var(--lumen-font-family-title-md);
+}

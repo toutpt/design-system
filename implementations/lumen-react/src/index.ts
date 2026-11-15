@@ -1,5 +1,7 @@
 export * from "./accordion";
 export * from "./accordion-panel";
+export * from "./avatar";
+export * from "./badge";
 export * from "./banner";
 export * from "./button";
 export * from "./card";
@@ -7,6 +9,8 @@ export * from "./checkbox";
 export * from "./chevron-icon";
 export * from "./chip";
 export * from "./dialog";
+export * from "./divider";
+export * from "./empty-state";
 export * from "./icon-button";
 export * from "./link";
 export * from "./list-item";

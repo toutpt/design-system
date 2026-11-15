@@ -1,0 +1,28 @@
+/* Count variant: error-filled pill. The number itself is the non-color
+   cue for the state; error/on-error is the conventional unread pairing. */
+.Count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-inline-size: var(--lumen-space-md);
+  min-block-size: var(--lumen-space-md);
+  padding-inline: var(--lumen-space-xs);
+  border-radius: var(--lumen-radius-full);
+  background-color: var(--lumen-color-error);
+  color: var(--lumen-color-on-error);
+  font: var(--lumen-font-weight-label-md) var(--lumen-font-size-label-md) /
+    var(--lumen-line-height-label-md) var(--lumen-font-family-label-md);
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Dot variant: 8px (spacing.sm) circle. Consumers must pair it with text. */
+.Dot {
+  display: inline-block;
+  box-sizing: border-box;
+  inline-size: var(--lumen-space-sm);
+  block-size: var(--lumen-space-sm);
+  border-radius: var(--lumen-radius-full);
+  background-color: var(--lumen-color-error);
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Vesper">
+  <rect x="4" y="4" width="40" height="40" rx="12" fill="currentColor"/>
+  <g fill="none" stroke="var(--lumen-color-on-primary, #ffffff)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="11" y="18" width="26" height="15" rx="3"/>
+    <path d="M12 20l12 8.5L36 20"/>
+  </g>
+  <path d="M35.5 8c.65 2.45 1.8 3.6 4.25 4.25-2.45.65-3.6 1.8-4.25 4.25-.65-2.45-1.8-3.6-4.25-4.25 2.45-.65 3.6-1.8 4.25-4.25z" fill="var(--lumen-color-on-primary, #ffffff)"/>
+</svg>
