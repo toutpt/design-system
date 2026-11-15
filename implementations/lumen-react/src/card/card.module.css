@@ -1,0 +1,31 @@
+/* Card: noninteractive container grouping related content. Only
+   card-specific rules live here; all values come from semantic tokens. */
+
+.Card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--lumen-space-md);
+  padding: var(--lumen-space-lg);
+  border: var(--lumen-outline-width) solid var(--lumen-color-outline);
+  border-radius: var(--lumen-radius-lg);
+  background-color: var(--lumen-color-surface-container);
+  color: var(--lumen-color-on-surface);
+  font: var(--lumen-font-weight-body-md) var(--lumen-font-size-body-md) /
+    var(--lumen-line-height-body-md) var(--lumen-font-family-body-md);
+}
+
+.Title {
+  margin: 0;
+  color: var(--lumen-color-on-surface);
+  font: var(--lumen-font-weight-title-md) var(--lumen-font-size-title-md) /
+    var(--lumen-line-height-title-md) var(--lumen-font-family-title-md);
+}
+
+.Content {
+  min-inline-size: 0;
+}
+
+.Footer {
+  min-inline-size: 0;
+}

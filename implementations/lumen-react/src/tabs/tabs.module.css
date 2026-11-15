@@ -1,0 +1,84 @@
+/* Tabs: ARIA tablist/tab/tabpanel pattern. Selected state pairs a primary
+   indicator bar with stronger text — never color alone. No animations, so
+   reduced-motion preferences are respected by default. */
+
+.Tabs {
+  display: flex;
+  flex-direction: column;
+}
+
+.TabList {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--lumen-space-sm);
+  border-block-end: var(--lumen-outline-width) solid var(--lumen-color-outline);
+}
+
+.Tab {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--lumen-space-target);
+  margin-block-end: calc(var(--lumen-outline-width) * -1);
+  padding-inline: var(--lumen-space-md);
+  border: none;
+  border-radius: var(--lumen-radius-sm) var(--lumen-radius-sm) var(--lumen-radius-none) var(--lumen-radius-none);
+  background-color: transparent;
+  color: var(--lumen-color-on-surface-variant);
+  font: var(--lumen-font-weight-label-lg) var(--lumen-font-size-label-lg) /
+    var(--lumen-line-height-label-lg) var(--lumen-font-family-label-lg);
+  cursor: pointer;
+}
+
+/* Selected indicator bar: 2px structural thickness, overlays the tablist
+   hairline via the negative bottom margin above. */
+.Tab::after {
+  content: "";
+  position: absolute;
+  inset-inline: var(--lumen-space-sm);
+  inset-block-end: 0;
+  block-size: 2px;
+  border-radius: var(--lumen-radius-full);
+  background-color: var(--lumen-color-primary);
+  transform: scaleX(0);
+}
+
+.Tab:hover:not(:disabled):not(.Selected) {
+  background-color: var(--lumen-color-surface);
+  color: var(--lumen-color-on-surface);
+}
+
+.Tab:focus-visible {
+  outline: var(--lumen-outline-width) solid var(--lumen-color-focus-ring);
+  outline-offset: var(--lumen-space-focus-offset);
+}
+
+.Tab.Selected {
+  color: var(--lumen-color-on-surface);
+}
+
+.Tab.Selected::after {
+  transform: scaleX(1);
+}
+
+.Tab:disabled {
+  color: var(--lumen-color-disabled-on-surface);
+  cursor: default;
+}
+
+.Tab:disabled::after {
+  background-color: var(--lumen-color-disabled-on-surface);
+}
+
+.Panel {
+  padding: var(--lumen-space-md);
+  color: var(--lumen-color-on-surface);
+  font: var(--lumen-font-weight-body-md) var(--lumen-font-size-body-md) /
+    var(--lumen-line-height-body-md) var(--lumen-font-family-body-md);
+}
+
+.Panel[hidden] {
+  display: none;
+}

@@ -1,0 +1,100 @@
+/*
+ * The root is the composed native <dialog> from ../defaults/dialog, which does
+ * not accept a className, so the dialog surface styles target it through its
+ * data-lumen-dialog attribute. Element-qualified selectors (specificity 0-1-1
+ * and up) deterministically override the wrapper's base class.
+ */
+
+:global(dialog[data-lumen-dialog]) {
+  background-color: var(--lumen-color-surface-container);
+  color: var(--lumen-color-on-surface);
+  border: none;
+  border-radius: var(--lumen-radius-lg);
+  padding: var(--lumen-space-lg);
+  box-shadow: var(--lumen-elevation-modal);
+  font: var(--lumen-font-weight-body-md) var(--lumen-font-size-body-md) /
+    var(--lumen-line-height-body-md) var(--lumen-font-family-body-md);
+}
+
+:global(dialog[data-lumen-dialog])::backdrop {
+  background-color: var(--lumen-color-scrim);
+}
+
+/* Flex column layout only while open, so the UA `dialog:not([open]) =>
+   display: none` rule keeps a closed dialog hidden. */
+:global(dialog[data-lumen-dialog][open]) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lumen-space-md);
+}
+
+.Title {
+  margin: 0;
+  /* Leave room for the absolutely-positioned dismiss control. */
+  padding-inline-end: var(--lumen-space-target);
+  color: var(--lumen-color-on-surface);
+  font: var(--lumen-font-weight-title-md) var(--lumen-font-size-title-md) /
+    var(--lumen-line-height-title-md) var(--lumen-font-family-title-md);
+}
+
+.Description {
+  margin: 0;
+  color: var(--lumen-color-on-surface-variant);
+  font: var(--lumen-font-weight-body-md) var(--lumen-font-size-body-md) /
+    var(--lumen-line-height-body-md) var(--lumen-font-family-body-md);
+}
+
+.Content {
+  min-block-size: 0;
+  overflow-y: auto;
+  color: var(--lumen-color-on-surface);
+  font: var(--lumen-font-weight-body-md) var(--lumen-font-size-body-md) /
+    var(--lumen-line-height-body-md) var(--lumen-font-family-body-md);
+}
+
+.Actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--lumen-space-sm);
+}
+
+.Close {
+  position: absolute;
+  inset-block-start: var(--lumen-space-sm);
+  inset-inline-end: var(--lumen-space-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--lumen-space-target);
+  block-size: var(--lumen-space-target);
+  padding: 0;
+  border: none;
+  border-radius: var(--lumen-radius-full);
+  background-color: transparent;
+  color: var(--lumen-color-on-surface-variant);
+  cursor: pointer;
+}
+
+.Close:hover:not(:disabled) {
+  background-color: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.Close:active:not(:disabled) {
+  background-color: color-mix(in srgb, currentColor 20%, transparent);
+}
+
+.Close:focus-visible {
+  outline: var(--lumen-outline-width) solid var(--lumen-color-focus-ring);
+  outline-offset: var(--lumen-space-focus-offset);
+}
+
+.Close:disabled {
+  color: var(--lumen-color-disabled-on-surface);
+  cursor: not-allowed;
+}
+
+.Close svg {
+  inline-size: 20px;
+  block-size: 20px;
+}

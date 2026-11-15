@@ -1,0 +1,71 @@
+.IconButton {
+  display: inline-flex;
+}
+
+/* Square target: equal padding on all sides around the 20px glyph. The
+   defaults Button already guarantees min-inline/block-size: spacing.target
+   and rounded.md; these rules only adjust padding and variant fills. */
+.IconButton > button {
+  padding: var(--lumen-space-sm);
+}
+
+.IconButton[data-variant="primary"] > button {
+  border: none;
+  background-color: var(--lumen-color-primary);
+  color: var(--lumen-color-on-primary);
+}
+
+.IconButton[data-variant="primary"] > button:hover:not(:disabled) {
+  background-color: var(--lumen-color-primary-hover);
+}
+
+.IconButton[data-variant="primary"] > button:active:not(:disabled) {
+  background-color: var(--lumen-color-primary-pressed);
+}
+
+.IconButton[data-variant="secondary"] > button {
+  border: var(--lumen-outline-width) solid var(--lumen-color-outline-strong);
+  background-color: var(--lumen-color-surface-container);
+  color: var(--lumen-color-on-surface);
+}
+
+.IconButton[data-variant="secondary"] > button:hover:not(:disabled) {
+  border-color: var(--lumen-color-outline-strong);
+  background-color: var(--lumen-color-secondary);
+  color: var(--lumen-color-on-secondary);
+}
+
+.IconButton[data-variant="tertiary"] > button {
+  border: none;
+  background-color: transparent;
+  color: var(--lumen-color-on-surface);
+}
+
+.IconButton[data-variant="tertiary"] > button:hover:not(:disabled),
+.IconButton[data-variant="tertiary"] > button:active:not(:disabled) {
+  background-color: var(--lumen-color-surface-container);
+}
+
+.IconButton > button:focus-visible {
+  outline: var(--lumen-outline-width) solid var(--lumen-color-focus-ring);
+  outline-offset: var(--lumen-space-focus-offset);
+}
+
+.IconButton > button:disabled {
+  border-color: var(--lumen-color-disabled-on-surface);
+  background-color: var(--lumen-color-disabled-surface);
+  color: var(--lumen-color-disabled-on-surface);
+  cursor: not-allowed;
+}
+
+.Icon {
+  display: inline-flex;
+  flex: none;
+  place-items: center;
+  pointer-events: none;
+}
+
+.Icon svg {
+  inline-size: 20px;
+  block-size: 20px;
+}

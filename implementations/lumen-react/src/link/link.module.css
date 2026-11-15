@@ -1,0 +1,31 @@
+.Link {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-block-size: var(--lumen-space-target);
+  border-radius: var(--lumen-radius-sm);
+  color: var(--lumen-color-primary);
+  font: var(--lumen-font-weight-body-md) var(--lumen-font-size-body-md) /
+    var(--lumen-line-height-body-md) var(--lumen-font-family-body-md);
+  text-decoration-line: underline;
+  text-underline-offset: var(--lumen-space-xs);
+  cursor: pointer;
+}
+
+.Link:visited {
+  color: var(--lumen-color-primary);
+}
+
+.Link:hover {
+  color: var(--lumen-color-primary-hover);
+}
+
+.Link:focus-visible {
+  outline: var(--lumen-outline-width) solid var(--lumen-color-focus-ring);
+  outline-offset: var(--lumen-space-focus-offset);
+}
+
+.Link[aria-disabled="true"] {
+  color: var(--lumen-color-disabled-on-surface);
+  cursor: not-allowed;
+}

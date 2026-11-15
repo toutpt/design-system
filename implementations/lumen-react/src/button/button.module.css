@@ -1,0 +1,128 @@
+/*
+ * The root is the composed native <button> from ../defaults/button, which does
+ * not accept a className, so variant and state styles target it through its
+ * data-variant / data-loading attributes. Element-qualified selectors
+ * (specificity 0-1-1) deterministically override the wrapper's base class.
+ */
+
+:global(button[data-variant]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--lumen-space-sm);
+  box-sizing: border-box;
+  min-inline-size: var(--lumen-space-target);
+  min-block-size: var(--lumen-space-target);
+  padding: var(--lumen-space-sm) var(--lumen-space-md);
+  border: var(--lumen-outline-width) solid transparent;
+  border-radius: var(--lumen-radius-md);
+  font: var(--lumen-font-weight-label-lg) var(--lumen-font-size-label-lg) /
+    var(--lumen-line-height-label-lg) var(--lumen-font-family-label-lg);
+  cursor: pointer;
+}
+
+:global(button[data-variant="primary"]) {
+  background-color: var(--lumen-color-primary);
+  color: var(--lumen-color-on-primary);
+}
+
+:global(button[data-variant="primary"]:hover:not(:disabled)) {
+  background-color: var(--lumen-color-primary-hover);
+}
+
+:global(button[data-variant="primary"]:active:not(:disabled)) {
+  background-color: var(--lumen-color-primary-pressed);
+}
+
+:global(button[data-variant="secondary"]) {
+  background-color: var(--lumen-color-surface-container);
+  color: var(--lumen-color-on-surface);
+  border-color: var(--lumen-color-outline-strong);
+}
+
+:global(button[data-variant="secondary"]:hover:not(:disabled)) {
+  background-color: var(--lumen-color-surface);
+}
+
+:global(button[data-variant="secondary"]:active:not(:disabled)) {
+  background-color: var(--lumen-color-surface);
+}
+
+:global(button[data-variant="tertiary"]) {
+  background-color: transparent;
+  color: var(--lumen-color-tertiary);
+}
+
+:global(button[data-variant="tertiary"]:hover:not(:disabled)) {
+  background-color: var(--lumen-color-surface-container);
+}
+
+:global(button[data-variant="tertiary"]:active:not(:disabled)) {
+  background-color: var(--lumen-color-surface-container);
+}
+
+:global(button[data-variant]:focus-visible) {
+  outline: var(--lumen-outline-width) solid var(--lumen-color-focus-ring);
+  outline-offset: var(--lumen-space-focus-offset);
+}
+
+:global(button[data-variant]:disabled) {
+  border-color: transparent;
+  background-color: var(--lumen-color-disabled-surface);
+  color: var(--lumen-color-disabled-on-surface);
+  cursor: not-allowed;
+}
+
+.Icon {
+  display: inline-flex;
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.Icon svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.Spinner {
+  display: inline-flex;
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.Spinner svg {
+  inline-size: 100%;
+  block-size: 100%;
+  animation: lumen-button-spin 1s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Spinner svg {
+    animation: none;
+  }
+}
+
+@keyframes lumen-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.Label {
+  min-inline-size: 0;
+}
+
+.VisuallyHidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

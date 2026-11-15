@@ -1,0 +1,17 @@
+.Wrapper {
+  display: inline-flex;
+}
+
+.Tooltip {
+  box-sizing: border-box;
+  max-inline-size: 240px;
+  padding: var(--lumen-space-sm);
+  border-radius: var(--lumen-radius-sm);
+  background-color: var(--lumen-color-inverse-surface);
+  color: var(--lumen-color-inverse-on-surface);
+  font: var(--lumen-font-weight-caption) var(--lumen-font-size-caption) /
+    var(--lumen-line-height-caption) var(--lumen-font-family-caption);
+  box-shadow: var(--lumen-elevation-overlay);
+  z-index: 1000;
+  pointer-events: none;
+}

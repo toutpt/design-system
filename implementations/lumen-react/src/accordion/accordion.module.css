@@ -1,0 +1,104 @@
+.Accordion {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+/* 1px divider in `outline` separates sections. */
+.Item + .Item {
+  border-block-start: 1px solid var(--lumen-color-outline);
+}
+
+.Heading {
+  margin: 0;
+}
+
+.Header {
+  display: flex;
+  align-items: center;
+  gap: var(--lumen-space-md);
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--lumen-space-target);
+  padding: var(--lumen-space-md);
+  border: none;
+  background-color: var(--lumen-color-surface-container);
+  color: var(--lumen-color-on-surface);
+  font: var(--lumen-font-weight-label-lg) var(--lumen-font-size-label-lg) /
+    var(--lumen-line-height-label-lg) var(--lumen-font-family-label-lg);
+  text-align: start;
+  cursor: pointer;
+}
+
+.Header:hover:not(:disabled) {
+  background-color: var(--lumen-color-surface);
+}
+
+.Header:focus-visible {
+  outline: var(--lumen-outline-width) solid var(--lumen-color-focus-ring);
+  outline-offset: var(--lumen-space-focus-offset);
+}
+
+/* Disabled sections cannot be toggled: disabled tokens plus the native
+   disabled semantics (out of tab order, announced as unavailable). The
+   chevron shape remains as a non-color cue. */
+.Header:disabled {
+  background-color: var(--lumen-color-disabled-surface);
+  color: var(--lumen-color-disabled-on-surface);
+  cursor: not-allowed;
+}
+
+.Label {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.Icon {
+  display: inline-flex;
+  flex: none;
+  margin-inline-start: auto;
+  color: var(--lumen-color-on-surface-variant);
+}
+
+.Header:disabled .Icon {
+  color: var(--lumen-color-disabled-on-surface);
+}
+
+/* Collapsed panels are hidden from assistive technology and the tab order
+   via visibility; the grid-rows transition animates expansion/collapse only
+   when the user has not requested reduced motion. */
+.Panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  background-color: var(--lumen-color-surface-container);
+  transition:
+    grid-template-rows 160ms ease,
+    visibility 0s linear 160ms;
+}
+
+.Item[data-open="true"] .Panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition:
+    grid-template-rows 160ms ease,
+    visibility 0s;
+}
+
+.PanelInner {
+  overflow: hidden;
+  min-block-size: 0;
+}
+
+.Content {
+  padding: var(--lumen-space-md);
+  color: var(--lumen-color-on-surface);
+  font: var(--lumen-font-weight-body-md) var(--lumen-font-size-body-md) /
+    var(--lumen-line-height-body-md) var(--lumen-font-family-body-md);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Panel {
+    transition: none;
+  }
+}

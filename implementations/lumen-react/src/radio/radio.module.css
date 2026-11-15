@@ -1,0 +1,99 @@
+.Radio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lumen-space-sm);
+  box-sizing: border-box;
+  min-inline-size: var(--lumen-space-target);
+  min-block-size: var(--lumen-space-target);
+  padding: var(--lumen-space-xs);
+  border-radius: var(--lumen-radius-sm);
+  color: var(--lumen-color-on-surface);
+  font: var(--lumen-font-weight-body-md) var(--lumen-font-size-body-md) /
+    var(--lumen-line-height-body-md) var(--lumen-font-family-body-md);
+  cursor: pointer;
+}
+
+.Radio[data-disabled="true"] {
+  color: var(--lumen-color-disabled-on-surface);
+  cursor: default;
+}
+
+.Field {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+}
+
+.Input {
+  grid-area: 1 / 1;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  inline-size: 20px;
+  block-size: 20px;
+  border: var(--lumen-outline-width) solid var(--lumen-color-outline-strong);
+  border-radius: var(--lumen-radius-full);
+  background-color: var(--lumen-color-surface-container);
+  cursor: pointer;
+}
+
+.Input:checked {
+  border-color: var(--lumen-color-primary);
+  background-color: var(--lumen-color-primary);
+}
+
+.Input:focus-visible {
+  outline: var(--lumen-outline-width) solid var(--lumen-color-focus-ring);
+  outline-offset: var(--lumen-space-focus-offset);
+}
+
+.Input:disabled {
+  border-color: var(--lumen-color-disabled-on-surface);
+  background-color: var(--lumen-color-disabled-surface);
+  cursor: not-allowed;
+}
+
+.Glyph {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  place-items: center;
+  pointer-events: none;
+  color: var(--lumen-color-on-primary);
+  opacity: 0;
+}
+
+.Input:checked ~ .Glyph {
+  opacity: 1;
+}
+
+.Input:disabled ~ .Glyph {
+  color: var(--lumen-color-disabled-on-surface);
+}
+
+.Dot {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: var(--lumen-radius-full);
+  background-color: currentColor;
+}
+
+.Label {
+  min-inline-size: 0;
+}
+
+.Group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lumen-space-sm);
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.Legend {
+  padding: 0;
+  color: var(--lumen-color-on-surface-variant);
+  font: var(--lumen-font-weight-label-lg) var(--lumen-font-size-label-lg) /
+    var(--lumen-line-height-label-lg) var(--lumen-font-family-label-lg);
+}
