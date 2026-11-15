@@ -44,6 +44,10 @@ Place evidence under `screenshots/` using the naming in `screenshots/README.md`.
 Implementations live under [`implementations/`](implementations/), one folder per package, with folder names matching the package subname:
 
 - `lumen-react/` — `@toutpt/lumen-react`, React components. Per-component specs live next to each component at `src/<component>/spec.md`.
+
+### Non-customizable React components
+
+Components in `lumen-react/` are **not customizable**: consumers must not be able to pass a `className` or a `style` attribute to any component. Enforce this at the TypeScript level — native-element wrappers use `Omit<ComponentPropsWithoutRef<"…">, "className" | "style">` (see `lumen-react/src/defaults/`), and composite components declare `className?: never; style?: never;` in their props interface. Internal composition styles through wrapper elements, never through a public `className` prop.
 - `lumen-css-modules/` — `@toutpt/lumen-css-modules`, core utility CSS modules.
 - `lumen-layout/` — `@toutpt/lumen-layout`, full-page app layout components.
 - `lumen-table/` — `@toutpt/lumen-table`, TanStack Table based data-table components.

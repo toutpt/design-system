@@ -22,7 +22,9 @@ export interface TreeItemProps {
   onToggle?: () => void;
   /** Row activation (files). Takes precedence over `onToggle` when both are set. */
   onClick?: () => void;
-  className?: string;
+  /** Components are not customizable: no className/style may be passed (see root AGENTS.md). */
+  className?: never;
+  style?: never;
 }
 
 /**
@@ -42,7 +44,6 @@ export function TreeItem({
   trailing,
   onToggle,
   onClick,
-  className,
 }: TreeItemProps) {
   const interactive = onClick !== undefined || onToggle !== undefined;
   const rowStyle = { "--tree-item-depth": depth } as CSSProperties;
@@ -50,10 +51,9 @@ export function TreeItem({
   const content = (
     <>
       {expandable ? (
-        <ChevronIcon
-          direction={expanded ? "down" : "right"}
-          className={styles.Chevron}
-        />
+        <span className={styles.Chevron}>
+          <ChevronIcon direction={expanded ? "down" : "right"} />
+        </span>
       ) : (
         <span className={styles.ChevronSpacer} aria-hidden="true" />
       )}
@@ -68,7 +68,6 @@ export function TreeItem({
     interactive && styles.Interactive,
     selected && styles.Selected,
     "body-sm",
-    className,
   );
 
   if (interactive) {

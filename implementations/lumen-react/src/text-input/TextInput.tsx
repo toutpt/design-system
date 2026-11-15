@@ -29,7 +29,9 @@ export interface TextInputProps {
   ) => void;
   name?: string;
   autoComplete?: string;
-  className?: string;
+  /** Components are not customizable: no className/style may be passed (see root AGENTS.md). */
+  className?: never;
+  style?: never;
 }
 
 function ErrorIcon() {
@@ -63,7 +65,6 @@ export function TextInput({
   onChange,
   name,
   autoComplete,
-  className,
 }: TextInputProps) {
   const generatedId = useId();
   const controlId = id ?? generatedId;
@@ -79,8 +80,6 @@ export function TextInput({
   ) => {
     onChange?.(event.currentTarget.value, event);
   };
-
-  const fieldClasses = className ? `${styles.Field} ${className}` : styles.Field;
 
   const controlProps = {
     id: controlId,
@@ -99,7 +98,7 @@ export function TextInput({
 
   return (
     <div
-      className={fieldClasses}
+      className={styles.Field}
       data-invalid={errorText ? "true" : undefined}
       data-disabled={disabled ? "true" : undefined}
     >

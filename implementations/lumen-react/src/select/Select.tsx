@@ -29,7 +29,9 @@ export interface SelectProps {
   defaultValue?: string;
   onChange?: (value: string, event: ChangeEvent<HTMLSelectElement>) => void;
   name?: string;
-  className?: string;
+  /** Components are not customizable: no className/style may be passed (see root AGENTS.md). */
+  className?: never;
+  style?: never;
 }
 
 function ChevronIcon() {
@@ -61,7 +63,6 @@ export function Select({
   defaultValue,
   onChange,
   name,
-  className,
 }: SelectProps) {
   const generatedId = useId();
   const selectId = id ?? generatedId;
@@ -70,14 +71,13 @@ export function Select({
   const describedBy = [helperText ? helperId : null, errorText ? errorId : null]
     .filter(Boolean)
     .join(" ");
-  const classes = className ? `${styles.Select} ${className}` : styles.Select;
 
   const handleChange = (event: ChangeEvent<HTMLSelectElement>) => {
     onChange?.(event.target.value, event);
   };
 
   return (
-    <div className={classes}>
+    <div className={styles.Select}>
       <label className={styles.Label} htmlFor={selectId}>
         {label}
         {required ? <span className={styles.Required}> (required)</span> : null}

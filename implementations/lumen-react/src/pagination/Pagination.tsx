@@ -11,7 +11,9 @@ export interface PaginationProps {
   disabled?: boolean;
   /** Number of sibling pages shown on each side of the current page. Defaults to 1. */
   siblingCount?: number;
-  className?: string;
+  /** Components are not customizable: no className/style may be passed (see root AGENTS.md). */
+  className?: never;
+  style?: never;
 }
 
 type PageItem = number | "ellipsis";
@@ -78,12 +80,10 @@ export function Pagination({
   onPageChange,
   disabled = false,
   siblingCount = 1,
-  className,
 }: PaginationProps) {
   const total = Math.max(1, Math.floor(totalPages));
   const current = Math.min(Math.max(1, Math.floor(currentPage)), total);
   const items = getPageItems(current, total, siblingCount);
-  const classes = className ? `${styles.Pagination} ${className}` : styles.Pagination;
 
   const goTo = (page: number) => {
     if (!disabled) {
@@ -95,7 +95,7 @@ export function Pagination({
     <nav
       aria-label="Pagination"
       aria-disabled={disabled || undefined}
-      className={classes}
+      className={styles.Pagination}
     >
       <ul className={styles.List}>
         <li>

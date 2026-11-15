@@ -1,16 +1,66 @@
 {
   "name": "CheckboxProps",
   "props": [
-    { "name": "label", "type": "ReactNode", "required": true, "description": "Visible label text; clicking it toggles the checkbox." },
-    { "name": "checked", "type": "boolean", "required": false, "description": "Controlled checked state." },
-    { "name": "defaultChecked", "type": "boolean", "required": false, "description": "Uncontrolled initial checked state." },
-    { "name": "onChange", "type": "(checked: boolean, event: ChangeEvent<HTMLInputElement>) => void", "required": false, "description": "Called with the new checked state and the change event." },
-    { "name": "disabled", "type": "boolean", "required": false, "description": "Disabled state; cannot be toggled." },
-    { "name": "indeterminate", "type": "boolean", "required": false, "description": "Mixed state: native indeterminate property plus a dash glyph." },
-    { "name": "required", "type": "boolean", "required": false, "description": "Native required attribute." },
-    { "name": "id", "type": "string", "required": false, "default": "useId()", "description": "Id of the input." },
-    { "name": "name", "type": "string", "required": false, "description": "Native name attribute." },
-    { "name": "value", "type": "string", "required": false, "description": "Native value attribute." },
-    { "name": "className", "type": "string", "required": false, "description": "Additional class name." }
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": true,
+      "description": "Visible label text; clicking it toggles the checkbox."
+    },
+    {
+      "name": "checked",
+      "type": "boolean",
+      "required": false,
+      "description": "Controlled checked state."
+    },
+    {
+      "name": "defaultChecked",
+      "type": "boolean",
+      "required": false,
+      "description": "Uncontrolled initial checked state."
+    },
+    {
+      "name": "onChange",
+      "type": "(checked: boolean, event: ChangeEvent<HTMLInputElement>) => void",
+      "required": false,
+      "description": "Called with the new checked state and the change event."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "description": "Disabled state; cannot be toggled."
+    },
+    {
+      "name": "indeterminate",
+      "type": "boolean",
+      "required": false,
+      "description": "Mixed state: native indeterminate property plus a dash glyph."
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "required": false,
+      "description": "Native required attribute."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "default": "useId()",
+      "description": "Id of the input."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Native name attribute."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "description": "Native value attribute."
+    }
   ]
 }

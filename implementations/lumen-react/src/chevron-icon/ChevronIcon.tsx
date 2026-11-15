@@ -9,7 +9,9 @@ export interface ChevronIconProps {
   direction?: ChevronDirection;
   /** Rendered pixel size. Defaults to 16 (dense list/tree rows). */
   size?: number;
-  className?: string;
+  /** Components are not customizable: no className/style may be passed (see root AGENTS.md). */
+  className?: never;
+  style?: never;
 }
 
 const SOURCES: Record<ChevronDirection, string> = {
@@ -24,11 +26,11 @@ const SOURCES: Record<ChevronDirection, string> = {
  * glyph is mirrored horizontally (see `chevron-icon.module.css`) so
  * collapsed/expanded semantics hold in both directions.
  */
-export function ChevronIcon({ direction = "right", size = 16, className }: ChevronIconProps) {
+export function ChevronIcon({ direction = "right", size = 16 }: ChevronIconProps) {
   return (
     <span
       aria-hidden="true"
-      className={className !== undefined ? `${styles.Icon} ${className}` : styles.Icon}
+      className={styles.Icon}
       style={{ inlineSize: size, blockSize: size }}
       dangerouslySetInnerHTML={{ __html: SOURCES[direction] }}
     />

@@ -28,7 +28,9 @@ export interface CheckboxProps {
   name?: string;
   /** Native value attribute. */
   value?: string;
-  className?: string;
+  /** Components are not customizable: no className/style may be passed (see root AGENTS.md). */
+  className?: never;
+  style?: never;
 }
 
 function CheckIcon() {
@@ -71,7 +73,6 @@ export function Checkbox({
   id,
   name,
   value,
-  className,
 }: CheckboxProps) {
   const autoId = useId();
   const inputId = id ?? autoId;
@@ -85,10 +86,8 @@ export function Checkbox({
     }
   }, [indeterminate]);
 
-  const classes = className ? `${styles.Checkbox} ${className}` : styles.Checkbox;
-
   return (
-    <label className={classes} htmlFor={inputId} data-disabled={disabled || undefined}>
+    <label className={styles.Checkbox} htmlFor={inputId} data-disabled={disabled || undefined}>
       <span className={styles.Field}>
         <input
           ref={inputRef}

@@ -18,7 +18,9 @@ export interface AccordionPanelProps {
   actions?: ReactNode;
   /** Panel content, typically TreeItem rows. */
   children: ReactNode;
-  className?: string;
+  /** Components are not customizable: no className/style may be passed (see root AGENTS.md). */
+  className?: never;
+  style?: never;
 }
 
 /**
@@ -38,7 +40,6 @@ export function AccordionPanel({
   badge,
   actions,
   children,
-  className,
 }: AccordionPanelProps) {
   const reactId = useId();
   const panelId = `accordion-panel-${reactId}`;
@@ -54,7 +55,7 @@ export function AccordionPanel({
   };
 
   return (
-    <section className={clx(styles.Panel, className)}>
+    <section className={styles.Panel}>
       <h3 className={styles.Heading}>
         <button
           type="button"
@@ -63,7 +64,7 @@ export function AccordionPanel({
           aria-controls={panelId}
           onClick={toggle}
         >
-          <ChevronIcon direction={isOpen ? "down" : "right"} className={styles.Chevron} />
+          <ChevronIcon direction={isOpen ? "down" : "right"} />
           <span className={styles.Title}>{title}</span>
           {badge !== undefined ? <span className={clx(styles.Badge, "caption")}>{badge}</span> : null}
           {actions !== undefined ? (

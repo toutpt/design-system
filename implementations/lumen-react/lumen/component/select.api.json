@@ -1,19 +1,84 @@
 {
   "name": "SelectProps",
   "props": [
-    { "name": "label", "type": "string", "required": true, "description": "Persistent visible label associated via htmlFor." },
-    { "name": "options", "type": "SelectOption[]", "required": false, "description": "Options rendered as native <option> elements. Alternative to children." },
-    { "name": "children", "type": "ReactNode", "required": false, "description": "Raw <option> elements. Alternative to options." },
-    { "name": "id", "type": "string", "required": false, "default": "useId()", "description": "Control id." },
-    { "name": "helperText", "type": "ReactNode", "required": false, "description": "Helper text via aria-describedby." },
-    { "name": "errorText", "type": "ReactNode", "required": false, "description": "Error text via aria-describedby; sets aria-invalid." },
-    { "name": "required", "type": "boolean", "required": false, "description": "Shows a \"(required)\" text cue." },
-    { "name": "disabled", "type": "boolean", "required": false, "description": "Native disabled state." },
-    { "name": "placeholder", "type": "string", "required": false, "description": "Disabled empty <option> shown when nothing is selected." },
-    { "name": "value", "type": "string", "required": false, "description": "Controlled value." },
-    { "name": "defaultValue", "type": "string", "required": false, "description": "Uncontrolled initial value." },
-    { "name": "onChange", "type": "(value: string, event) => void", "required": false, "description": "Called with the new value and the change event." },
-    { "name": "name", "type": "string", "required": false, "description": "Native name attribute." },
-    { "name": "className", "type": "string", "required": false, "description": "Additional class name." }
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Persistent visible label associated via htmlFor."
+    },
+    {
+      "name": "options",
+      "type": "SelectOption[]",
+      "required": false,
+      "description": "Options rendered as native <option> elements. Alternative to children."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Raw <option> elements. Alternative to options."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "default": "useId()",
+      "description": "Control id."
+    },
+    {
+      "name": "helperText",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Helper text via aria-describedby."
+    },
+    {
+      "name": "errorText",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Error text via aria-describedby; sets aria-invalid."
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "required": false,
+      "description": "Shows a \"(required)\" text cue."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "description": "Native disabled state."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "description": "Disabled empty <option> shown when nothing is selected."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "description": "Controlled value."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "required": false,
+      "description": "Uncontrolled initial value."
+    },
+    {
+      "name": "onChange",
+      "type": "(value: string, event) => void",
+      "required": false,
+      "description": "Called with the new value and the change event."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Native name attribute."
+    }
   ]
 }

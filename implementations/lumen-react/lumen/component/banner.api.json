@@ -1,11 +1,38 @@
 {
   "name": "BannerProps",
   "props": [
-    { "name": "variant", "type": "\"info\" | \"success\" | \"warning\" | \"error\"", "required": false, "default": "\"info\"", "description": "Status variant." },
-    { "name": "children", "type": "ReactNode", "required": true, "description": "Text label. Always rendered; color is never the only cue." },
-    { "name": "icon", "type": "ReactNode", "required": false, "default": "variant icon", "description": "Supporting icon, aria-hidden. Pass null to hide." },
-    { "name": "role", "type": "\"status\" | \"alert\"", "required": false, "default": "\"alert\" for error, else \"status\"", "description": "Live-region role." },
-    { "name": "onDismiss", "type": "() => void", "required": false, "description": "Renders a separately named dismiss button when provided." },
-    { "name": "className", "type": "string", "required": false, "description": "Additional class name." }
+    {
+      "name": "variant",
+      "type": "\"info\" | \"success\" | \"warning\" | \"error\"",
+      "required": false,
+      "default": "\"info\"",
+      "description": "Status variant."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "Text label. Always rendered; color is never the only cue."
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "required": false,
+      "default": "variant icon",
+      "description": "Supporting icon, aria-hidden. Pass null to hide."
+    },
+    {
+      "name": "role",
+      "type": "\"status\" | \"alert\"",
+      "required": false,
+      "default": "\"alert\" for error, else \"status\"",
+      "description": "Live-region role."
+    },
+    {
+      "name": "onDismiss",
+      "type": "() => void",
+      "required": false,
+      "description": "Renders a separately named dismiss button when provided."
+    }
   ]
 }

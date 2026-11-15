@@ -1,20 +1,90 @@
 {
   "name": "TextInputProps",
   "props": [
-    { "name": "label", "type": "string", "required": true, "description": "Persistent visible label associated with the control." },
-    { "name": "id", "type": "string", "required": false, "default": "useId()", "description": "Control id." },
-    { "name": "helperText", "type": "ReactNode", "required": false, "description": "Helper text below the control, associated via aria-describedby." },
-    { "name": "errorText", "type": "ReactNode", "required": false, "description": "Error text; its presence marks the field invalid (aria-invalid)." },
-    { "name": "required", "type": "boolean", "required": false, "description": "Shows a \"(required)\" text cue next to the label." },
-    { "name": "disabled", "type": "boolean", "required": false, "description": "Native disabled state." },
-    { "name": "multiline", "type": "boolean", "required": false, "description": "Renders a <textarea> (min 88px high) instead of an <input>." },
-    { "name": "type", "type": "string", "required": false, "description": "Native input type; ignored when multiline." },
-    { "name": "placeholder", "type": "string", "required": false, "description": "Placeholder; never the only label." },
-    { "name": "value", "type": "string", "required": false, "description": "Controlled value." },
-    { "name": "defaultValue", "type": "string", "required": false, "description": "Uncontrolled initial value." },
-    { "name": "onChange", "type": "(value: string, event) => void", "required": false, "description": "Called with the new value and the change event." },
-    { "name": "name", "type": "string", "required": false, "description": "Native name attribute." },
-    { "name": "autoComplete", "type": "string", "required": false, "description": "Native autocomplete attribute." },
-    { "name": "className", "type": "string", "required": false, "description": "Additional class name on the wrapper." }
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Persistent visible label associated with the control."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "default": "useId()",
+      "description": "Control id."
+    },
+    {
+      "name": "helperText",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Helper text below the control, associated via aria-describedby."
+    },
+    {
+      "name": "errorText",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Error text; its presence marks the field invalid (aria-invalid)."
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "required": false,
+      "description": "Shows a \"(required)\" text cue next to the label."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "description": "Native disabled state."
+    },
+    {
+      "name": "multiline",
+      "type": "boolean",
+      "required": false,
+      "description": "Renders a <textarea> (min 88px high) instead of an <input>."
+    },
+    {
+      "name": "type",
+      "type": "string",
+      "required": false,
+      "description": "Native input type; ignored when multiline."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "description": "Placeholder; never the only label."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "description": "Controlled value."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "required": false,
+      "description": "Uncontrolled initial value."
+    },
+    {
+      "name": "onChange",
+      "type": "(value: string, event) => void",
+      "required": false,
+      "description": "Called with the new value and the change event."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Native name attribute."
+    },
+    {
+      "name": "autoComplete",
+      "type": "string",
+      "required": false,
+      "description": "Native autocomplete attribute."
+    }
   ]
 }

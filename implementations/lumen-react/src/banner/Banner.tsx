@@ -20,7 +20,9 @@ export interface BannerProps {
   role?: "status" | "alert";
   /** Renders a separately named dismiss button when provided. */
   onDismiss?: () => void;
-  className?: string;
+  /** Components are not customizable: no className/style may be passed (see root AGENTS.md). */
+  className?: never;
+  style?: never;
 }
 
 function InfoIcon() {
@@ -105,14 +107,12 @@ export function Banner({
   icon,
   role,
   onDismiss,
-  className,
 }: BannerProps) {
   const resolvedRole = role ?? (variant === "error" ? "alert" : "status");
   const resolvedIcon = icon === undefined ? defaultIcons[variant] : icon;
-  const classes = className ? `${styles.Banner} ${className}` : styles.Banner;
 
   return (
-    <div className={classes} data-variant={variant} role={resolvedRole}>
+    <div className={styles.Banner} data-variant={variant} role={resolvedRole}>
       {resolvedIcon ? <span className={styles.Icon}>{resolvedIcon}</span> : null}
       <span className={styles.Label}>{children}</span>
       {onDismiss ? (
