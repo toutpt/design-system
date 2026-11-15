@@ -307,7 +307,7 @@ function themeCss(name, tokens, darkTokens) {
   // emitted under @media (pointer: coarse) below).
   const fineSpacing = new Map(baseSpacingVars(tokens));
   const ordered = varsForTheme(tokens).map(([v, val]) =>
-    v.startsWith('--lumen-space-') ? (fineSpacing.get(v) ?? [v, val]) : [v, val]
+    v.startsWith('--lumen-space-') ? [v, fineSpacing.get(v) ?? val] : [v, val]
   );
   parts.push(renderBlock(lightSelectors, isDark ? 'dark' : 'light', ordered));
 
