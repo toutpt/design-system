@@ -1,5 +1,15 @@
 # @toutpt/lumen-react
 
+## 2.0.0
+
+### Major Changes
+
+- f95501d: Remove the public `./defaults` subpath export. The native-element wrappers under `src/defaults/` remain internal building blocks for the composite components (Button, IconButton, Dialog, Tooltip) but are no longer importable as `@toutpt/lumen-react/defaults`.
+
+### Minor Changes
+
+- 35e73b6: Add Panel component: a noninteractive container with a visually distinct heading band separated from the body by a border, with optional plain-text heading or normalized title, exported alongside Card.
+
 ## 1.1.0
 
 ### Minor Changes
