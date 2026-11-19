@@ -15,7 +15,8 @@ keyboard navigation, label association).
 - Use a native `<button>` (or a labelled wrapper around a native
   `<select>`-equivalent behavior) as the trigger: `body-md` text, chevron
   icon on the trailing edge, minimum `spacing.target` height and hit area,
-  `rounded.md`, a `borders.outline-strong` border on `surface-container`.
+  `rounded.md`, a `borders.outline` border on `surface-container` (aligned
+  with [Text input](text-input.md)).
 - The trigger exposes `aria-haspopup="listbox"`, `aria-expanded`, and is
   programmatically associated with a persistent visible label. A placeholder
   is never the only label.

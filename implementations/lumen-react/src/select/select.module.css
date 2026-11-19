@@ -28,7 +28,7 @@
   block-size: var(--lumen-space-target);
   padding: var(--lumen-space-sm) var(--lumen-space-md);
   padding-inline-end: calc(var(--lumen-space-md) + 20px + var(--lumen-space-sm));
-  border: var(--lumen-border-outline-strong);
+  border: var(--lumen-border-outline);
   border-radius: var(--lumen-radius-md);
   background-color: var(--lumen-color-surface-container);
   color: var(--lumen-color-on-surface);
@@ -47,7 +47,7 @@
 }
 
 .Control:disabled {
-  border-color: var(--lumen-color-outline-strong);
+  border-color: var(--lumen-color-disabled-on-surface);
   background-color: var(--lumen-color-disabled-surface);
   color: var(--lumen-color-disabled-on-surface);
   cursor: not-allowed;
