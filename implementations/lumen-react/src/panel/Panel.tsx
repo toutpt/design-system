@@ -42,7 +42,7 @@ export function Panel({ heading, title, children }: PanelProps) {
       className={styles.Panel}
       aria-labelledby={title !== undefined ? titleId : undefined}
     >
-      {heading !== undefined ? (
+      {heading !== undefined || title !== undefined ? (
         <div className={styles.Heading}>
           {title !== undefined ? (
             <h3 id={titleId} className={styles.Title}>
