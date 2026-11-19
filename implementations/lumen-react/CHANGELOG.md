@@ -1,5 +1,15 @@
 # @toutpt/lumen-react
 
+## 2.1.0
+
+### Minor Changes
+
+- ff07a5f: Add ButtonGroup and ButtonToolbar components: segmented button groups (`role="group"` with required `aria-label`, no gap, merged borders, rounded outer corners only) whose focused buttons draw the focus ring inside the button via a negative outline offset, and toolbars (`role="toolbar"` with required `aria-label`) that space multiple groups.
+
+### Patch Changes
+
+- 04a74a9: Fix Panel rendering no visible title when only `title` is passed: the heading band is now rendered when either `heading` or `title` is provided, so `title` alone produces the `<h3>` and the `aria-labelledby` on the `<section>` always points to an element that exists in the DOM.
+
 ## 2.0.0
 
 ### Major Changes
