@@ -4,6 +4,7 @@ export * from "./avatar";
 export * from "./badge";
 export * from "./banner";
 export * from "./button";
+export * from "./button-group";
 export * from "./card";
 export * from "./checkbox";
 export * from "./chevron-icon";

@@ -27,6 +27,7 @@ implementation evidence.
 ### Actions
 
 - [Button](components/button.md)
+- [Button group and toolbar](components/button-group.md)
 - [Icon button](components/icon-button.md)
 - [Link](components/link.md)
 
@@ -61,6 +62,12 @@ Unless a component spec requires a stronger treatment, focus is a visible
 `borders.focus-ring` outline (2px `focus-ring` width) offset by
 `spacing.focus-offset` (2px; 4px in high-contrast). Focus must not rely on
 hover fill or be clipped by a container.
+
+**Buttons** pull the ring inside the control instead: a 5px auto
+`focus-ring` outline with a negative offset
+(`calc(-1 * spacing.focus-offset)`, −2px). The inside offset keeps the
+button's size unchanged and guarantees the ring is not clipped when buttons
+are grouped flush together (e.g. button groups).
 
 ## Evidence
 

@@ -62,8 +62,8 @@
 }
 
 :global(button[data-variant]:focus-visible) {
-  outline: var(--lumen-outline-width) solid var(--lumen-color-focus-ring);
-  outline-offset: var(--lumen-space-focus-offset);
+  outline: 5px auto var(--lumen-color-focus-ring);
+  outline-offset: calc(-1 * var(--lumen-space-focus-offset));
 }
 
 :global(button[data-variant]:disabled) {

@@ -23,6 +23,10 @@ do not nest interactive elements inside a button.
   conveys the action. Icon-only actions use [Icon button](icon-button.md).
 - Space and Enter activate. Pointer down shows pressed; keyboard navigation
   retains the visible focus ring.
+- Keyboard focus draws a 5px auto `focus-ring` outline **inside** the button
+  (`outline-offset: calc(-1 * spacing.focus-offset)`, −2px), so the button
+  keeps its size and the ring is not clipped when buttons sit flush together
+  in a button group.
 - Disabled buttons use disabled tokens and do not activate. Loading replaces
   the label with progress while retaining an accessible name and target size.
 - Do not recolor the primary button to indicate a destructive action.
