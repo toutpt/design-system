@@ -3,8 +3,17 @@
     "version": "0.2.0",
     "description": "Web themes for the lumen design system, with bundled font faces",
     "scripts": {
-        "build": "node scripts/build-themes.mjs"
+        "build": "node scripts/build-themes.mjs",
+        "test:pack": "node scripts/check-pack.mjs"
     },
+    "files": [
+        "CHANGELOG.md",
+        "themes.css",
+        "themes",
+        "scripts",
+        "lumen.knowledge.json",
+        "lumen"
+    ],
     "exports": {
         "./themes.css": "./themes.css",
         "./themes/reference.css": "./themes/reference.css",

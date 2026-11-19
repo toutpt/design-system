@@ -28,6 +28,7 @@ jobs:
 
       - name: Check pack output
         run: |
+          pnpm --filter @toutpt/lumen-web-themes run test:pack
           pnpm --filter @toutpt/lumen-css-modules run test:pack
           pnpm --filter @toutpt/lumen-layout run test:pack
           pnpm --filter @toutpt/lumen-react run test:pack
