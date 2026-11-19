@@ -49,6 +49,7 @@ implementation evidence.
 
 - [Accordion](components/accordion.md)
 - [Card](components/card.md)
+- [Panel](components/panel.md)
 - [List item](components/list-item.md)
 - [Tooltip](components/tooltip.md)
 - [Dialog](components/dialog.md)

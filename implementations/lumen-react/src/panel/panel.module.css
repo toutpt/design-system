@@ -1,0 +1,40 @@
+/* Panel: noninteractive container with a visually distinct heading band.
+   Only panel-specific rules live here; all values come from semantic tokens. */
+
+.Panel {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  border: var(--lumen-border-outline);
+  border-radius: var(--lumen-radius-lg);
+  background-color: var(--lumen-color-surface-container);
+  color: var(--lumen-color-on-surface);
+  font: var(--lumen-font-weight-body-md) var(--lumen-font-size-body-md) /
+    var(--lumen-line-height-body-md) var(--lumen-font-family-body-md);
+}
+
+.Heading {
+  padding: var(--lumen-space-md) var(--lumen-space-lg);
+  border-block-end: var(--lumen-border-outline);
+  color: var(--lumen-color-on-surface);
+  font: var(--lumen-font-weight-title-md) var(--lumen-font-size-title-md) /
+    var(--lumen-line-height-title-md) var(--lumen-font-family-title-md);
+}
+
+/* Normalize any heading level inside the heading band to title-md typography.
+   Links inside the title inherit the primary link color. */
+.Title {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+}
+
+.Title a,
+.Heading a {
+  color: var(--lumen-color-primary);
+}
+
+.Body {
+  padding: var(--lumen-space-lg);
+  min-inline-size: 0;
+}
