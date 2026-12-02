@@ -1,5 +1,12 @@
 # @toutpt/lumen-react
 
+## 2.2.0
+
+### Minor Changes
+
+- fc067d7: Add `type="multiple"` mode to `Accordion` so every section can be open at once: `value`/`defaultValue`/`onValueChange` now accept `string | string[] | null`, with `type="single"` (default) keeping the previous single-open behavior.
+- e5d8765: Add `input-lg`/`input-md` type tokens (label sizes, body weight/line-height) and use `input-lg` for TextInput field text, so single-line controls land exactly on `spacing.target` (32px fine / 44px coarse) and align with buttons.
+
 ## 2.1.1
 
 ### Patch Changes

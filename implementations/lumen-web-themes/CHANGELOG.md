@@ -1,5 +1,11 @@
 # @toutpt/lumen-web-themes
 
+## 0.3.0
+
+### Minor Changes
+
+- e5d8765: Add `input-lg`/`input-md` type tokens (label sizes, body weight/line-height) and use `input-lg` for TextInput field text, so single-line controls land exactly on `spacing.target` (32px fine / 44px coarse) and align with buttons.
+
 ## 0.2.1
 
 ### Patch Changes
