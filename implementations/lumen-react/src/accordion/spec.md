@@ -1,11 +1,23 @@
 # Accordion
 
-Accordions group related content into collapsible sections. Only one panel
-may be open at a time unless the spec explicitly allows multiple expansion.
+Accordions group related content into collapsible sections. By default only
+one panel may be open at a time; `type="multiple"` allows every panel to be
+open at once.
 
 Inspiration: [shadcn/ui Accordion](https://ui.shadcn.com/docs/components/accordion)
 (single-open compound sections, heading > button header + region panel,
-rotating chevron indicator, arrow/Home/End header navigation).
+rotating chevron indicator, arrow/Home/End header navigation, and the
+`type="single" | "multiple"` expansion modes).
+
+## Expansion modes
+
+- `type="single"` (default): `value`/`defaultValue`/`onValueChange` use a
+  single section value (or `null`). Toggling the open section collapses it.
+- `type="multiple"`: those props use a list of open section values.
+  Toggling a section adds it to / removes it from the list, so all sections
+  can be expanded at the same time.
+- A standalone single show/hide section (no group) is served by
+  `AccordionPanel`, not by a separate Collapsible component.
 
 ## YAML keys
 

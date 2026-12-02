@@ -7,6 +7,7 @@ const meta: Meta<typeof Accordion> = {
   tags: ["autodocs"],
   argTypes: {
     defaultValue: { control: "text", description: "Initial open section value" },
+    type: { control: "radio", options: ["single", "multiple"], description: "Expansion mode (default: single)" },
     headingLevel: {
       control: "select",
       options: [1, 2, 3, 4, 5, 6],
@@ -37,6 +38,23 @@ export const Default: Story = {
 
 export const WithDefaultOpen: Story = {
   args: { defaultValue: "shipping" },
+  render: (args) => (
+    <Accordion {...args}>
+      <AccordionItem value="details" header="Details">
+        Order details, shipping info, and payment method appear here.
+      </AccordionItem>
+      <AccordionItem value="shipping" header="Shipping">
+        Shipping address and delivery preferences.
+      </AccordionItem>
+      <AccordionItem value="reviews" header="Reviews">
+        Customer reviews and ratings.
+      </AccordionItem>
+    </Accordion>
+  ),
+};
+
+export const MultipleOpen: Story = {
+  args: { type: "multiple", defaultValue: ["details", "shipping"] },
   render: (args) => (
     <Accordion {...args}>
       <AccordionItem value="details" header="Details">

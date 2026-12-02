@@ -3,4 +3,6 @@ export type {
   AccordionProps,
   AccordionItemProps,
   AccordionHeadingLevel,
+  AccordionType,
+  AccordionValue,
 } from "./Accordion";
