@@ -55,6 +55,15 @@ Components in `lumen-react/` are **not customizable**: consumers must not be abl
 
 Shared packages: [`icons/`](icons/) (`@toutpt/lumen-icons`) and [`tools/lumen-cli/`](tools/lumen-cli/) (`@toutpt/lumen-cli`). `android/`, `windows/`, and `macos-swiftui/` are platform stubs. Cross-cutting specs stay platform-neutral in `specs/` except files in `specs/platforms/`.
 
+## LLM skill documentation
+
+The `lumen` skill under [`skills/lumen/`](skills/lumen/) is the greppable, self-contained documentation LLMs consume (discoverable by `gh skill`). Keep it in sync in the same change whenever the system changes:
+
+- New or removed component in `lumen-react/`: add or remove `lumen/<Component>.props.md` and `lumen/<Component>.example.md`, and update `lumen/lumen.components.md`.
+- Changed component props or behavior: update that component's `.props.md` / `.example.md` from its `src/<component>/` source and `spec.md`.
+- Theming contract or `tokens/` changes: update `lumen/theming.md`. Accessibility spec changes: update `lumen/accessibility.md`. Workflow or convention changes (this file): update `lumen/conventions.md`.
+- Skill files stay autonomous — no links to other repo files; each file names its source of truth in its first paragraph so an LLM can regenerate it. Validate the layout with `gh skill publish --dry-run` (skill name must match its directory, `skills/lumen/`).
+
 ## Package releases
 
 For every change to a publishable package that should be released, run `pnpm changeset`. Select the affected package or packages, the intended semver bump, and a concise summary; commit the generated `.changeset/*.md` file with the implementation. Do not rely on Conventional Commit messages or changed paths to infer release intent, and do not manually edit package versions or changelogs. Changesets opens or updates the version PR on `main`; merging it publishes the bumped packages to GitHub Packages and creates GitHub releases.

@@ -1,0 +1,24 @@
+Props of the `IconButton` component (`@toutpt/lumen-react`). Self-contained file; regenerate/maintain with an LLM from `implementations/lumen-react/src/icon-button/IconButton.tsx`.
+
+This component is **not customizable**: `className` and `style` are typed `never` and must not be passed. Styling comes only from semantic theme tokens (see `theming.md` in this folder).
+
+Inherits: `extends Omit<
+    ButtonProps,
+    "type" | "children" | "aria-label" | "className" | "style"
+  >`.
+
+Excluded (typed `never`): `className`, `style`.
+
+# children
+
+- Type: `ReactNode` (required)
+- The icon glyph (20px). Decorative to assistive technology: it is wrapped in an aria-hidden container, so the accessible name comes from `aria-label` alone.
+
+# variant
+
+- Type: `IconButtonVariant` (optional)
+- Visual variant matching Button: "primary" (filled, default), "secondary" (surface-container fill with a strong outline), or "tertiary" (ghost, transparent fill).
+
+**Types**
+
+- `IconButtonVariant` = `"primary" | "secondary" | "tertiary"`

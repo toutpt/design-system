@@ -1,0 +1,28 @@
+Component index of `@toutpt/lumen-react`. One line per component. Self-contained; maintain with an LLM from `implementations/lumen-react/src/`.
+
+- **Accordion** (`accordion`) — Accordions group related content into collapsible sections.
+- **AccordionPanel** (`accordion-panel`) — Accordions group related content into collapsible sections.
+- **Avatar** (`avatar`) — An avatar shows a person's identity as a circle: the person's image when a source is provided, otherwise 1–2 initials derived from the person's name.
+- **Badge** (`badge`) — A badge is a small count/status indicator, typically anchored to another element (unread count on a nav item, notification dot).
+- **Banner** (`banner`) — Banners communicate a persistent status or important message inline with the current page.
+- **Button** (`button`) — Buttons trigger an action in the current context.
+- **ButtonGroup** (`button-group`) — A button group visually joins related buttons into a single segmented control; a button toolbar combines several groups with spacing.
+- **Card** (`card`) — Cards group related content. A card is not interactive unless its contents or the card itself provide a specific action.
+- **Checkbox** (`checkbox`) — Checkboxes select any number of independent options.
+- **ChevronIcon** (`chevron-icon`) — Icon component.
+- **Chip** (`chip`) — Choice chips toggle filters or selections.
+- **Dialog** (`dialog`) — Dialogs interrupt the current task to request a decision or present focused content.
+- **Divider** (`divider`) — A divider is a hairline separator between sections of content.
+- **EmptyState** (`empty-state`) — Empty states are placeholders shown when a region has no content to display (for example "select a conversation" in an empty pane).
+- **IconButton** (`icon-button`) — Icon buttons provide a compact action without a visible text label.
+- **Link** (`link`) — Links navigate to a resource or another location.
+- **ListItem** (`list-item`) — List items provide a compact row for a destination, option, or action.
+- **Pagination** (`pagination`) — Pagination moves through pages within one result set.
+- **Panel** (`panel`) — Panels group related content into a titled container with a visually distinct heading band separated from the body by a border.
+- **Radio** (`radio`) — Radio buttons select exactly one option from a group.
+- **Select** (`select`) — Select lets the user pick one option from a list, triggered by a button.
+- **Switch** (`switch`) — Switches immediately enable or disable a setting.
+- **Tabs** (`tabs`) — Tabs switch between peer views within the same context.
+- **TextInput** (`text-input`) — Text inputs collect a single-line value.
+- **Tooltip** (`tooltip`) — Tooltips offer brief, supplementary information for a control.
+- **TreeItem** (`tree-item`) — Icon component.
