@@ -310,6 +310,42 @@
         "$type": "dimension"
       }
     },
+    "input-lg": {
+      "fontFamily": {
+        "$value": "Inter, 'Segoe UI', sans-serif",
+        "$type": "fontFamily"
+      },
+      "fontSize": {
+        "$value": "14px",
+        "$type": "dimension"
+      },
+      "fontWeight": {
+        "$value": 400,
+        "$type": "fontWeight"
+      },
+      "lineHeight": {
+        "$value": 1.5,
+        "$type": "number"
+      }
+    },
+    "input-md": {
+      "fontFamily": {
+        "$value": "Inter, 'Segoe UI', sans-serif",
+        "$type": "fontFamily"
+      },
+      "fontSize": {
+        "$value": "12px",
+        "$type": "dimension"
+      },
+      "fontWeight": {
+        "$value": 400,
+        "$type": "fontWeight"
+      },
+      "lineHeight": {
+        "$value": 1.45,
+        "$type": "number"
+      }
+    },
     "caption": {
       "fontFamily": {
         "$value": "Inter, 'Segoe UI', sans-serif",

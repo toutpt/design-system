@@ -16,7 +16,9 @@ control, helper/error text below, focus ring, disabled treatment).
 - Use the appropriate native `<input>` or `<textarea>` and a persistent,
   programmatically associated visible label. A placeholder is never the only
   label.
-- Field text uses `body-md`; controls are at least `spacing.target` high.
+- Field text uses `input-lg` (label-sized, body weight/leading) so single-line
+  controls land exactly on `spacing.target` and align with buttons; controls
+  are at least `spacing.target` high.
   Multiline controls are at least 88px high.
 - Required fields say “(required)” or provide an equivalent text cue.
 - Helper and error text use `caption` and are associated through

@@ -27,7 +27,9 @@ Pairing rule: `on-*` is the foreground for that fill. Do not use `on-primary` on
 
 ## Required type roles
 
-`display`, `headline-lg`, `headline-md`, `headline-sm`, `title-md`, `body-lg`, `body-md`, `body-sm`, `label-lg`, `label-md`, `caption`, `code`
+`display`, `headline-lg`, `headline-md`, `headline-sm`, `title-md`, `body-lg`, `body-md`, `body-sm`, `label-lg`, `label-md`, `input-lg`, `input-md`, `caption`, `code`
+
+`input-lg` and `input-md` are field-text roles for form controls: their `fontSize` matches `label-lg` / `label-md` (so controls align with buttons at `spacing.target`), while `fontWeight` and `lineHeight` stay at body values.
 
 `code` is the monospace role for code blocks, inline code, and terminal output. Its `fontFamily` must end in a generic `monospace` fallback.
 
