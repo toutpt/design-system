@@ -11,7 +11,7 @@
   color: var(--lumen-color-inverse-on-surface);
   font: var(--lumen-font-weight-caption) var(--lumen-font-size-caption) /
     var(--lumen-line-height-caption) var(--lumen-font-family-caption);
-  box-shadow: var(--lumen-elevation-overlay);
+  box-shadow: var(--lumen-shadow-overlay);
   z-index: 1000;
   pointer-events: none;
 }

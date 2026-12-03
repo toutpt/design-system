@@ -439,6 +439,38 @@
       "$type": "number"
     }
   },
+  "shadow": {
+    "raised": {
+      "$type": "shadow",
+      "$value": {
+        "offsetX": "0px",
+        "offsetY": "1px",
+        "blur": "3px",
+        "spread": "0px",
+        "color": "#1214171F"
+      }
+    },
+    "overlay": {
+      "$type": "shadow",
+      "$value": {
+        "offsetX": "0px",
+        "offsetY": "4px",
+        "blur": "12px",
+        "spread": "0px",
+        "color": "#12141729"
+      }
+    },
+    "modal": {
+      "$type": "shadow",
+      "$value": {
+        "offsetX": "0px",
+        "offsetY": "8px",
+        "blur": "24px",
+        "spread": "0px",
+        "color": "#12141733"
+      }
+    }
+  },
   "spacing": {
     "none": {
       "$value": "0px",

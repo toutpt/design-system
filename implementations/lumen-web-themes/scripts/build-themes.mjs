@@ -32,6 +32,7 @@
  *       except spacing.content-max      -> --lumen-content-max
  *   outlineWidth (scalar)               -> --lumen-outline-width
  *   borders.<k> (composite border)      -> --lumen-border-<k>      ("<width> <style> <color>")
+ *   shadow.<k> (composite shadow)       -> --lumen-shadow-<k>      ("<offsetX> <offsetY> <blur> <spread> <color>")
  *   elevation.<k>                       -> --lumen-elevation-<k>   (in themes/_base.css)
  *   any other group <g>.<k>             -> --lumen-<g>-<k>         (generic fallback)
  *
@@ -201,6 +202,30 @@ function varsForTheme(tokens) {
           ]);
         } else {
           groups.other.push([`--lumen-border-${kebab(k)}`, fmt(u)]);
+        }
+      }
+    } else if (g === 'shadow' && value === undefined) {
+      // shadow.<k> holds a DTCG composite shadow token -> --lumen-shadow-<k>
+      for (const [k, v] of Object.entries(node)) {
+        if (k.startsWith('$')) continue;
+        const u = unwrap(v);
+        if (u && typeof u === 'object' && 'offsetX' in u && 'offsetY' in u && 'color' in u) {
+          // A composite missing blur/spread must never emit the literal
+          // "undefined" into CSS: default both to 0px.
+          const blur = 'blur' in u ? cssValue(u.blur) : '0px';
+          const spread = 'spread' in u ? cssValue(u.spread) : '0px';
+          groups.other.push([
+            `--lumen-shadow-${kebab(k)}`,
+            `${cssValue(u.offsetX)} ${cssValue(u.offsetY)} ${blur} ${spread} ${cssValue(u.color)}`,
+          ]);
+        } else {
+          // A malformed shadow composite (missing offsetX/offsetY/color, or a
+          // non-object value) must never be silently serialized into CSS.
+          console.error(
+            `build-themes: shadow.${k} is not a valid composite shadow token ` +
+              `(requires offsetX, offsetY and color); got: ${JSON.stringify(u)}`
+          );
+          process.exit(1);
         }
       }
     } else if ((g === 'outline-width' || g === 'outlinewidth') && isScalar(value)) {

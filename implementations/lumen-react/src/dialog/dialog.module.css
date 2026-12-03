@@ -11,7 +11,7 @@
   border: none;
   border-radius: var(--lumen-radius-lg);
   padding: var(--lumen-space-lg);
-  box-shadow: var(--lumen-elevation-modal);
+  box-shadow: var(--lumen-shadow-modal);
   font: var(--lumen-font-weight-body-md) var(--lumen-font-size-body-md) /
     var(--lumen-line-height-body-md) var(--lumen-font-family-body-md);
 }

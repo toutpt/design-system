@@ -1,6 +1,16 @@
 # Elevation
 
-Token files have an `elevation` group (unitless z-order scale) but no shadow token group. Shadow elevation is specified here; theme files carry the z-order values.
+Token files have an `elevation` group (unitless z-order scale) and a `shadow` group (box-shadow composites, `$type: "shadow"`). The two are separate axes: `elevation.*` orders layers in z, `shadow.*` gives a layer visual depth. This spec maps visual levels to the `shadow.*` keys; theme files carry both the z-order and the shadow values.
+
+## Shadow token keys
+
+| Key | Used at level | Web CSS variable |
+| --- | --- | --- |
+| `shadow.raised` | 1 Resting container (when a shadow is preferred over the 1px outline) | `--lumen-shadow-raised` |
+| `shadow.overlay` | 2 Overlay (menu, popover) | `--lumen-shadow-overlay` |
+| `shadow.modal` | 3 Modal container | `--lumen-shadow-modal` |
+
+Shadow color is a hex8 literal: tinted from the theme's `on-surface` at low opacity in light themes (same pattern as `colors.scrim`), and pure black matching `colors.scrim` in the dark theme, so each theme controls tint and strength. `tokens/high-contrast.json` zeroes all offsets/blur and uses a transparent color.
 
 ## Reference and OEM warm
 

@@ -403,6 +403,38 @@
       "$type": "number"
     }
   },
+  "shadow": {
+    "raised": {
+      "$type": "shadow",
+      "$value": {
+        "offsetX": "0px",
+        "offsetY": "1px",
+        "blur": "2px",
+        "spread": "0px",
+        "color": "#00000033"
+      }
+    },
+    "overlay": {
+      "$type": "shadow",
+      "$value": {
+        "offsetX": "0px",
+        "offsetY": "3px",
+        "blur": "8px",
+        "spread": "0px",
+        "color": "#00000040"
+      }
+    },
+    "modal": {
+      "$type": "shadow",
+      "$value": {
+        "offsetX": "0px",
+        "offsetY": "6px",
+        "blur": "16px",
+        "spread": "0px",
+        "color": "#0000004D"
+      }
+    }
+  },
   "spacing": {
     "none": {
       "$value": "0px",
