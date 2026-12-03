@@ -17,6 +17,7 @@ export * from "./link";
 export * from "./list-item";
 export * from "./pagination";
 export * from "./panel";
+export * from "./popover";
 export * from "./radio";
 export * from "./select";
 export * from "./switch";

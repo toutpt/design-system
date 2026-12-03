@@ -19,6 +19,7 @@ Component index of `@toutpt/lumen-react`. One line per component. Self-contained
 - **ListItem** (`list-item`) — List items provide a compact row for a destination, option, or action.
 - **Pagination** (`pagination`) — Pagination moves through pages within one result set.
 - **Panel** (`panel`) — Panels group related content into a titled container with a visually distinct heading band separated from the body by a border.
+- **Popover** (`popover`) — Popovers are trigger-anchored floating panels that can contain interactive content, unlike tooltips.
 - **Radio** (`radio`) — Radio buttons select exactly one option from a group.
 - **Select** (`select`) — Select lets the user pick one option from a list, triggered by a button.
 - **Switch** (`switch`) — Switches immediately enable or disable a setting.

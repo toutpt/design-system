@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import type { Preview } from "@storybook/react";
 import { themes } from "storybook/theming";
 import "@toutpt/lumen-web-themes/themes.css";
@@ -13,6 +14,17 @@ const preview: Preview = {
   decorators: [
     (Story, context) => {
       const theme: string = context.globals?.lumenTheme ?? "reference";
+      // Portal-rendered content (popovers, tooltips) mounts on document.body,
+      // outside this wrapper, so the theme attribute must also live on <html>
+      // for CSS variables to resolve inside portals.
+      useEffect(() => {
+        const prev = document.documentElement.getAttribute("data-lumen-theme");
+        document.documentElement.setAttribute("data-lumen-theme", theme);
+        return () => {
+          if (prev === null) document.documentElement.removeAttribute("data-lumen-theme");
+          else document.documentElement.setAttribute("data-lumen-theme", prev);
+        };
+      }, [theme]);
       // Paint the canvas with the theme's own surface token so dark themes
       // get a dark background automatically.
       const canvasStyle = {
