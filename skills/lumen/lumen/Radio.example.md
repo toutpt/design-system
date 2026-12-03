@@ -4,4 +4,5 @@ import { Radio } from "@toutpt/lumen-react";
 
 ```tsx
 <Radio legend="Notification frequency" defaultValue="daily">Label</Radio>
+<RadioGroup aria-label="Notification frequency"><Radio aria-label="Daily digest" value="daily" /></RadioGroup>
 ```

@@ -6,8 +6,13 @@ Excluded (typed `never`): `className`, `style`.
 
 # label
 
-- Type: `ReactNode` (required)
-- Visible label text. Wrapped with the input in a <label> so clicking the text selects the radio.
+- Type: `ReactNode` (optional)
+- Visible label text. Wrapped with the input in a <label> so clicking the text selects the radio. Optional: when omitted, pass `aria-label` so the control keeps an accessible name.
+
+# aria-label
+
+- Type: `string` (optional)
+- Accessible name used when no visible `label` is rendered.
 
 # checked
 
@@ -55,8 +60,13 @@ Excluded (typed `never`): `className`, `style`.
 
 # legend
 
-- Type: `ReactNode` (required)
-- Descriptive group label rendered as the <legend> of the fieldset.
+- Type: `ReactNode` (optional)
+- Descriptive group label rendered as the <legend> of the fieldset. Optional: when omitted, pass `aria-label` so the group keeps an accessible name.
+
+# aria-label
+
+- Type: `string` (optional)
+- Accessible name for the group, applied to the <fieldset>, used when no visible `legend` is rendered.
 
 # name
 

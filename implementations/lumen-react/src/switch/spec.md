@@ -13,8 +13,10 @@ label on the trailing edge).
 ## Anatomy and behavior
 
 - Prefer a native `<input type="checkbox" role="switch">` associated with a
-  clickable persistent `body-md` label. The checked state is exposed through
-  the native checked state and the switch role.
+  clickable persistent `body-md` label. The visible label may be omitted when
+  an `aria-label` provides the accessible name (aria-label-only is valid). The
+  checked state is exposed through the native checked state and the switch
+  role.
 - The track and thumb are distinct shapes: the checked state slides the thumb
   and fills the track, recognizable by position without color. The interactive
   hit target is at least `spacing.target` in both dimensions; the thumb is

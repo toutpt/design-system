@@ -3,8 +3,10 @@ import { useId } from "react";
 import styles from "./text-input.module.css";
 
 export interface TextInputProps {
-  /** Persistent visible label, programmatically associated with the control. */
-  label: string;
+  /** Persistent visible label, programmatically associated with the control. Optional: when omitted, pass `aria-label` so the control keeps an accessible name. */
+  label?: string;
+  /** Accessible name used when no visible `label` is rendered. */
+  "aria-label"?: string;
   /** Control id. Defaults to a generated id via useId. */
   id?: string;
   /** Helper text below the control, associated via aria-describedby. */
@@ -52,6 +54,7 @@ function ErrorIcon() {
 
 export function TextInput({
   label,
+  "aria-label": ariaLabel,
   id,
   helperText,
   errorText,
@@ -91,6 +94,7 @@ export function TextInput({
     defaultValue,
     autoComplete,
     onChange: handleChange,
+    "aria-label": ariaLabel,
     className: styles.Control,
     "aria-describedby": describedBy.length > 0 ? describedBy.join(" ") : undefined,
     "aria-invalid": errorText ? true : undefined,
@@ -102,10 +106,12 @@ export function TextInput({
       data-invalid={errorText ? "true" : undefined}
       data-disabled={disabled ? "true" : undefined}
     >
-      <label className={styles.Label} htmlFor={controlId}>
-        {label}
-        {required ? <span className={styles.RequiredCue}> (required)</span> : null}
-      </label>
+      {label !== undefined ? (
+        <label className={styles.Label} htmlFor={controlId}>
+          {label}
+          {required ? <span className={styles.RequiredCue}> (required)</span> : null}
+        </label>
+      ) : null}
       {multiline ? (
         <textarea {...controlProps} />
       ) : (

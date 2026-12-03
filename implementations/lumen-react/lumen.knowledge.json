@@ -18,19 +18,19 @@
       "type": "component",
       "slug": "checkbox",
       "name": "Checkbox",
-      "description": "Native checkbox with clickable label, 20px glyph, check/dash shape state (never color alone), indeterminate support. Spec: src/checkbox/spec.md."
+      "description": "Native checkbox with clickable label (optional; aria-label-only is valid), 20px glyph, check/dash shape state (never color alone), indeterminate support. Spec: src/checkbox/spec.md."
     },
     {
       "type": "component",
       "slug": "text-input",
       "name": "TextInput",
-      "description": "Single-line or multiline text field with persistent label, helper/error text via aria-describedby, aria-invalid on error. Spec: src/text-input/spec.md."
+      "description": "Single-line or multiline text field with persistent label (optional; aria-label-only is valid), helper/error text via aria-describedby, aria-invalid on error. Spec: src/text-input/spec.md."
     },
     {
       "type": "component",
       "slug": "select",
       "name": "Select",
-      "description": "Native select with persistent label, chevron, helper/error text, disabled and required states. Spec: src/select/spec.md."
+      "description": "Native select with persistent label (optional; aria-label-only is valid), chevron, helper/error text, disabled and required states. Spec: src/select/spec.md."
     },
     {
       "type": "component",

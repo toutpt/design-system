@@ -6,8 +6,13 @@ Excluded (typed `never`): `className`, `style`.
 
 # label
 
-- Type: `string` (required)
-- Persistent visible label, programmatically associated with the control.
+- Type: `string` (optional)
+- Persistent visible label, programmatically associated with the control. Optional: when omitted, pass `aria-label` so the control keeps an accessible name.
+
+# aria-label
+
+- Type: `string` (optional)
+- Accessible name used when no visible `label` is rendered.
 
 # id
 

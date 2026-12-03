@@ -6,7 +6,8 @@ const meta: Meta<typeof Checkbox> = {
   component: Checkbox,
   tags: ["autodocs"],
   argTypes: {
-    label: { control: "text", description: "Visible label" },
+    label: { control: "text", description: "Visible label (optional; use aria-label for an aria-label-only control)" },
+    "aria-label": { control: "text", description: "Accessible name when no visible label is rendered" },
     checked: { control: "boolean", description: "Controlled checked state" },
     defaultChecked: { control: "boolean", description: "Uncontrolled initial state" },
     indeterminate: { control: "boolean", description: "Mixed/indeterminate state" },
@@ -33,6 +34,10 @@ export const Indeterminate: Story = {
 
 export const Disabled: Story = {
   args: { label: "Unavailable option", disabled: true },
+};
+
+export const AriaLabelOnly: Story = {
+  args: { "aria-label": "Select row", defaultChecked: true },
 };
 
 export const AllStates: Story = {

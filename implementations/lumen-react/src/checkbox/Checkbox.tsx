@@ -8,8 +8,10 @@ import {
 import styles from "./checkbox.module.css";
 
 export interface CheckboxProps {
-  /** Visible label text. Wrapped with the input in a <label> so clicking the text toggles the checkbox. */
-  label: ReactNode;
+  /** Visible label text. Wrapped with the input in a <label> so clicking the text toggles the checkbox. Optional: when omitted, pass `aria-label` so the control keeps an accessible name. */
+  label?: ReactNode;
+  /** Accessible name used when no visible `label` is rendered. */
+  "aria-label"?: string;
   /** Controlled checked state. */
   checked?: boolean;
   /** Uncontrolled initial checked state. */
@@ -64,6 +66,7 @@ function DashIcon() {
 
 export function Checkbox({
   label,
+  "aria-label": ariaLabel,
   checked,
   defaultChecked,
   onChange,
@@ -102,12 +105,13 @@ export function Checkbox({
           required={required}
           name={name}
           value={value}
+          aria-label={ariaLabel}
         />
         <span className={styles.Glyph} aria-hidden="true">
           {indeterminate ? <DashIcon /> : <CheckIcon />}
         </span>
       </span>
-      <span className={styles.Label}>{label}</span>
+      {label !== undefined ? <span className={styles.Label}>{label}</span> : null}
     </label>
   );
 }

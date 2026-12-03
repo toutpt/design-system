@@ -4,8 +4,14 @@
     {
       "name": "label",
       "type": "string",
-      "required": true,
-      "description": "Persistent visible label associated with the control."
+      "required": false,
+      "description": "Persistent visible label associated with the control; optional when aria-label provides the accessible name."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Accessible name used when no visible label is rendered."
     },
     {
       "name": "id",

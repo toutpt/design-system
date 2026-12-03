@@ -13,7 +13,8 @@ label on the trailing edge).
 ## Anatomy and behavior
 
 - Prefer a native `<input type="checkbox">` associated with a clickable
-  `body-md` label.
+  `body-md` label. The visible label may be omitted when an `aria-label`
+  provides the accessible name (aria-label-only is valid).
 - The visual glyph is 20px; the interactive hit target is at least
   `spacing.target` in both dimensions.
 - Unchecked uses `outline-strong` on `surface-container`. Checked uses

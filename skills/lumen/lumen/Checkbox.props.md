@@ -6,8 +6,13 @@ Excluded (typed `never`): `className`, `style`.
 
 # label
 
-- Type: `ReactNode` (required)
-- Visible label text. Wrapped with the input in a <label> so clicking the text toggles the checkbox.
+- Type: `ReactNode` (optional)
+- Visible label text. Wrapped with the input in a <label> so clicking the text toggles the checkbox. Optional: when omitted, pass `aria-label` so the control keeps an accessible name.
+
+# aria-label
+
+- Type: `string` (optional)
+- Accessible name used when no visible `label` is rendered.
 
 # checked
 

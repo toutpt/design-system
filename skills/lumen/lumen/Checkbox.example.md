@@ -4,4 +4,5 @@ import { Checkbox } from "@toutpt/lumen-react";
 
 ```tsx
 <Checkbox label="Accept terms and conditions">Label</Checkbox>
+<Checkbox aria-label="Select row" />
 ```

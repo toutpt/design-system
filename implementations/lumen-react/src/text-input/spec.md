@@ -13,9 +13,10 @@ control, helper/error text below, focus ring, disabled treatment).
 
 ## Anatomy and behavior
 
-- Use the appropriate native `<input>` or `<textarea>` and a persistent,
-  programmatically associated visible label. A placeholder is never the only
-  label.
+- Use the appropriate native `<input>` or `<textarea>` with a persistent,
+  programmatically associated visible label. The label may be omitted when an
+  `aria-label` provides the accessible name (aria-label-only is valid); a
+  placeholder is never the only label.
 - Field text uses `input-lg` (label-sized, body weight/leading) so single-line
   controls land exactly on `spacing.target` and align with buttons; controls
   are at least `spacing.target` high.

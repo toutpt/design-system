@@ -6,8 +6,13 @@ Excluded (typed `never`): `className`, `style`.
 
 # label
 
-- Type: `ReactNode` (required)
-- Visible persistent label text. Wrapped with the input in a <label> so clicking the text toggles the switch.
+- Type: `ReactNode` (optional)
+- Visible persistent label text. Wrapped with the input in a <label> so clicking the text toggles the switch. Optional: when omitted, pass `aria-label` so the control keeps an accessible name.
+
+# aria-label
+
+- Type: `string` (optional)
+- Accessible name used when no visible `label` is rendered.
 
 # checked
 

@@ -4,4 +4,5 @@ import { Select } from "@toutpt/lumen-react";
 
 ```tsx
 <Select label="Favorite fruit" placeholder="Choose a fruit">Label</Select>
+<Select aria-label="Sort by" options={[{ value: "newest", label: "Newest" }]} />
 ```

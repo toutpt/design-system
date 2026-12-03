@@ -2,8 +2,10 @@ import { useId, type ChangeEvent, type ReactNode } from "react";
 import styles from "./switch.module.css";
 
 export interface SwitchProps {
-  /** Visible persistent label text. Wrapped with the input in a <label> so clicking the text toggles the switch. */
-  label: ReactNode;
+  /** Visible persistent label text. Wrapped with the input in a <label> so clicking the text toggles the switch. Optional: when omitted, pass `aria-label` so the control keeps an accessible name. */
+  label?: ReactNode;
+  /** Accessible name used when no visible `label` is rendered. */
+  "aria-label"?: string;
   /** Controlled checked state. */
   checked?: boolean;
   /** Uncontrolled initial checked state. */
@@ -39,6 +41,7 @@ export interface SwitchProps {
  */
 export function Switch({
   label,
+  "aria-label": ariaLabel,
   checked,
   defaultChecked,
   onChange,
@@ -67,10 +70,11 @@ export function Switch({
           required={required}
           name={name}
           value={value}
+          aria-label={ariaLabel}
         />
         <span className={styles.Thumb} aria-hidden="true" />
       </span>
-      <span className={styles.Label}>{label}</span>
+      {label !== undefined ? <span className={styles.Label}>{label}</span> : null}
     </label>
   );
 }

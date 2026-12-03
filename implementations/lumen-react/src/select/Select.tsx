@@ -9,8 +9,10 @@ export interface SelectOption {
 }
 
 export interface SelectProps {
-  /** Persistent visible label, programmatically associated via htmlFor. */
-  label: string;
+  /** Persistent visible label, programmatically associated via htmlFor. Optional: when omitted, pass `aria-label` so the control keeps an accessible name. */
+  label?: string;
+  /** Accessible name used when no visible `label` is rendered. */
+  "aria-label"?: string;
   /** Options rendered as native <option> elements. Alternative to children. */
   options?: SelectOption[];
   /** Raw <option> elements. Alternative to options. */
@@ -51,6 +53,7 @@ function ChevronIcon() {
 
 export function Select({
   label,
+  "aria-label": ariaLabel,
   options,
   children,
   id,
@@ -78,10 +81,12 @@ export function Select({
 
   return (
     <div className={styles.Select}>
-      <label className={styles.Label} htmlFor={selectId}>
-        {label}
-        {required ? <span className={styles.Required}> (required)</span> : null}
-      </label>
+      {label !== undefined ? (
+        <label className={styles.Label} htmlFor={selectId}>
+          {label}
+          {required ? <span className={styles.Required}> (required)</span> : null}
+        </label>
+      ) : null}
       <div className={styles.Field}>
         <select
           id={selectId}
@@ -89,6 +94,7 @@ export function Select({
           name={name}
           disabled={disabled}
           required={required}
+          aria-label={ariaLabel}
           aria-invalid={errorText ? true : undefined}
           aria-describedby={describedBy || undefined}
           value={value}

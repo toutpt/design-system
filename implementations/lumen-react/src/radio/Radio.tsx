@@ -18,8 +18,10 @@ interface RadioGroupContextValue {
 const RadioGroupContext = createContext<RadioGroupContextValue | null>(null);
 
 export interface RadioProps {
-  /** Visible label text. Wrapped with the input in a <label> so clicking the text selects the radio. */
-  label: ReactNode;
+  /** Visible label text. Wrapped with the input in a <label> so clicking the text selects the radio. Optional: when omitted, pass `aria-label` so the control keeps an accessible name. */
+  label?: ReactNode;
+  /** Accessible name used when no visible `label` is rendered. */
+  "aria-label"?: string;
   /** Controlled checked state. When omitted, the RadioGroup value/defaultValue decides. */
   checked?: boolean;
   /** Uncontrolled initial checked state. When omitted, the RadioGroup defaultValue decides. */
@@ -42,8 +44,10 @@ export interface RadioProps {
 }
 
 export interface RadioGroupProps {
-  /** Descriptive group label rendered as the <legend> of the fieldset. */
-  legend: ReactNode;
+  /** Descriptive group label rendered as the <legend> of the fieldset. Optional: when omitted, pass `aria-label` so the group keeps an accessible name. */
+  legend?: ReactNode;
+  /** Accessible name for the group, applied to the <fieldset>, used when no visible `legend` is rendered. */
+  "aria-label"?: string;
   /** Shared native name for all options in the group. Generated with useId when omitted so arrow keys move selection within the group. */
   name?: string;
   /** Controlled group value: the option whose value matches is checked. */
@@ -75,6 +79,7 @@ function DotIcon() {
  */
 export function Radio({
   label,
+  "aria-label": ariaLabel,
   checked,
   defaultChecked,
   onChange,
@@ -121,12 +126,13 @@ export function Radio({
           required={required}
           name={groupName}
           value={value}
+          aria-label={ariaLabel}
         />
         <span className={styles.Glyph} aria-hidden="true">
           <DotIcon />
         </span>
       </span>
-      <span className={styles.Label}>{label}</span>
+      {label !== undefined ? <span className={styles.Label}>{label}</span> : null}
     </label>
   );
 }
@@ -139,6 +145,7 @@ export function Radio({
  */
 export function RadioGroup({
   legend,
+  "aria-label": ariaLabel,
   name,
   value,
   defaultValue,
@@ -153,8 +160,10 @@ export function RadioGroup({
     <RadioGroupContext.Provider
       value={{ name: groupName, value, defaultValue, disabled, onChange }}
     >
-      <fieldset className={styles.Group}>
-        <legend className={styles.Legend}>{legend}</legend>
+      <fieldset className={styles.Group} aria-label={ariaLabel}>
+        {legend !== undefined ? (
+          <legend className={styles.Legend}>{legend}</legend>
+        ) : null}
         {children}
       </fieldset>
     </RadioGroupContext.Provider>

@@ -4,4 +4,5 @@ import { Switch } from "@toutpt/lumen-react";
 
 ```tsx
 <Switch label="Enable notifications">Label</Switch>
+<Switch aria-label="Enable notifications" />
 ```

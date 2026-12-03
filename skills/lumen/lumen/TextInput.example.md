@@ -4,4 +4,5 @@ import { TextInput } from "@toutpt/lumen-react";
 
 ```tsx
 <TextInput label="Full name" placeholder="Enter your name">Label</TextInput>
+<TextInput aria-label="Search" placeholder="Search…" />
 ```

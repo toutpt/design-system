@@ -18,8 +18,9 @@ keyboard navigation, label association).
   `rounded.md`, `outline` border on `surface-container` (aligned with
   [Text input](text-input.md)).
 - The trigger exposes `aria-haspopup="listbox"`, `aria-expanded`, and is
-  programmatically associated with a persistent visible label. A placeholder
-  is never the only label.
+  programmatically associated with a persistent visible label. The label may be
+  omitted when an `aria-label` provides the accessible name (aria-label-only is
+  valid); a placeholder is never the only label.
 - The option list is a `listbox` (or native `<select>` popup on platforms
   that provide one) with `option` children; the selected option exposes
   `aria-selected="true"` plus a visible check mark — not color alone.

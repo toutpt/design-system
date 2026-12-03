@@ -4,8 +4,14 @@
     {
       "name": "label",
       "type": "ReactNode",
-      "required": true,
-      "description": "Visible label text; clicking it toggles the checkbox."
+      "required": false,
+      "description": "Visible label text; clicking it toggles the checkbox. Optional when aria-label provides the accessible name."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Accessible name used when no visible label is rendered."
     },
     {
       "name": "checked",
