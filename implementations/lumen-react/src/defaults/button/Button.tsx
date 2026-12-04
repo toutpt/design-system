@@ -5,5 +5,5 @@ export interface ButtonProps
   extends Omit<ComponentPropsWithoutRef<"button">, "className" | "style"> {}
 
 export function Button(props: ButtonProps) {
-  return <button className={styles.Button} {...props} />;
+  return <button type="button" className={styles.Button} {...props} />;
 }
