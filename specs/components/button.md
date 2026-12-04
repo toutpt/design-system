@@ -8,6 +8,8 @@ do not nest interactive elements inside a button.
 - `button-primary` (+ `hover`, `active`, `pressed`, `focus`, `disabled`)
 - `button-secondary` (+ `hover`, `disabled`)
 - `button-tertiary` (+ `hover`, `disabled`)
+- `button-primary-destructive` (+ `hover`, `active`, `pressed`, `disabled`)
+- `button-secondary-destructive` (+ `hover`, `disabled`)
 
 ## Anatomy and behavior
 
@@ -15,6 +17,12 @@ do not nest interactive elements inside a button.
 - Primary is the single highest-priority action in a region. Secondary uses
   the container surface with a `borders.outline-strong` border; tertiary is a
   text/ghost action.
+- Destructive actions (e.g. deleting an element) use the `error` color family
+  through dedicated variants, never by recoloring `primary`:
+  `primary-destructive` is a filled `error` button (`on-error` label, `error-hover`
+  / `error-pressed` states) for a deletion that is the main action of a region;
+  `secondary-destructive` uses the container surface with an `error` border and
+  `error` label for a deletion that is one possible action among others.
 - Minimum target is `spacing.target`; shape is `rounded.md`. Button height is
   pointer-adaptive on web: **48px on coarse pointers** (touch) and **32px on
   fine pointers** (mouse/trackpad), with no component code change — height
@@ -29,7 +37,8 @@ do not nest interactive elements inside a button.
   in a button group.
 - Disabled buttons use disabled tokens and do not activate. Loading replaces
   the label with progress while retaining an accessible name and target size.
-- Do not recolor the primary button to indicate a destructive action.
+- Do not recolor the primary button to indicate a destructive action; use the
+  `*-destructive` variants instead.
 
 ## Evidence
 

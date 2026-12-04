@@ -9,7 +9,7 @@ Excluded (typed `never`): `className`, `style`.
 # variant
 
 - Type: `ButtonVariant` (optional)
-- Visual variant. Defaults to "primary". Primary is the single highest-priority action in a region and is never recolored to indicate a destructive action. Secondary uses the container surface with a strong outline; tertiary is a text/ghost action.
+- Visual variant. Defaults to "primary". Primary is the single highest-priority action in a region and is never recolored to indicate a destructive action. Secondary uses the container surface with a strong outline; tertiary is a text/ghost action. Primary-destructive is a filled error-colored action for irreversible deletions used as the main action of a region; secondary-destructive is the outlined destructive alternative for a deletion that is one possible action among others.
 
 # icon
 
@@ -28,4 +28,4 @@ Excluded (typed `never`): `className`, `style`.
 
 **Types**
 
-- `ButtonVariant` = `"primary" | "secondary" | "tertiary"`
+- `ButtonVariant` = `"primary" | "secondary" | "tertiary" | "primary-destructive" | "secondary-destructive"`

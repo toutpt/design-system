@@ -3,7 +3,12 @@ import { Button as NativeButton } from "../defaults/button";
 import styles from "./button.module.css";
 
 /** Visual variant of a button. */
-export type ButtonVariant = "primary" | "secondary" | "tertiary";
+export type ButtonVariant =
+  | "primary"
+  | "secondary"
+  | "tertiary"
+  | "primary-destructive"
+  | "secondary-destructive";
 
 export interface ButtonProps
   extends Omit<ComponentPropsWithoutRef<"button">, "className" | "style"> {
@@ -11,7 +16,10 @@ export interface ButtonProps
    * Visual variant. Defaults to "primary". Primary is the single
    * highest-priority action in a region and is never recolored to indicate a
    * destructive action. Secondary uses the container surface with a strong
-   * outline; tertiary is a text/ghost action.
+   * outline; tertiary is a text/ghost action. Primary-destructive is a filled
+   * error-colored action for irreversible deletions used as the main action of
+   * a region; secondary-destructive is the outlined/textual destructive
+   * alternative for a deletion that is one possible action among others.
    */
   variant?: ButtonVariant;
   /**

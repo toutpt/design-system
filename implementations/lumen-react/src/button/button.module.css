@@ -61,6 +61,33 @@
   background-color: var(--lumen-color-surface-container);
 }
 
+:global(button[data-variant="primary-destructive"]) {
+  background-color: var(--lumen-color-error);
+  color: var(--lumen-color-on-error);
+}
+
+:global(button[data-variant="primary-destructive"]:hover:not(:disabled)) {
+  background-color: var(--lumen-color-error-hover);
+}
+
+:global(button[data-variant="primary-destructive"]:active:not(:disabled)) {
+  background-color: var(--lumen-color-error-pressed);
+}
+
+:global(button[data-variant="secondary-destructive"]) {
+  background-color: var(--lumen-color-surface-container);
+  color: var(--lumen-color-error);
+  border-color: var(--lumen-color-error);
+}
+
+:global(button[data-variant="secondary-destructive"]:hover:not(:disabled)) {
+  background-color: var(--lumen-color-surface);
+}
+
+:global(button[data-variant="secondary-destructive"]:active:not(:disabled)) {
+  background-color: var(--lumen-color-surface);
+}
+
 :global(button[data-variant]:focus-visible) {
   outline: 5px auto var(--lumen-color-focus-ring);
   outline-offset: calc(-1 * var(--lumen-space-focus-offset));

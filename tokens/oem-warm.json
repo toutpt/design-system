@@ -64,6 +64,14 @@
       "$value": "#FFFFFF",
       "$type": "color"
     },
+    "error-hover": {
+      "$value": "#991E14",
+      "$type": "color"
+    },
+    "error-pressed": {
+      "$value": "#7E1811",
+      "$type": "color"
+    },
     "error-container": {
       "$value": "#F9E4E1",
       "$type": "color"
