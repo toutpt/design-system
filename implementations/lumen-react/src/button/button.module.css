@@ -48,16 +48,17 @@
   background-color: var(--lumen-color-surface);
 }
 
-:global(button[data-variant="tertiary"]) {
-  background-color: transparent;
-  color: var(--lumen-color-tertiary);
+:global(button[data-variant="quiet"]) {
+  background-color: var(--lumen-color-surface);
+  color: var(--lumen-color-on-surface);
+  border-color: transparent;
 }
 
-:global(button[data-variant="tertiary"]:hover:not(:disabled)) {
+:global(button[data-variant="quiet"]:hover:not(:disabled)) {
   background-color: var(--lumen-color-surface-container);
 }
 
-:global(button[data-variant="tertiary"]:active:not(:disabled)) {
+:global(button[data-variant="quiet"]:active:not(:disabled)) {
   background-color: var(--lumen-color-surface-container);
 }
 

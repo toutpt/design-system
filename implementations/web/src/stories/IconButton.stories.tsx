@@ -8,7 +8,7 @@ const meta: Meta<typeof IconButton> = {
   argTypes: {
     variant: {
       control: "select",
-      options: ["primary", "secondary", "tertiary"],
+      options: ["primary", "secondary", "quiet"],
       description: "Visual variant (default: primary)",
     },
     "aria-label": { control: "text", description: "Accessible name (required)" },
@@ -46,8 +46,8 @@ export const Secondary: Story = {
   args: { variant: "secondary", "aria-label": "Edit item", children: EditIcon },
 };
 
-export const Tertiary: Story = {
-  args: { variant: "tertiary", "aria-label": "Add to favorites", children: StarIcon },
+export const Quiet: Story = {
+  args: { variant: "quiet", "aria-label": "Add to favorites", children: StarIcon },
 };
 
 export const Disabled: Story = {
@@ -59,7 +59,7 @@ export const AllVariants: Story = {
     <div style={{ display: "flex", gap: "0.75rem", alignItems: "center" }}>
       <IconButton variant="primary" aria-label="Delete"><TrashIcon /></IconButton>
       <IconButton variant="secondary" aria-label="Edit"><EditIcon /></IconButton>
-      <IconButton variant="tertiary" aria-label="Favorite"><StarIcon /></IconButton>
+      <IconButton variant="quiet" aria-label="Favorite"><StarIcon /></IconButton>
       <IconButton variant="primary" aria-label="Delete" disabled><TrashIcon /></IconButton>
     </div>
   ),

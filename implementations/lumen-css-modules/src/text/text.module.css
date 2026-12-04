@@ -76,14 +76,6 @@
   color: var(--lumen-color-on-secondary);
 }
 
-.text-tertiary {
-  color: var(--lumen-color-tertiary);
-}
-
-.text-on-tertiary {
-  color: var(--lumen-color-on-tertiary);
-}
-
 .text-surface {
   color: var(--lumen-color-surface);
 }

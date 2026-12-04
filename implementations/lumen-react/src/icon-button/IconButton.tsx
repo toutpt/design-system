@@ -3,7 +3,15 @@ import { Button, type ButtonProps } from "../defaults/button";
 import styles from "./icon-button.module.css";
 
 /** Visual variants, matching the Button component. */
-export type IconButtonVariant = "primary" | "secondary" | "tertiary";
+export type IconButtonVariant =
+  | "primary"
+  | "secondary"
+  | "quiet"
+  /**
+   * @deprecated Use "quiet" instead. "tertiary" is automatically rendered as
+   * "quiet" and will be removed in a future major release.
+   */
+  | "tertiary";
 
 export interface IconButtonProps
   extends Omit<
@@ -26,7 +34,8 @@ export interface IconButtonProps
   /**
    * Visual variant matching Button: "primary" (filled, default),
    * "secondary" (surface-container fill with a strong outline), or
-   * "tertiary" (ghost, transparent fill).
+   * "quiet" (no border, default body background with the default body text
+   * color).
    */
   variant?: IconButtonVariant;
   /** Components are not customizable: no className/style may be passed (see root AGENTS.md). */
@@ -48,8 +57,10 @@ export function IconButton({
   children,
   ...props
 }: IconButtonProps) {
+  // Deprecated "tertiary" is auto-migrated to "quiet".
+  const resolvedVariant = variant === "tertiary" ? "quiet" : variant;
   return (
-    <span className={styles.IconButton} data-variant={variant}>
+    <span className={styles.IconButton} data-variant={resolvedVariant}>
       <Button type="button" {...props}>
         <span className={styles.Icon} aria-hidden="true">
           {children}

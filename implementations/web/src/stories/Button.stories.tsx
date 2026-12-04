@@ -11,7 +11,7 @@ const meta: Meta<typeof Button> = {
       options: [
         "primary",
         "secondary",
-        "tertiary",
+        "quiet",
         "primary-destructive",
         "secondary-destructive",
       ],
@@ -35,8 +35,8 @@ export const Secondary: Story = {
   args: { variant: "secondary", children: "Cancel" },
 };
 
-export const Tertiary: Story = {
-  args: { variant: "tertiary", children: "Learn more" },
+export const Quiet: Story = {
+  args: { variant: "quiet", children: "Learn more" },
 };
 
 export const PrimaryDestructive: Story = {
@@ -60,7 +60,7 @@ export const AllVariants: Story = {
     <div style={{ display: "flex", gap: "0.75rem", alignItems: "center" }}>
       <Button variant="primary">Primary</Button>
       <Button variant="secondary">Secondary</Button>
-      <Button variant="tertiary">Tertiary</Button>
+      <Button variant="quiet">Quiet</Button>
       <Button variant="primary-destructive">Delete account</Button>
       <Button variant="secondary-destructive">Delete</Button>
       <Button variant="primary" loading>Loading</Button>

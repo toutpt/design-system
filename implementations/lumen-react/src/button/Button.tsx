@@ -6,6 +6,11 @@ import styles from "./button.module.css";
 export type ButtonVariant =
   | "primary"
   | "secondary"
+  | "quiet"
+  /**
+   * @deprecated Use "quiet" instead. "tertiary" is automatically rendered as
+   * "quiet" and will be removed in a future major release.
+   */
   | "tertiary"
   | "primary-destructive"
   | "secondary-destructive";
@@ -16,7 +21,8 @@ export interface ButtonProps
    * Visual variant. Defaults to "primary". Primary is the single
    * highest-priority action in a region and is never recolored to indicate a
    * destructive action. Secondary uses the container surface with a strong
-   * outline; tertiary is a text/ghost action. Primary-destructive is a filled
+   * outline; quiet has no border and uses the default body background with
+   * the default body text color. Primary-destructive is a filled
    * error-colored action for irreversible deletions used as the main action of
    * a region; secondary-destructive is the outlined/textual destructive
    * alternative for a deletion that is one possible action among others.
@@ -78,9 +84,11 @@ export function Button({
   children,
   ...rest
 }: ButtonProps) {
+  // Deprecated "tertiary" is auto-migrated to "quiet".
+  const resolvedVariant = variant === "tertiary" ? "quiet" : variant;
   return (
     <NativeButton
-      data-variant={variant}
+      data-variant={resolvedVariant}
       data-loading={loading || undefined}
       disabled={disabled || loading}
       aria-busy={loading || undefined}

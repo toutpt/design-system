@@ -5,8 +5,6 @@ export default {
   "bg-on-primary": css["bg-on-primary"],
   "bg-secondary": css["bg-secondary"],
   "bg-on-secondary": css["bg-on-secondary"],
-  "bg-tertiary": css["bg-tertiary"],
-  "bg-on-tertiary": css["bg-on-tertiary"],
   "bg-surface": css["bg-surface"],
   "bg-surface-container": css["bg-surface-container"],
   "bg-on-surface": css["bg-on-surface"],

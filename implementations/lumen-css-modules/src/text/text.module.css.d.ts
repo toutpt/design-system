@@ -18,8 +18,6 @@ type Css = {
   "text-on-primary": string;
   "text-secondary": string;
   "text-on-secondary": string;
-  "text-tertiary": string;
-  "text-on-tertiary": string;
   "text-surface": string;
   "text-surface-container": string;
   "text-on-surface": string;

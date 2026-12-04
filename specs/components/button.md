@@ -7,7 +7,7 @@ do not nest interactive elements inside a button.
 
 - `button-primary` (+ `hover`, `active`, `pressed`, `focus`, `disabled`)
 - `button-secondary` (+ `hover`, `disabled`)
-- `button-tertiary` (+ `hover`, `disabled`)
+- `button-quiet` (+ `hover`, `disabled`)
 - `button-primary-destructive` (+ `hover`, `active`, `pressed`, `disabled`)
 - `button-secondary-destructive` (+ `hover`, `disabled`)
 
@@ -15,8 +15,10 @@ do not nest interactive elements inside a button.
 
 - Use a native `<button>` with a nonempty visible label in `label-lg`.
 - Primary is the single highest-priority action in a region. Secondary uses
-  the container surface with a `borders.outline-strong` border; tertiary is a
-  text/ghost action.
+  the container surface with a `borders.outline-strong` border; quiet has no
+  border and uses the default body background (`surface`) with the default
+  body text color (`on-surface`). The deprecated `tertiary` variant is
+  automatically rendered as `quiet`.
 - Destructive actions (e.g. deleting an element) use the `error` color family
   through dedicated variants, never by recoloring `primary`:
   `primary-destructive` is a filled `error` button (`on-error` label, `error-hover`

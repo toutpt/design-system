@@ -14,7 +14,7 @@ transparent `#00000000` for backgrounds.
 
 Required color keys in every token file: `primary`, `on-primary`,
 `primary-hover`, `primary-pressed`, `secondary`, `on-secondary`,
-`tertiary`, `on-tertiary`, `surface`, `surface-container`, `on-surface`,
+`surface`, `surface-container`, `on-surface`,
 `on-surface-variant`, `outline`, `outline-strong`, `error`, `on-error`,
 `error-hover`, `error-pressed`, `error-container`, `on-error-container`,
 `success`, `on-success`, `warning`, `on-warning`, `focus-ring`, `scrim`,

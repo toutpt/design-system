@@ -61,7 +61,7 @@ Android uses window size classes with the same intent. Do not hide essential act
 ## Alignment and grouping
 
 - Related controls: 8px apart (`sm` on the touch rhythm, `md` on the fine rhythm). Unrelated groups: 24px (`lg`).
-- One primary button per card or dialog footer. Footer actions: secondary/tertiary left or dismiss, primary right in LTR (reverse in RTL).
+- One primary button per card or dialog footer. Footer actions: secondary/quiet left or dismiss, primary right in LTR (reverse in RTL).
 - Cards: one nesting level. Prefer lists plus section headers over card-in-card.
 
 ## Safe areas and chrome

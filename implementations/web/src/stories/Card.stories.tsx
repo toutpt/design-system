@@ -33,7 +33,7 @@ export const WithFooter: Story = {
         {...args}
         footer={
           <div style={{ display: "flex", gap: "0.5rem", justifyContent: "flex-end" }}>
-            <Button variant="tertiary">Cancel</Button>
+            <Button variant="quiet">Cancel</Button>
             <Button variant="primary">Delete</Button>
           </div>
         }

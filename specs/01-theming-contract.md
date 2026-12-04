@@ -22,7 +22,7 @@ DTCG JSON has no built-in theme map. One file per theme under `tokens/` is the s
 
 Every token file must define:
 
-`primary`, `on-primary`, `primary-hover`, `primary-pressed`, `secondary`, `on-secondary`, `tertiary`, `on-tertiary`, `surface`, `surface-container`, `on-surface`, `on-surface-variant`, `outline`, `outline-strong`, `error`, `on-error`, `error-hover`, `error-pressed`, `error-container`, `on-error-container`, `success`, `on-success`, `warning`, `on-warning`, `focus-ring`, `scrim`, `disabled-surface`, `disabled-on-surface`, `inverse-surface`, `inverse-on-surface`
+`primary`, `on-primary`, `primary-hover`, `primary-pressed`, `secondary`, `on-secondary`, `surface`, `surface-container`, `on-surface`, `on-surface-variant`, `outline`, `outline-strong`, `error`, `on-error`, `error-hover`, `error-pressed`, `error-container`, `on-error-container`, `success`, `on-success`, `warning`, `on-warning`, `focus-ring`, `scrim`, `disabled-surface`, `disabled-on-surface`, `inverse-surface`, `inverse-on-surface`
 
 Pairing rule: `on-*` is the foreground for that fill. Do not use `on-primary` on `surface`.
 

@@ -139,8 +139,6 @@ const colorGroups: { title: string; tokens: string[] }[] = [
       "primary-pressed",
       "secondary",
       "on-secondary",
-      "tertiary",
-      "on-tertiary",
     ],
   },
   {
@@ -177,7 +175,6 @@ const colorGroups: { title: string; tokens: string[] }[] = [
 const pairings = [
   { fill: "primary", fg: "on-primary" },
   { fill: "secondary", fg: "on-secondary" },
-  { fill: "tertiary", fg: "on-tertiary" },
   { fill: "error", fg: "on-error" },
   { fill: "error-container", fg: "on-error-container" },
   { fill: "surface", fg: "on-surface" },
@@ -483,7 +480,7 @@ export const Spacing: Story = {
                 width: "min(100%, var(--lumen-content-max))",
                 height: "var(--lumen-space-lg)",
                 borderRadius: "var(--lumen-radius-sm)",
-                background: "var(--lumen-color-tertiary)",
+                background: "var(--lumen-color-primary)",
                 border: "var(--lumen-border-outline)",
               }}
             />
@@ -843,8 +840,8 @@ export const Combination: Story = {
               width: "var(--lumen-space-2xl)",
               height: "var(--lumen-space-2xl)",
               borderRadius: "var(--lumen-radius-full)",
-              background: "var(--lumen-color-tertiary)",
-              color: "var(--lumen-color-on-tertiary)",
+              background: "var(--lumen-color-primary)",
+              color: "var(--lumen-color-on-primary)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",

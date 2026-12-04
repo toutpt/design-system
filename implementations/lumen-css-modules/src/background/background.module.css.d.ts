@@ -3,8 +3,6 @@ type Css = {
   "bg-on-primary": string;
   "bg-secondary": string;
   "bg-on-secondary": string;
-  "bg-tertiary": string;
-  "bg-on-tertiary": string;
   "bg-surface": string;
   "bg-surface-container": string;
   "bg-on-surface": string;

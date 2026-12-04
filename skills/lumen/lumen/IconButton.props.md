@@ -17,8 +17,8 @@ Excluded (typed `never`): `className`, `style`.
 # variant
 
 - Type: `IconButtonVariant` (optional)
-- Visual variant matching Button: "primary" (filled, default), "secondary" (surface-container fill with a strong outline), or "tertiary" (ghost, transparent fill).
+- Visual variant matching Button: "primary" (filled, default), "secondary" (surface-container fill with a strong outline), or "quiet" (no border, default body background with the default body text color). The deprecated `tertiary` value is automatically rendered as `quiet`.
 
 **Types**
 
-- `IconButtonVariant` = `"primary" | "secondary" | "tertiary"`
+- `IconButtonVariant` = `"primary" | "secondary" | "quiet" | "tertiary"` (`"tertiary"` deprecated: auto-migrated to `"quiet"`)

@@ -14,14 +14,6 @@
   background-color: var(--lumen-color-on-secondary);
 }
 
-.bg-tertiary {
-  background-color: var(--lumen-color-tertiary);
-}
-
-.bg-on-tertiary {
-  background-color: var(--lumen-color-on-tertiary);
-}
-
 .bg-surface {
   background-color: var(--lumen-color-surface);
 }

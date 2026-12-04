@@ -9,7 +9,7 @@ Platform-neutral spec: [specs/components/button-group.md](../../../../specs/comp
 ## YAML keys
 
 - Reuses the [button](../button/spec.md) keys (`button-primary`,
-  `button-secondary`, `button-tertiary` and their states). Button groups
+  `button-secondary`, `button-quiet` and their states). Button groups
   introduce **no new color or border tokens**; the focus ring pulls inside the
   button via the negated `spacing.focus-offset` token.
 

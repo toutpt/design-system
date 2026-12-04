@@ -49,7 +49,7 @@ export const LongContent: Story = {
   render: (args) => (
     <div style={{ padding: "2rem" }}>
       <Tooltip {...args}>
-        <Button variant="tertiary">Details</Button>
+        <Button variant="quiet">Details</Button>
       </Tooltip>
     </div>
   ),

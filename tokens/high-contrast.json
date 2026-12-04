@@ -24,14 +24,6 @@
       "$value": "#FFFFFF",
       "$type": "color"
     },
-    "tertiary": {
-      "$value": "#000000",
-      "$type": "color"
-    },
-    "on-tertiary": {
-      "$value": "#FFFFFF",
-      "$type": "color"
-    },
     "surface": {
       "$value": "#FFFFFF",
       "$type": "color"

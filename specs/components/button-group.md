@@ -7,7 +7,7 @@ Bootstrap `.btn-group` / `.btn-toolbar`.
 ## YAML keys
 
 - Reuses the [button](button.md) keys (`button-primary`, `button-secondary`,
-  `button-tertiary` and their states). Button groups introduce **no new color
+  `button-quiet` and their states). Button groups introduce **no new color
   or border tokens**; the focus ring pulls inside the button via the negated
   `spacing.focus-offset` token.
 

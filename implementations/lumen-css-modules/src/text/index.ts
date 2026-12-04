@@ -20,8 +20,6 @@ export default {
   "text-on-primary": css["text-on-primary"],
   "text-secondary": css["text-secondary"],
   "text-on-secondary": css["text-on-secondary"],
-  "text-tertiary": css["text-tertiary"],
-  "text-on-tertiary": css["text-on-tertiary"],
   "text-surface": css["text-surface"],
   "text-surface-container": css["text-surface-container"],
   "text-on-surface": css["text-on-surface"],

@@ -18,7 +18,9 @@ Inspiration: [shadcn/ui Button](https://ui.shadcn.com/docs/components/button)
 - Minimum interactive target is `spacing.target` square; icon glyph is 20px.
   Use `rounded.md` and a `surface-container` fill for the secondary style.
   Variants match Button: `primary` (filled), `secondary` (surface-container
-  with a strong outline), `tertiary` (ghost).
+  with a strong outline), `quiet` (no border, default body background with
+  the default body text color). The deprecated `tertiary` variant is
+  automatically rendered as `quiet`.
 - Space and Enter activate. Show hover and pressed states without using them
   as a substitute for visible keyboard focus (2px `focus-ring` outline offset
   by `spacing.focus-offset`).

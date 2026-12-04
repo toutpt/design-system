@@ -207,13 +207,13 @@ function HeaderBar() {
       </span>
       <span className={clx("flex", "items-center", "gap-sm")}>
         <Tooltip content="Refresh">
-          <IconButton variant="tertiary" aria-label="Refresh inbox">
+          <IconButton variant="quiet" aria-label="Refresh inbox">
             <Icon name="refresh" />
           </IconButton>
         </Tooltip>
         <Tooltip content="Notifications">
           <span style={{ position: "relative", display: "inline-flex" }}>
-            <IconButton variant="tertiary" aria-label="Notifications, 2 new">
+            <IconButton variant="quiet" aria-label="Notifications, 2 new">
               <Icon name="notification" />
             </IconButton>
             <span style={{ position: "absolute", insetBlockStart: 2, insetInlineEnd: 2 }}>
@@ -222,7 +222,7 @@ function HeaderBar() {
           </span>
         </Tooltip>
         <Tooltip content="Settings">
-          <IconButton variant="tertiary" aria-label="Settings">
+          <IconButton variant="quiet" aria-label="Settings">
             <Icon name="settings" />
           </IconButton>
         </Tooltip>
@@ -308,40 +308,40 @@ function MailPreview({ mail, onToggleStar }: { mail: Mail; onToggleStar: () => v
     <div className={clx("flex", "flex-col", "gap-lg", "mx-auto", "w-full")} style={{ maxInlineSize: "46rem" }}>
       <div className={clx("flex", "items-center", "gap-sm")}>
         <Tooltip content="Back to inbox">
-          <IconButton variant="tertiary" aria-label="Back to inbox">
+          <IconButton variant="quiet" aria-label="Back to inbox">
             <Icon name="arrow-left" />
           </IconButton>
         </Tooltip>
         <Tooltip content="Archive">
-          <IconButton variant="tertiary" aria-label="Archive">
+          <IconButton variant="quiet" aria-label="Archive">
             <Icon name="archive" />
           </IconButton>
         </Tooltip>
         <Tooltip content="Report spam">
-          <IconButton variant="tertiary" aria-label="Report spam">
+          <IconButton variant="quiet" aria-label="Report spam">
             <Icon name="spam" />
           </IconButton>
         </Tooltip>
         <Tooltip content="Delete">
-          <IconButton variant="tertiary" aria-label="Delete">
+          <IconButton variant="quiet" aria-label="Delete">
             <Icon name="delete" />
           </IconButton>
         </Tooltip>
         <Divider orientation="vertical" label="Actions" />
         <Tooltip content={mail.unread ? "Mark as read" : "Mark as unread"}>
-          <IconButton variant="tertiary" aria-label={mail.unread ? "Mark as read" : "Mark as unread"}>
+          <IconButton variant="quiet" aria-label={mail.unread ? "Mark as read" : "Mark as unread"}>
             <Icon name={mail.unread ? "mail-open" : "mail"} />
           </IconButton>
         </Tooltip>
         <Tooltip content="Print">
-          <IconButton variant="tertiary" aria-label="Print">
+          <IconButton variant="quiet" aria-label="Print">
             <Icon name="print" />
           </IconButton>
         </Tooltip>
         <span className={clx("flex-auto")} />
         <Tooltip content={mail.starred ? "Unstar" : "Star"}>
           <IconButton
-            variant="tertiary"
+            variant="quiet"
             aria-label={mail.starred ? "Unstar conversation" : "Star conversation"}
             onClick={onToggleStar}
           >
@@ -404,7 +404,7 @@ function MailPreview({ mail, onToggleStar }: { mail: Mail; onToggleStar: () => v
                   leading={<Icon name="attachment" />}
                   trailing={
                     <Tooltip content={`Download ${file.name}`}>
-                      <IconButton variant="tertiary" aria-label={`Download ${file.name}`}>
+                      <IconButton variant="quiet" aria-label={`Download ${file.name}`}>
                         <Icon name="download" size={16} />
                       </IconButton>
                     </Tooltip>
@@ -422,10 +422,10 @@ function MailPreview({ mail, onToggleStar }: { mail: Mail; onToggleStar: () => v
         <Button variant="secondary" icon={<Icon name="reply" size={20} />}>
           Reply
         </Button>
-        <Button variant="tertiary" icon={<Icon name="reply-all" size={20} />}>
+        <Button variant="quiet" icon={<Icon name="reply-all" size={20} />}>
           Reply all
         </Button>
-        <Button variant="tertiary" icon={<Icon name="forward" size={20} />}>
+        <Button variant="quiet" icon={<Icon name="forward" size={20} />}>
           Forward
         </Button>
       </div>

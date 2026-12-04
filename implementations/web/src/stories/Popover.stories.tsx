@@ -42,7 +42,7 @@ export const InteractiveContent: Story = {
           <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
             <strong>Actions</strong>
             <Button variant="secondary">Edit</Button>
-            <Button variant="tertiary">Delete</Button>
+            <Button variant="quiet">Delete</Button>
           </div>
         }
       >
@@ -70,9 +70,9 @@ export const NoPadding: Story = {
         noPadding
         content={
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <Button variant="tertiary">Profile</Button>
-            <Button variant="tertiary">Settings</Button>
-            <Button variant="tertiary">Sign out</Button>
+            <Button variant="quiet">Profile</Button>
+            <Button variant="quiet">Settings</Button>
+            <Button variant="quiet">Sign out</Button>
           </div>
         }
       >

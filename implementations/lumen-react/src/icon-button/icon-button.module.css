@@ -35,14 +35,14 @@
   color: var(--lumen-color-on-secondary);
 }
 
-.IconButton[data-variant="tertiary"] > button {
+.IconButton[data-variant="quiet"] > button {
   border: none;
-  background-color: transparent;
+  background-color: var(--lumen-color-surface);
   color: var(--lumen-color-on-surface);
 }
 
-.IconButton[data-variant="tertiary"] > button:hover:not(:disabled),
-.IconButton[data-variant="tertiary"] > button:active:not(:disabled) {
+.IconButton[data-variant="quiet"] > button:hover:not(:disabled),
+.IconButton[data-variant="quiet"] > button:active:not(:disabled) {
   background-color: var(--lumen-color-surface-container);
 }
 
