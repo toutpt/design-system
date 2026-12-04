@@ -1,6 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
-import { createColumnHelper, type RowSelectionState } from "@tanstack/react-table";
+import { type ColumnDef, type RowSelectionState } from "@tanstack/react-table";
+import {
+  legacyCreateColumnHelper,
+  type LegacyFeatures,
+} from "@tanstack/react-table/legacy";
 
 import { LumenTable } from "@toutpt/lumen-table";
 
@@ -26,9 +30,9 @@ const people: Person[] = [
   { name: "Tim Berners-Lee", age: 69, email: "tim@example.com", city: "Oxford" },
 ];
 
-const columnHelper = createColumnHelper<Person>();
+const columnHelper = legacyCreateColumnHelper<Person>();
 
-const columns = [
+const columns: ColumnDef<LegacyFeatures, Person, any>[] = [
   columnHelper.accessor("name", { header: "Name" }),
   columnHelper.accessor("age", { header: "Age" }),
   columnHelper.accessor("email", { header: "Email" }),

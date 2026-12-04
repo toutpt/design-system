@@ -17,19 +17,34 @@ const utilDirs = readdirSync(srcDir, { withFileTypes: true })
   .sort();
 
 function pascalCase(slug) {
-  return slug.split("-").map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join("");
+  return slug
+    .split("-")
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join("");
 }
 
 function utilKeys(slug) {
   const indexPath = join(srcDir, slug, "index.ts");
   if (!existsSync(indexPath)) return [];
   const source = readFileSync(indexPath, "utf8");
-  return [...source.matchAll(/^\s*(?:"([\w-]+)"|(\w+)):\s*css\./gm)].map((match) => match[1] ?? match[2]);
+  return [...source.matchAll(/^\s*(?:"([\w-]+)"|(\w+)):\s*css\./gm)].map(
+    (match) => match[1] ?? match[2],
+  );
 }
 
 const entities = [
-  { type: "util", slug: "", name: "clx", description: "Class-name combiner exported from the package root." },
-  { type: "util", slug: "", name: "lumen", description: "Lumen class-map helper exported from the package root." },
+  {
+    type: "util",
+    slug: "",
+    name: "clx",
+    description: "Class-name combiner exported from the package root.",
+  },
+  {
+    type: "util",
+    slug: "",
+    name: "lumen",
+    description: "Lumen class-map helper exported from the package root.",
+  },
 ];
 mkdirSync(lumenDir, { recursive: true });
 for (const slug of utilDirs) {
@@ -72,8 +87,18 @@ writeFileSync(
     {
       name: "@toutpt/lumen-css-modules",
       props: [
-        { name: "clx", type: "(...args: ClassNameArg[]) => string", required: true, description: "Class-name combiner" },
-        { name: "lumen", type: "LumenClasses", required: true, description: "Lumen class-map helper" },
+        {
+          name: "clx",
+          type: "(...args: ClassNameArg[]) => string",
+          required: true,
+          description: "Class-name combiner",
+        },
+        {
+          name: "lumen",
+          type: "LumenClasses",
+          required: true,
+          description: "Lumen class-map helper",
+        },
       ],
     },
     null,

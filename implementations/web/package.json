@@ -8,22 +8,22 @@
     "build-storybook": "pnpm --filter @toutpt/lumen-web-themes run build && storybook build"
   },
   "devDependencies": {
-    "@storybook/addon-docs": "^10.6.7",
-    "@storybook/react": "^10.6.5",
-    "@storybook/react-vite": "^10.6.5",
-    "@tanstack/react-table": "8.20.6",
+    "@storybook/addon-docs": "^11.0.2",
+    "@storybook/react": "^11.0.2",
+    "@storybook/react-vite": "^11.0.2",
+    "@tanstack/react-table": "9.3.1",
     "@toutpt/lumen-css-modules": "workspace:^",
     "@toutpt/lumen-layout": "workspace:^",
     "@toutpt/lumen-react": "workspace:^",
     "@toutpt/lumen-table": "workspace:^",
     "@toutpt/lumen-web-themes": "workspace:^",
-    "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0",
-    "@vitejs/plugin-react": "^4.2.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "storybook": "^10.6.5",
-    "typescript": "^5.3.3",
-    "vite": "^6.4.5"
+    "storybook": "^11.0.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
   }
 }
