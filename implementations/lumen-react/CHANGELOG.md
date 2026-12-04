@@ -1,5 +1,11 @@
 # @toutpt/lumen-react
 
+## 2.5.1
+
+### Patch Changes
+
+- c574508: fix(button): render the native `<button>` with `type="button"` by default so buttons no longer submit forms unintentionally
+
 ## 2.5.0
 
 ### Minor Changes
