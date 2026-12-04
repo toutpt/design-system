@@ -1,5 +1,11 @@
 # @toutpt/lumen-react
 
+## 2.6.0
+
+### Minor Changes
+
+- e6c6f60: Change the default Button and IconButton variant from "primary" to "secondary". Apps that relied on the implicit primary default must now pass variant="primary" explicitly.
+
 ## 2.5.1
 
 ### Patch Changes
