@@ -1,5 +1,11 @@
 # @toutpt/lumen-css-modules
 
+## 0.2.0
+
+### Minor Changes
+
+- f2b0b55: feat(button): add "quiet" variant (no border, default body background and text color) and deprecate "tertiary", which is automatically rendered as "quiet" on both Button and IconButton. The `tertiary` / `on-tertiary` color tokens are removed from all themes and the theming contract, along with the `bg-tertiary`, `bg-on-tertiary`, `text-tertiary`, and `text-on-tertiary` utility classes.
+
 ## 0.1.1
 
 ### Patch Changes
