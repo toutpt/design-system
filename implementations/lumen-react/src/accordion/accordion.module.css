@@ -77,7 +77,9 @@
     visibility 0s linear 160ms;
 }
 
-.Item[data-open="true"] .Panel {
+/* Direct child only: a nested Accordion inside an open panel must not be
+   forced open by this rule (descendant combinator matched inner panels). */
+.Item[data-open="true"] > .Panel {
   grid-template-rows: 1fr;
   visibility: visible;
   transition:
