@@ -9,7 +9,7 @@ const meta: Meta<typeof IconButton> = {
     variant: {
       control: "select",
       options: ["primary", "secondary", "quiet"],
-      description: "Visual variant (default: primary)",
+      description: "Visual variant (default: secondary)",
     },
     "aria-label": { control: "text", description: "Accessible name (required)" },
     disabled: { control: "boolean", description: "Disabled state" },

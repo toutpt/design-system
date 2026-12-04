@@ -3,5 +3,13 @@ Example usage of `IconButton` (`@toutpt/lumen-react`). Self-contained file; main
 import { IconButton } from "@toutpt/lumen-react";
 
 ```tsx
-<IconButton variant="primary">Label</IconButton>
+<IconButton variant="primary" aria-label="Delete">...</IconButton>
+```
+
+```tsx
+<IconButton variant="secondary" aria-label="Edit">...</IconButton>
+```
+
+```tsx
+<IconButton variant="quiet" aria-label="Favorite">...</IconButton>
 ```

@@ -9,7 +9,7 @@ Excluded (typed `never`): `className`, `style`.
 # variant
 
 - Type: `ButtonVariant` (optional)
-- Visual variant. Defaults to "primary". Primary is the single highest-priority action in a region and is never recolored to indicate a destructive action. Secondary uses the container surface with a strong outline; quiet has no border and uses the default body background (`surface`) with the default body text color (`on-surface`). The deprecated `tertiary` value is automatically rendered as `quiet`. Primary-destructive is a filled error-colored action for irreversible deletions used as the main action of a region; secondary-destructive is the outlined destructive alternative for a deletion that is one possible action among others.
+- Visual variant. Defaults to "secondary". Secondary uses the container surface with a strong outline. Primary is the single highest-priority action in a region and is never recolored to indicate a destructive action; quiet has no border and uses the default body background (`surface`) with the default body text color (`on-surface`). The deprecated `tertiary` value is automatically rendered as `quiet`. Primary-destructive is a filled error-colored action for irreversible deletions used as the main action of a region; secondary-destructive is the outlined destructive alternative for a deletion that is one possible action among others.
 
 # icon
 

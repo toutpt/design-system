@@ -15,7 +15,7 @@ const meta: Meta<typeof Button> = {
         "primary-destructive",
         "secondary-destructive",
       ],
-      description: "Visual variant (default: primary)",
+      description: "Visual variant (default: secondary)",
     },
     loading: { control: "boolean", description: "Loading state with spinner" },
     disabled: { control: "boolean", description: "Disabled state" },

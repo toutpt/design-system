@@ -12,11 +12,11 @@ do not nest interactive elements inside a button.
 ## Anatomy and behavior
 
 - Use a native `<button>` with a nonempty visible label in `label-lg`.
-- Primary is the single highest-priority action in a region. Secondary uses
-  the container surface with a strong outline; quiet has no border and uses
-  the default body background (`surface`) with the default body text color
-  (`on-surface`). The deprecated `tertiary` variant is automatically rendered
-  as `quiet`.
+- Default variant is `secondary`. Primary is the single highest-priority
+  action in a region. Secondary uses the container surface with a strong
+  outline; quiet has no border and uses the default body background (`surface`)
+  with the default body text color (`on-surface`). The deprecated `tertiary`
+  variant is automatically rendered as `quiet`.
 - Minimum target is `spacing.target`; shape is `rounded.md`. Button height is
   pointer-adaptive on web: **48px on coarse pointers** (touch) and **32px on
   fine pointers** (mouse/trackpad), with no component code change — height

@@ -18,10 +18,10 @@ export type ButtonVariant =
 export interface ButtonProps
   extends Omit<ComponentPropsWithoutRef<"button">, "className" | "style"> {
   /**
-   * Visual variant. Defaults to "primary". Primary is the single
-   * highest-priority action in a region and is never recolored to indicate a
-   * destructive action. Secondary uses the container surface with a strong
-   * outline; quiet has no border and uses the default body background with
+   * Visual variant. Defaults to "secondary". Secondary uses the container
+   * surface with a strong outline. Primary is the single highest-priority
+   * action in a region and is never recolored to indicate a destructive
+   * action; quiet has no border and uses the default body background with
    * the default body text color. Primary-destructive is a filled
    * error-colored action for irreversible deletions used as the main action of
    * a region; secondary-destructive is the outlined/textual destructive
@@ -77,7 +77,7 @@ function SpinnerIcon() {
  * Disabled and loading buttons use the disabled tokens and cannot activate.
  */
 export function Button({
-  variant = "primary",
+  variant = "secondary",
   icon,
   loading = false,
   disabled,

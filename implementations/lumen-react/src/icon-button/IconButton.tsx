@@ -32,10 +32,9 @@ export interface IconButtonProps
    */
   children: ReactNode;
   /**
-   * Visual variant matching Button: "primary" (filled, default),
-   * "secondary" (surface-container fill with a strong outline), or
-   * "quiet" (no border, default body background with the default body text
-   * color).
+   * Visual variant matching Button: "secondary" (surface-container fill with
+   * a strong outline, default), "primary" (filled), or "quiet" (no border,
+   * default body background with the default body text color).
    */
   variant?: IconButtonVariant;
   /** Components are not customizable: no className/style may be passed (see root AGENTS.md). */
@@ -53,7 +52,7 @@ export interface IconButtonProps
  * and the keyboard focus ring is always visible.
  */
 export function IconButton({
-  variant = "primary",
+  variant = "secondary",
   children,
   ...props
 }: IconButtonProps) {
