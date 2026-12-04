@@ -13,9 +13,10 @@ DTCG JSON has no built-in theme map. One file per theme under `tokens/` is the s
 | `typography.*` other fields | Discouraged | Size roles are a shared language across platforms. |
 | `rounded.*` | Yes | High-contrast may flatten to `0px`. |
 | `spacing.*` | No, except `margin` / `gutter` at large breakpoints | Rhythm stays 4/8 (touch) — on web, `spacing.*` **values may be pointer-adaptive**: a compact 2-based rhythm replaces the touch rhythm on fine pointers, under the same key names (see `03-layout.md`). Do not invent `spacing.13px`. |
+| `container.*` | No | Container sizes are layout constants shared by every theme (see `03-layout.md`). |
 | `borders.*` | Yes | Composed `border` tokens (color + width + style). Values should reference `{colors.*.$value}` / `{outlineWidth.$value}` / `{focusRingWidth.$value}` so one change re-themes every border. |
 | `shadow.*` | Yes | Composed `shadow` tokens (`offsetX` + `offsetY` + `blur` + `spread` + `color`). High-contrast zeroes offsets/blur and uses a transparent color. See `06-elevation.md`. |
-| `components.*` | N/A | Component anatomy is spec, not tokens — token files contain only `colors`, `typography`, `rounded`, `elevation`, `shadow`, `spacing`, `borders`, plus the top-level `outlineWidth` and `focusRingWidth` scalars. Component references use `{path.$value}` everywhere. |
+| `components.*` | N/A | Component anatomy is spec, not tokens — token files contain only `colors`, `typography`, `rounded`, `elevation`, `shadow`, `spacing`, `container`, `borders`, plus the top-level `outlineWidth` and `focusRingWidth` scalars. Component references use `{path.$value}` everywhere. |
 | Component hex literals | No | Only `{colors.*.$value}` / `{rounded.*.$value}` / `{spacing.*.$value}` / `{typography.*.$value}` / `{borders.*.$value}` / `{shadow.*.$value}`. Transparent `backgroundColor` may use `#00000000`. |
 
 ## Required color keys
@@ -40,6 +41,10 @@ Radius: `none`, `sm`, `md`, `lg`, `xl`, `full`
 Spacing: `none`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`, `gutter`, `margin`, `target`, `focus-offset`, `grid-columns`, `content-max`
 
 `grid-columns` is unitless `12`. `content-max` is a dimension (`1200px`). `target` is `44px` (coarse pointer); on web, `spacing.*` values may be pointer-adaptive under the same names (see `03-layout.md`).
+
+## Required container keys
+
+Every token file must define the `container.*` group of dimension tokens (layout constants, identical in all themes): `page-sm` (840px), `page-lg` (1200px), `modal-sm` (400px), `modal-md` (560px), `modal-lg` (800px), `panel-sm` (320px), `panel-md` (480px), `panel-lg` (640px), `card-sm` (320px), `card-md` (480px), `card-lg` (720px). Use them as the `max-width`/`width` of page, dialog, panel and card containers. On web they generate `--lumen-container-<key>` CSS variables.
 
 ## Required border keys
 

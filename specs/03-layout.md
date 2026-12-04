@@ -46,6 +46,26 @@ Values must come from the rhythm of the active pointer mode — do not mix rhyth
 
 Columns and gutters are layout, not a requirement to use CSS Grid on every native screen. Stack + spacing tokens are valid if rhythm matches.
 
+## Container sizes
+
+Tokens: `container.*` in each `tokens/*.json` theme file (identical in every theme — they are layout constants, like `content-max`). On web they generate `--lumen-container-<key>` CSS variables.
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `page-sm` | 840px | Max width of a narrow page container (matches the `expanded` breakpoint) |
+| `page-lg` | 1200px | Max width of a full page container (matches `content-max`) |
+| `modal-sm` | 400px | Compact dialog (confirmations, small forms) |
+| `modal-md` | 560px | Default dialog width |
+| `modal-lg` | 800px | Wide dialog (tables, multi-step flows) |
+| `panel-sm` | 320px | Narrow side panel |
+| `panel-md` | 480px | Default side panel (detail pane, inspector) |
+| `panel-lg` | 640px | Wide side panel |
+| `card-sm` | 320px | Small card in a grid |
+| `card-md` | 480px | Default card max width |
+| `card-lg` | 720px | Large feature card |
+
+Apply a container token as `max-width` (page, card) or `width` (modal, panel). Containers never exceed their token; do not hardcode pixel widths for pages, dialogs, panels or cards.
+
 ## Breakpoints (web and large Windows)
 
 Informative, not tokens (the token files have no breakpoint group):

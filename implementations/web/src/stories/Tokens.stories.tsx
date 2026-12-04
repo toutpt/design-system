@@ -501,6 +501,83 @@ export const Spacing: Story = {
   ),
 };
 
+/* -------------------------------- containers ------------------------------- */
+
+const containerGroups: { title: string; note: string; tokens: string[] }[] = [
+  {
+    title: "Page",
+    note: "Max width of a full page container, centered on the canvas.",
+    tokens: ["page-sm", "page-lg"],
+  },
+  {
+    title: "Modal",
+    note: "Width of a dialog / bottom sheet. Pick by content density, not by screen size.",
+    tokens: ["modal-sm", "modal-md", "modal-lg"],
+  },
+  {
+    title: "Panel",
+    note: "Width of a side panel (navigation rail, detail pane, inspector).",
+    tokens: ["panel-sm", "panel-md", "panel-lg"],
+  },
+  {
+    title: "Card",
+    note: "Max width of a card in a grid; cards never exceed their container token.",
+    tokens: ["card-sm", "card-md", "card-lg"],
+  },
+];
+
+function ContainerSwatch({ token }: { token: string }) {
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: "var(--lumen-space-sm)" }}>
+      <div
+        style={{
+          width: "min(100%, var(--lumen-container-" + token + "))",
+          height: "var(--lumen-space-3xl)",
+          borderRadius: "var(--lumen-radius-md)",
+          background: "var(--lumen-color-primary)",
+          border: "var(--lumen-border-outline)",
+        }}
+      />
+      <span style={labelStyle}>{token}</span>
+      <TokenValue token={`--lumen-container-${token}`} />
+    </div>
+  );
+}
+
+export const Containers: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: [
+          "Container size tokens are `var(--lumen-container-<use>-<size>)` dimension tokens: **page** (`page-sm` 840px, `page-lg` 1200px), **modal** (`modal-sm` 400px, `modal-md` 560px, `modal-lg` 800px), **panel** (`panel-sm` 320px, `panel-md` 480px, `panel-lg` 640px) and **card** (`card-sm` 320px, `card-md` 480px, `card-lg` 720px).",
+          "",
+          "Use them as `max-width` (page, card) or `width` (modal, panel) of a container — never hardcode a pixel width for a page, dialog, panel or card. Values are layout constants shared by every theme, like `spacing.content-max`.",
+        ].join("\n"),
+      },
+    },
+  },
+  render: () => (
+    <div style={pageStyle}>
+      {containerGroups.map((group) => (
+        <Section key={group.title} title={group.title} note={group.note}>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))",
+              gap: "var(--lumen-space-lg)",
+              alignItems: "start",
+            }}
+          >
+            {group.tokens.map((token) => (
+              <ContainerSwatch key={token} token={token} />
+            ))}
+          </div>
+        </Section>
+      ))}
+    </div>
+  ),
+};
+
 /* ---------------------------------- radius --------------------------------- */
 
 const radiusTokens = ["none", "sm", "md", "lg", "xl", "full"];

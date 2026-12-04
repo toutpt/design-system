@@ -529,6 +529,52 @@
       "$type": "dimension"
     }
   },
+  "container": {
+    "page-sm": {
+      "$value": "840px",
+      "$type": "dimension"
+    },
+    "page-lg": {
+      "$value": "1200px",
+      "$type": "dimension"
+    },
+    "modal-sm": {
+      "$value": "400px",
+      "$type": "dimension"
+    },
+    "modal-md": {
+      "$value": "560px",
+      "$type": "dimension"
+    },
+    "modal-lg": {
+      "$value": "800px",
+      "$type": "dimension"
+    },
+    "panel-sm": {
+      "$value": "320px",
+      "$type": "dimension"
+    },
+    "panel-md": {
+      "$value": "480px",
+      "$type": "dimension"
+    },
+    "panel-lg": {
+      "$value": "640px",
+      "$type": "dimension"
+    },
+    "card-sm": {
+      "$value": "320px",
+      "$type": "dimension"
+    },
+    "card-md": {
+      "$value": "480px",
+      "$type": "dimension"
+    },
+    "card-lg": {
+      "$value": "720px",
+      "$type": "dimension"
+    }
+  },
   "outlineWidth": {
     "$value": "1px",
     "$type": "dimension"

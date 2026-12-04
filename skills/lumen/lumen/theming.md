@@ -37,6 +37,14 @@ Required spacing keys: `none`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`,
 (web); `grid-columns` is unitless `12`; `content-max` is `1200px`. Do not
 invent new spacing values.
 
+Required container keys (dimension tokens, identical in every theme — on web
+they generate `--lumen-container-<key>` CSS variables): `page-sm` (840px),
+`page-lg` (1200px), `modal-sm` (400px), `modal-md` (560px), `modal-lg`
+(800px), `panel-sm` (320px), `panel-md` (480px), `panel-lg` (640px),
+`card-sm` (320px), `card-md` (480px), `card-lg` (720px). Use them as the
+max-width/width of page, dialog, panel and card containers; never hardcode
+container pixel widths.
+
 Required border keys (composed DTCG `border` composites with `color`,
 `width`, `style`): `outline`, `outline-strong`, `error`, `focus-ring`,
 `none`. Widths reference `{outlineWidth.$value}` or `{focusRingWidth.$value}`.
@@ -49,7 +57,8 @@ exist and contrast rules still apply), `typography.*.fontFamily`,
 `rounded.*`, `borders.*`, and large-breakpoint `spacing.margin` /
 `spacing.gutter`. Type metrics (`fontSize`, `lineHeight`, `fontWeight`)
 should stay within ±1px or one weight step. Spacing rhythm (4/8 on touch)
-is not changeable. Component anatomy is spec, not tokens.
+and `container.*` sizes are not changeable. Component anatomy is spec, not
+tokens.
 
 Runtime application: load one token file as a single token table (CSS
 custom properties on web, platform resource dictionaries elsewhere). On
