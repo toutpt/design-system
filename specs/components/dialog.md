@@ -14,6 +14,10 @@ content.
   `aria-describedby` when concise descriptive text is present.
 - Use surface-container/on-surface, `body-md`, `rounded.lg`, and
   `spacing.lg` padding. Modal backdrop uses `scrim`.
+- Width comes from the `container.modal-*` tokens (`modal-sm` 400px,
+  `modal-md` 560px default, `modal-lg` 800px), applied as `inline-size` (width in horizontal-tb); the dialog
+  never exceeds its token and is capped at the viewport minus the page
+  `margin` on narrow screens.
 - Move focus into the dialog when opened, keep Tab navigation within it, and
   return focus to the invoking control when closed.
 - Escape closes a dismissible dialog. Provide an explicit, named dismiss

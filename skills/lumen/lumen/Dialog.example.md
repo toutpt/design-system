@@ -25,3 +25,17 @@ import {
       </DialogActions>
 </Dialog>
 ```
+
+Width presets come from the `container.modal-*` tokens via the `size` prop (`"sm" | "md" | "lg"`, default `"md"`); the dialog never exceeds its token and stays responsive on narrow screens:
+
+```tsx
+<Dialog open size="lg" onOpenChange={() => {}}>
+  <DialogTitle>Wide dialog</DialogTitle>
+  <DialogContent>
+    <p style={{ margin: 0 }}>Width: container.modal-lg (800px).</p>
+  </DialogContent>
+  <DialogActions>
+    <Button variant="primary">OK</Button>
+  </DialogActions>
+</Dialog>
+```

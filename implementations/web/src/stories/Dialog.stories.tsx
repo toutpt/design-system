@@ -19,6 +19,11 @@ const meta: Meta<typeof Dialog> = {
       description: "Whether the dialog can be dismissed (Escape/close button)",
     },
     defaultOpen: { control: "boolean", description: "Initial open state (uncontrolled)" },
+    size: {
+      control: "radio",
+      options: ["sm", "md", "lg"],
+      description: "Width preset from the container.modal-* tokens (default md)",
+    },
   },
 };
 
@@ -28,10 +33,12 @@ type Story = StoryObj<typeof Dialog>;
 
 function DialogDemo({
   dismissible = true,
+  size = "md",
   triggerLabel = "Open dialog",
   children,
 }: {
   dismissible?: boolean;
+  size?: "sm" | "md" | "lg";
   triggerLabel?: string;
   children: React.ReactNode;
 }) {
@@ -39,7 +46,12 @@ function DialogDemo({
   return (
     <>
       <Button onClick={() => setOpen(true)}>{triggerLabel}</Button>
-      <Dialog open={open} onOpenChange={setOpen} dismissible={dismissible}>
+      <Dialog
+        open={open}
+        onOpenChange={setOpen}
+        dismissible={dismissible}
+        size={size}
+      >
         {children}
       </Dialog>
     </>
@@ -77,6 +89,34 @@ export const NotDismissible: Story = {
         <Button variant="primary">Delete permanently</Button>
       </DialogActions>
     </DialogDemo>
+  ),
+};
+
+export const Sizes: Story = {
+  render: () => (
+    <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+      <DialogDemo size="sm" triggerLabel="Open sm dialog">
+        <DialogTitle>Small dialog</DialogTitle>
+        <DialogDescription>Width: container.modal-sm (400px).</DialogDescription>
+        <DialogActions>
+          <Button variant="primary">OK</Button>
+        </DialogActions>
+      </DialogDemo>
+      <DialogDemo size="md" triggerLabel="Open md dialog">
+        <DialogTitle>Default dialog</DialogTitle>
+        <DialogDescription>Width: container.modal-md (560px).</DialogDescription>
+        <DialogActions>
+          <Button variant="primary">OK</Button>
+        </DialogActions>
+      </DialogDemo>
+      <DialogDemo size="lg" triggerLabel="Open lg dialog">
+        <DialogTitle>Wide dialog</DialogTitle>
+        <DialogDescription>Width: container.modal-lg (800px).</DialogDescription>
+        <DialogActions>
+          <Button variant="primary">OK</Button>
+        </DialogActions>
+      </DialogDemo>
+    </div>
   ),
 };
 

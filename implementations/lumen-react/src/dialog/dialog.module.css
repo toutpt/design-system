@@ -6,6 +6,16 @@
  */
 
 :global(dialog[data-lumen-dialog]) {
+  box-sizing: border-box;
+  /* Width comes from the container.modal-* tokens (default md); the dialog
+     never exceeds its token and shrinks to the layout viewport minus the
+     page margin on narrow screens. The cap also overrides the 90vw
+     max-inline-size of the defaults wrapper. Percentages on a top-layer
+     dialog resolve against the initial containing block (the layout
+     viewport, which excludes the classic scrollbar), so 100% is used
+     instead of 100vw to avoid overflowing by the scrollbar width. */
+  inline-size: var(--lumen-container-modal-md);
+  max-inline-size: calc(100% - (var(--lumen-space-margin) * 2));
   background-color: var(--lumen-color-surface-container);
   color: var(--lumen-color-on-surface);
   border: none;
@@ -14,6 +24,14 @@
   box-shadow: var(--lumen-shadow-modal);
   font: var(--lumen-font-weight-body-md) var(--lumen-font-size-body-md) /
     var(--lumen-line-height-body-md) var(--lumen-font-family-body-md);
+}
+
+:global(dialog[data-lumen-dialog][data-lumen-dialog-size="sm"]) {
+  inline-size: var(--lumen-container-modal-sm);
+}
+
+:global(dialog[data-lumen-dialog][data-lumen-dialog-size="lg"]) {
+  inline-size: var(--lumen-container-modal-lg);
 }
 
 :global(dialog[data-lumen-dialog])::backdrop {

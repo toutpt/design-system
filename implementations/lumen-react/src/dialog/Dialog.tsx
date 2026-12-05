@@ -53,6 +53,15 @@ export interface DialogProps {
    */
   dismissible?: boolean;
   /**
+   * Width preset, applied from the `container.modal-*` tokens: `"sm"`
+   * (`container.modal-sm`, confirmations and small forms), `"md"`
+   * (`container.modal-md`, default), or `"lg"` (`container.modal-lg`, wide
+   * content such as tables). The dialog is never wider than its token and
+   * shrinks to the viewport minus the page margin on narrow screens.
+   * Defaults to `"md"`.
+   */
+  size?: "sm" | "md" | "lg";
+  /**
    * Dialog content, composed from the slots: `DialogTitle` (visible heading,
    * associated via `aria-labelledby`), `DialogDescription` (associated via
    * `aria-describedby` when present), `DialogContent`, and `DialogActions`.
@@ -140,13 +149,16 @@ function CloseIcon() {
  * `DialogDescription` via `aria-describedby` when present. An explicit, named
  * dismiss control is provided unless `dismissible` is false; the backdrop
  * itself never dismisses, so important confirmations are not closed by an
- * accidental outside click. Do not nest dialogs.
+ * accidental outside click. Width comes from the `size` prop mapped to the
+ * `container.modal-*` tokens and is capped at the viewport minus the page
+ * margin, so dialogs stay responsive on narrow screens. Do not nest dialogs.
  */
 export function Dialog({
   open,
   defaultOpen = false,
   onOpenChange,
   dismissible = true,
+  size = "md",
   children,
 }: DialogProps) {
   const reactId = useId();
@@ -236,6 +248,7 @@ export function Dialog({
         {...{
           ref: dialogRef,
           "data-lumen-dialog": "",
+          "data-lumen-dialog-size": size,
           "aria-labelledby": titleId,
           "aria-describedby": descriptionCount > 0 ? descriptionId : undefined,
           onCancel: handleCancel,

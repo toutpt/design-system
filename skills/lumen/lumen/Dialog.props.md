@@ -24,6 +24,11 @@ Excluded (typed `never`): `className`, `style`.
 - Type: `boolean` (optional)
 - When false the dialog is not dismissible: Escape and the built-in dismiss control are suppressed, so an important confirmation can only be resolved through its explicit actions. Defaults to true.
 
+# size
+
+- Type: `"sm" | "md" | "lg"` (optional)
+- Width preset applied from the `container.modal-*` tokens: `"sm"` (`container.modal-sm`, confirmations and small forms), `"md"` (`container.modal-md`, default), `"lg"` (`container.modal-lg`, wide content). The dialog is never wider than its token and shrinks to the viewport minus the page margin on narrow screens. Defaults to `"md"`.
+
 # children
 
 - Type: `ReactNode` (required)
