@@ -1,17 +1,126 @@
 import { useMemo, useState } from "react";
+import type { ComponentType } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
+// Every icon of @toutpt/lumen-icons as an explicit React component import, so
+// the gallery always mirrors the package's `/react` export — new icons show
+// up here as soon as they are added to the package.
+import {
+  AddIcon,
+  ArchiveIcon,
+  ArrowLeftIcon,
+  AttachmentIcon,
+  CalendarIcon,
+  CancelIcon,
+  CheckIcon,
+  ChevronDownIcon,
+  ChevronRightIcon,
+  ClockIcon,
+  CloseIcon,
+  CopyIcon,
+  DeleteIcon,
+  DownloadIcon,
+  DraftIcon,
+  EditIcon,
+  ExternalLinkIcon,
+  FavoriteIcon,
+  FavoritedIcon,
+  FileIcon,
+  FilterIcon,
+  FolderIcon,
+  ForwardIcon,
+  HelpIcon,
+  HomeIcon,
+  ImageIcon,
+  InboxIcon,
+  InfoIcon,
+  LabelIcon,
+  LoadingIcon,
+  LockIcon,
+  MailOpenIcon,
+  MailIcon,
+  MenuIcon,
+  MoreIcon,
+  NextIcon,
+  NotificationIcon,
+  PreviousIcon,
+  PrintIcon,
+  RedoIcon,
+  RefreshIcon,
+  RemoveIcon,
+  ReplyAllIcon,
+  ReplyIcon,
+  SaveIcon,
+  SearchIcon,
+  SendIcon,
+  SettingsIcon,
+  ShareIcon,
+  SortIcon,
+  SpamIcon,
+  UndoIcon,
+  UploadIcon,
+  UserIcon,
+  UsersIcon,
+  WarningIcon,
+} from "@toutpt/lumen-icons/react";
 
-// Load every icon from @toutpt/lumen-icons as raw SVG markup so the gallery
-// always stays in sync with the package — new icons appear automatically.
-const iconModules = import.meta.glob("../../../../icons/*.svg", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-}) as Record<string, string>;
-
-const ICONS: { name: string; svg: string }[] = Object.entries(iconModules)
-  .map(([path, svg]) => ({ name: path.split("/").pop()!.replace(/\.svg$/, ""), svg }))
-  .sort((a, b) => a.name.localeCompare(b.name));
+const ICONS: { name: string; Component: ComponentType }[] = [
+  { name: "add", Component: AddIcon },
+  { name: "archive", Component: ArchiveIcon },
+  { name: "arrow-left", Component: ArrowLeftIcon },
+  { name: "attachment", Component: AttachmentIcon },
+  { name: "calendar", Component: CalendarIcon },
+  { name: "cancel", Component: CancelIcon },
+  { name: "check", Component: CheckIcon },
+  { name: "chevron-down", Component: ChevronDownIcon },
+  { name: "chevron-right", Component: ChevronRightIcon },
+  { name: "clock", Component: ClockIcon },
+  { name: "close", Component: CloseIcon },
+  { name: "copy", Component: CopyIcon },
+  { name: "delete", Component: DeleteIcon },
+  { name: "download", Component: DownloadIcon },
+  { name: "draft", Component: DraftIcon },
+  { name: "edit", Component: EditIcon },
+  { name: "external-link", Component: ExternalLinkIcon },
+  { name: "favorite", Component: FavoriteIcon },
+  { name: "favorited", Component: FavoritedIcon },
+  { name: "file", Component: FileIcon },
+  { name: "filter", Component: FilterIcon },
+  { name: "folder", Component: FolderIcon },
+  { name: "forward", Component: ForwardIcon },
+  { name: "help", Component: HelpIcon },
+  { name: "home", Component: HomeIcon },
+  { name: "image", Component: ImageIcon },
+  { name: "inbox", Component: InboxIcon },
+  { name: "info", Component: InfoIcon },
+  { name: "label", Component: LabelIcon },
+  { name: "loading", Component: LoadingIcon },
+  { name: "lock", Component: LockIcon },
+  { name: "mail-open", Component: MailOpenIcon },
+  { name: "mail", Component: MailIcon },
+  { name: "menu", Component: MenuIcon },
+  { name: "more", Component: MoreIcon },
+  { name: "next", Component: NextIcon },
+  { name: "notification", Component: NotificationIcon },
+  { name: "previous", Component: PreviousIcon },
+  { name: "print", Component: PrintIcon },
+  { name: "redo", Component: RedoIcon },
+  { name: "refresh", Component: RefreshIcon },
+  { name: "remove", Component: RemoveIcon },
+  { name: "reply-all", Component: ReplyAllIcon },
+  { name: "reply", Component: ReplyIcon },
+  { name: "save", Component: SaveIcon },
+  { name: "search", Component: SearchIcon },
+  { name: "send", Component: SendIcon },
+  { name: "settings", Component: SettingsIcon },
+  { name: "share", Component: ShareIcon },
+  { name: "sort", Component: SortIcon },
+  { name: "spam", Component: SpamIcon },
+  { name: "undo", Component: UndoIcon },
+  { name: "upload", Component: UploadIcon },
+  { name: "user", Component: UserIcon },
+  { name: "users", Component: UsersIcon },
+  { name: "warning", Component: WarningIcon },
+];
 
 const SIZES = [16, 20, 24, 32, 48] as const;
 
@@ -34,7 +143,7 @@ function IconGallery({ size, query }: { size: number; query: string }) {
 
   return (
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))", gap: "0.75rem" }}>
-      {/* Icon sources ship fixed 24×24 attributes; scale them to the card size. */}
+      {/* Icon components ship fixed 24×24 attributes; scale them to the card size. */}
       <style>{`.lumen-icon-gallery-icon svg { inline-size: 100%; block-size: 100%; }`}</style>
       {filtered.map((icon) => (
         <div
@@ -55,8 +164,9 @@ function IconGallery({ size, query }: { size: number; query: string }) {
             aria-hidden="true"
             className="lumen-icon-gallery-icon"
             style={{ inlineSize: size, blockSize: size, display: "inline-flex" }}
-            dangerouslySetInnerHTML={{ __html: icon.svg }}
-          />
+          >
+            <icon.Component />
+          </span>
           <code
             style={{
               fontSize: "0.75rem",

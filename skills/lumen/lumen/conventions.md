@@ -42,4 +42,8 @@ commit SHA with an inline comment naming the upstream version or tag.
 Package layout: implementations live under `implementations/`, one folder
 per package (`lumen-react`, `lumen-css-modules`, `lumen-layout`,
 `lumen-table`, `lumen-web-themes`); shared packages are `icons/` and
-`tools/lumen-cli/`.
+`tools/lumen-cli/`. `icons/` also ships a `/react` subpath export
+(`@toutpt/lumen-icons/react`) with every SVG as a typed React component;
+the component sources in `icons/src/react/` are generated from the SVG
+files by `icons/scripts/generate-react.mjs` (part of the package build) —
+add new SVGs and rebuild, never edit the generated files by hand.
