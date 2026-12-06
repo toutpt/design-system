@@ -5,4 +5,5 @@ export type {
   AccordionHeadingLevel,
   AccordionType,
   AccordionValue,
+  AccordionVariant,
 } from "./Accordion";

@@ -19,6 +19,30 @@ rotating chevron indicator, arrow/Home/End header navigation, and the
 - A standalone single show/hide section (no group) is served by
   `AccordionPanel`, not by a separate Collapsible component.
 
+## Layout variants
+
+- `variant` (default `"default"`) selects the layout strategy. The variant is
+  orthogonal to `type`: both expansion modes work with either variant.
+- `variant="default"` sizes sections by their content; the accordion grows
+  with the open panels and the page scrolls.
+- `variant="contained"` is for accordions living inside a **bounded
+  container** (fixed height or a flex-limited parent). The containment
+  contract:
+  - The accordion root fills the bounded parent and never scrolls itself.
+  - Every section header stays visible without scrolling, no matter how tall
+    the open panels' content is.
+  - Collapsed sections keep their natural header height (`flex: 0 0 auto`).
+  - Open sections share the leftover vertical space equally
+    (`flex: 1 1 0; min-block-size: 0`).
+  - Only the open panels' content region (the `role="region"` element)
+    scrolls (`overflow-y: auto`); collapsed panels stay hidden as usual.
+- The contained rules in `accordion.module.css` use direct-child selectors
+  only (`.Contained > .Item`, …), so a nested default Accordion inside an
+  open contained panel keeps the default layout.
+- With an unbounded (auto-height) parent, `block-size: 100%` resolves to auto
+  and the contained variant degrades gracefully to the content-sized layout.
+
+
 ## YAML keys
 
 - `accordion-header` (+ `hover`, `focus`, `disabled`)
@@ -48,6 +72,9 @@ rotating chevron indicator, arrow/Home/End header navigation, and the
   The chevron shape remains as a non-color cue.
 - Support reduced motion: animate expansion/collapse only when not reduced.
 - Do not rely on color alone to indicate expanded/collapsed state.
+- `variant="contained"` composes the `Accordion` and `Contained` classes on
+  the root element; no extra wrapper element is rendered (see "Layout
+  variants" above).
 
 ## Evidence
 

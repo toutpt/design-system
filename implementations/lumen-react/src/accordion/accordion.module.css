@@ -99,6 +99,42 @@
     var(--lumen-line-height-body-md) var(--lumen-font-family-body-md);
 }
 
+/* Contained variant: the accordion lives inside a bounded container (fixed
+   height or a flex-limited parent). The root fills it and never scrolls
+   itself, so every section header stays visible without scrolling.
+   Direct-child selectors only (like the panel rule above): a nested default
+   Accordion inside an open contained panel must not inherit the contained
+   layout. */
+.Contained {
+  block-size: 100%;
+  min-block-size: 0;
+}
+
+/* Collapsed sections keep their natural header height. */
+.Contained > .Item {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+  flex: 0 0 auto;
+}
+
+/* Open sections share the leftover vertical space equally. */
+.Contained > .Item[data-open="true"] {
+  flex: 1 1 0;
+  overflow: hidden;
+}
+
+/* Only the open panel's content region (role="region") scrolls. As a block
+   scroll container its content defines the height, so the scroll happens on
+   the panel element itself, below the always-visible heading. Collapsed
+   panels keep the grid 0fr/visibility hiding above. */
+.Contained > .Item[data-open="true"] > .Panel {
+  display: block;
+  flex: 1 1 auto;
+  min-block-size: 0;
+  overflow-y: auto;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .Panel {
     transition: none;

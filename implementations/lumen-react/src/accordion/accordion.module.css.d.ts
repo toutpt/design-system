@@ -1,5 +1,6 @@
 type Css = {
   Accordion: string;
+  Contained: string;
   Item: string;
   Heading: string;
   Header: string;

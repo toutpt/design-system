@@ -29,6 +29,11 @@ Excluded (typed `never`): `className`, `style`.
 - Type: `AccordionHeadingLevel` (optional)
 - Heading level (`h1`–`h6`) rendered around each section header so the accordion fits the document outline. Defaults to `3`.
 
+# variant
+
+- Type: `AccordionVariant` (optional)
+- Layout variant. `"default"` (default) sizes sections by their content. `"contained"` is for accordions inside a bounded container (fixed height or a flex-limited parent): the root fills that container and never scrolls itself, every section header stays visible without scrolling, collapsed sections keep their natural header height, open sections share the leftover vertical space equally, and only the open panels' content region (`role="region"`) scrolls. With an unbounded (auto-height) parent the variant degrades gracefully to the default layout. Orthogonal to `type`: both expansion modes work with it.
+
 # children
 
 - Type: `ReactNode` (optional)
@@ -63,3 +68,4 @@ Excluded (typed `never`): `className`, `style`.
 - `AccordionHeadingLevel` = `1 | 2 | 3 | 4 | 5 | 6`
 - `AccordionType` = `"single" | "multiple"`
 - `AccordionValue` = `string | string[] | null`
+- `AccordionVariant` = `"default" | "contained"`

@@ -24,6 +24,14 @@ export type AccordionType = "single" | "multiple";
 /** Open-section value: a single section value, a list of open sections, or none. */
 export type AccordionValue = string | string[] | null;
 
+/**
+ * Layout variant: `"default"` sizes sections by their content;
+ * `"contained"` is for accordions inside a bounded container (fixed height
+ * or a flex-limited parent) and keeps every section header visible without
+ * scrolling.
+ */
+export type AccordionVariant = "default" | "contained";
+
 type HeaderDirection = "next" | "previous" | "first" | "last";
 
 interface AccordionContextValue {
@@ -68,6 +76,18 @@ export interface AccordionProps {
    * accordion fits the document outline. Defaults to `3`.
    */
   headingLevel?: AccordionHeadingLevel;
+  /**
+   * Layout variant. `"default"` (default) sizes sections by their content.
+   * `"contained"` is for accordions inside a bounded container (fixed height
+   * or a flex-limited parent): the root fills that container and never
+   * scrolls itself, collapsed sections keep their natural header height,
+   * open sections share the leftover vertical space equally, and only the
+   * open panels' content region scrolls — so every section header stays
+   * visible no matter how tall the open panels' content is. With an
+   * unbounded (auto-height) parent the variant degrades gracefully to the
+   * default content-sized layout.
+   */
+  variant?: AccordionVariant;
   /** The `AccordionItem` sections of this accordion. */
   children?: ReactNode;
   /** Components are not customizable: no className/style may be passed (see root AGENTS.md). */
@@ -116,6 +136,10 @@ export interface AccordionItemProps {
  * <Accordion type="multiple" defaultValue={["details", "shipping"]}>
  *   …
  * </Accordion>
+ *
+ * <Accordion variant="contained" type="multiple" defaultValue={["details"]}>
+ *   …
+ * </Accordion>
  * ```
  */
 export function Accordion({
@@ -124,6 +148,7 @@ export function Accordion({
   defaultValue,
   onValueChange,
   headingLevel = 3,
+  variant = "default",
   children,
 }: AccordionProps) {
   const isControlled = value !== undefined;
@@ -198,9 +223,14 @@ export function Accordion({
     focusHeader,
   };
 
+  const rootClassName =
+    variant === "contained"
+      ? `${styles.Accordion} ${styles.Contained}`
+      : styles.Accordion;
+
   return (
     <AccordionContext.Provider value={contextValue}>
-      <div className={styles.Accordion}>{children}</div>
+      <div className={rootClassName}>{children}</div>
     </AccordionContext.Provider>
   );
 }

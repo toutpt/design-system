@@ -26,6 +26,9 @@ jobs:
       - name: Build
         run: pnpm build
 
+      - name: Test lumen-react
+        run: pnpm --filter @toutpt/lumen-react run test
+
       - name: Check pack output
         run: |
           pnpm --filter @toutpt/lumen-web-themes run test:pack
