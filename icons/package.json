@@ -11,10 +11,29 @@
   "license": "MIT",
   "files": [
     "*.svg",
+    "*.d.ts",
     "README.md"
   ],
+  "scripts": {
+    "test": "tsc --noEmit -p test/tsconfig.bundler.json && tsc --noEmit -p test/tsconfig.node16.json"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "typescript": "^7.0.2"
+  },
   "exports": {
-    "./*.svg": "./*.svg",
+    "./*.svg?react": {
+      "types": "./svg-react.d.ts",
+      "default": "./*.svg"
+    },
+    "./*.svg?url": {
+      "types": "./svg-url.d.ts",
+      "default": "./*.svg"
+    },
+    "./*.svg": {
+      "types": "./svg.d.ts",
+      "default": "./*.svg"
+    },
     "./README.md": "./README.md"
   }
 }
