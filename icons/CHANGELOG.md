@@ -1,5 +1,17 @@
 # @toutpt/lumen-icons
 
+## 0.4.0
+
+### Minor Changes
+
+- a03f265: Add 44 app and agent icons as SVGs and React components, and refine 11 existing glyphs including remove, share and settings.
+- 7827e61: Add TypeScript definitions for Vite and React usage (svg URL, ?url, ?react imports) and document them in the README.
+- 03111a6: feat(icons): add a `/react` subpath export shipping every icon as a typed React component (e.g. `AddIcon`, `ChevronDownIcon`). Components are generated from the SVG sources by `scripts/generate-react.mjs` and compiled to `lib/` with `tsc`; `react` (>= 18) is a peer dependency. They render the authored 24×24 `currentColor` markup, default to `aria-hidden="true"`, and reject `className`/`style` per the lumen customization rules.
+
+### Patch Changes
+
+- 8c38593: Validate brand permissions before packaging SVGs and React exports. Keep unapproved marks out of the package and document the generic AiIcon fallback.
+
 ## 0.3.0
 
 ### Minor Changes

@@ -1,5 +1,11 @@
 # @toutpt/lumen-web-themes
 
+## 0.8.0
+
+### Minor Changes
+
+- dea1448: Refine light and dark palettes, add semantic surfaces, typography, content spacing, density and reduced-motion tokens, and distinguish field boundaries from decorative dividers.
+
 ## 0.7.0
 
 ### Minor Changes

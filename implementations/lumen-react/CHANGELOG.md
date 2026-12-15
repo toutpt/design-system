@@ -1,5 +1,23 @@
 # @toutpt/lumen-react
 
+## 2.7.0
+
+### Minor Changes
+
+- 76e68cc: feat(accordion): add `variant` prop (`"default" | "contained"`, default `"default"`). The `contained` variant fills a bounded parent container, keeps every section header visible without scrolling, shares the leftover vertical space equally between open sections, and scrolls only the open panels' content region — for side panels with long grouped lists.
+- 82fbc8f: feat(dialog): add `size` prop (`"sm" | "md" | "lg"`, default `"md"`) mapping to the `container.modal-*` width tokens, with the dialog capped at the viewport minus the page margin so it stays responsive on narrow screens.
+
+### Patch Changes
+
+- dea1448: Refine Switch with balanced thumb spacing, filled tracks, mirrored RTL movement, and reduced-motion support.
+- dea1448: Refine light and dark palettes, add semantic surfaces, typography, content spacing, density and reduced-motion tokens, and distinguish field boundaries from decorative dividers.
+- dea1448: Keep checkbox check marks and mixed-state dashes within the 20px input without shrinking the hit target.
+- Updated dependencies [a03f265]
+- Updated dependencies [7827e61]
+- Updated dependencies [8c38593]
+- Updated dependencies [03111a6]
+  - @toutpt/lumen-icons@0.4.0
+
 ## 2.6.0
 
 ### Minor Changes
