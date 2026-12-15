@@ -17,16 +17,18 @@ label on the trailing edge).
   an `aria-label` provides the accessible name (aria-label-only is valid). The
   checked state is exposed through the native checked state and the switch
   role.
-- The track and thumb are distinct shapes: the checked state slides the thumb
-  and fills the track, recognizable by position without color. The interactive
-  hit target is at least `spacing.target` in both dimensions; the thumb is
-  20px.
-- Unchecked track uses `outline-strong` on `surface-container`. Checked track
-  uses `primary`; checked thumb uses `on-primary`.
+- The 44×26px track holds a 20px thumb with a 3px inset on every adjacent
+  edge. Off sits at inline start, on at inline end, mirrored in RTL. The
+  interactive hit target is at least `spacing.target` in both dimensions.
+- Off uses an `outline-control` fill and `surface-container` thumb. On uses
+  `primary` and `on-primary`. Use `shadow.raised` on the enabled thumb and
+  `borders.focus-ring` for keyboard focus.
+- Slide the thumb with `motion.normal` and change fills with `motion.fast`,
+  both using `motion.ease-standard`. Switch instantly with reduced motion.
 - Space toggles the focused switch. Do not add a separate submit action for a
   setting that takes effect immediately.
-- Disabled switches expose the disabled state, use disabled tokens, and cannot
-  toggle.
+- Disabled switches cannot toggle. Both use `disabled-surface` with a flat
+  `disabled-on-surface` thumb and outline. Position still conveys state.
 
 ## Evidence
 

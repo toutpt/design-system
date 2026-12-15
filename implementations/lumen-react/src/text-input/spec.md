@@ -17,6 +17,7 @@ control, helper/error text below, focus ring, disabled treatment).
   programmatically associated visible label. The label may be omitted when an
   `aria-label` provides the accessible name (aria-label-only is valid); a
   placeholder is never the only label.
+- The resting `borders.control` boundary contrasts at least 3:1 with the field and canvas.
 - Field text uses `input-lg` (label-sized, body weight/leading) so single-line
   controls land exactly on `spacing.target` and align with buttons; controls
   are at least `spacing.target` high.

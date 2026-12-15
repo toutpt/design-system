@@ -17,9 +17,16 @@ function useTokenValue(name: string): string {
     const observer = new MutationObserver(read);
     observer.observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ["data-lumen-theme"],
+      attributeFilter: ["data-lumen-theme", "data-lumen-density"],
     });
-    return () => observer.disconnect();
+    const media = name.startsWith("--lumen-motion-")
+      ? window.matchMedia("(prefers-reduced-motion: reduce)")
+      : name.startsWith("--lumen-space-") && window.matchMedia("(pointer: coarse)");
+    if (media) media.addEventListener("change", read);
+    return () => {
+      observer.disconnect();
+      if (media) media.removeEventListener("change", read);
+    };
   }, [name]);
   return value;
 }
@@ -137,6 +144,8 @@ const colorGroups: { title: string; tokens: string[] }[] = [
       "on-primary",
       "primary-hover",
       "primary-pressed",
+      "primary-container",
+      "on-primary-container",
       "secondary",
       "on-secondary",
     ],
@@ -145,14 +154,20 @@ const colorGroups: { title: string; tokens: string[] }[] = [
     title: "Surfaces & text",
     tokens: [
       "surface",
+      "surface-subtle",
       "surface-container",
+      "surface-raised",
+      "surface-hover",
+      "surface-pressed",
+      "surface-selected",
       "on-surface",
       "on-surface-variant",
+      "on-surface-muted",
       "inverse-surface",
       "inverse-on-surface",
     ],
   },
-  { title: "Outlines", tokens: ["outline", "outline-strong"] },
+  { title: "Outlines & dividers", tokens: ["outline", "outline-strong", "outline-control", "divider"] },
   {
     title: "Feedback",
     tokens: [
@@ -164,6 +179,8 @@ const colorGroups: { title: string; tokens: string[] }[] = [
       "on-success",
       "warning",
       "on-warning",
+      "info",
+      "on-info",
     ],
   },
   {
@@ -174,6 +191,8 @@ const colorGroups: { title: string; tokens: string[] }[] = [
 
 const pairings = [
   { fill: "primary", fg: "on-primary" },
+  { fill: "primary-container", fg: "on-primary-container" },
+  { fill: "info", fg: "on-info" },
   { fill: "secondary", fg: "on-secondary" },
   { fill: "error", fg: "on-error" },
   { fill: "error-container", fg: "on-error-container" },
@@ -217,7 +236,7 @@ export const Colors: Story = {
           "",
           "**Pairing rule:** every `on-*` token is the foreground for its own fill — `on-primary` goes on `primary`, never on `surface`. The second grid shows the valid pairs in context: each tile is filled with the fill token and its text uses the matching `on-*` token.",
           "",
-          "`surface` is the app canvas, `surface-container` is raised content on top of it. `scrim` dims everything behind a modal; `disabled-*` are the only allowed colors for disabled content; `inverse-*` is for high-emphasis content on dark fills.",
+          "`surface` is the app canvas, `surface-container` groups content and `surface-raised` marks elevated surfaces. `scrim` dims everything behind a modal; `disabled-*` are the only allowed colors for disabled content; `inverse-*` is for high-emphasis content on dark fills.",
         ].join("\n"),
       },
     },
@@ -294,17 +313,20 @@ const typeRoles = [
   "body-lg",
   "body-md",
   "body-sm",
+  "body-prose",
   "label-lg",
   "label-md",
+  "label-navigation",
   "input-lg",
   "input-md",
   "caption",
   "code",
+  "code-inline",
 ];
 
 function TypeRow({ role }: { role: string }) {
   const sample =
-    role === "code" ? '<Button variant="primary">Save</Button>' : "The quick brown fox jumps over the lazy dog";
+    role.startsWith("code") ? '<Button variant="primary">Save</Button>' : "The quick brown fox jumps over the lazy dog";
   return (
     <div
       style={{
@@ -437,7 +459,7 @@ export const Spacing: Story = {
         story: [
           "Spacing tokens are `var(--lumen-space-<name>)` on a base-unit rhythm (`xs`…`3xl`), plus semantic keys: `gutter` (grid gutters), `margin` (page margins), `focus-offset` (gap between an element and its focus ring), `target` (minimum touch target, 44px on coarse pointers), `grid-columns` (unitless `12`) and `content-max` (`1200px` max content width).",
           "",
-          "**Pointer-adaptive on web:** the same `--lumen-space-*` names resolve to a compact 2-based rhythm on fine pointers and to the full touch rhythm under `@media (pointer: coarse)` — the bars below show the value for your current pointer. Never invent intermediate values like `13px`; compose tokens instead (`md` + `xs`, …).",
+          "**Density:** Set `data-lumen-density=\"comfortable\"` on the theme element to use touch spacing. `compact` or no attribute follows the pointer: compact on fine pointers, touch on coarse pointers. Coarse targets always stay 44px.",
         ].join("\n"),
       },
     },
@@ -446,9 +468,14 @@ export const Spacing: Story = {
     <div style={pageStyle}>
       <Section
         title="Rhythm"
-        note="Each bar is exactly the width of its token. The value chip shows the resolved width for the current pointer type."
+        note="Each bar shows the resolved width for the current pointer and density."
       >
         {spaceTokens.map((token) => (
+          <SpaceRow key={token} token={token} />
+        ))}
+      </Section>
+      <Section title="Content spacing" note="These widths stay fixed across pointer types and densities.">
+        {["content-field", "content-card", "content-workspace", "content-section", "content-turn"].map((token) => (
           <SpaceRow key={token} token={token} />
         ))}
       </Section>
@@ -499,6 +526,50 @@ export const Spacing: Story = {
       </Section>
     </div>
   ),
+};
+
+/* ---------------------------------- motion --------------------------------- */
+
+function MotionDemo() {
+  const [expanded, setExpanded] = useState(false);
+  return (
+    <div style={pageStyle}>
+      <Section
+        title="Durations & easing"
+        note="Fast, normal and slow take 100, 160 and 240ms. Reduced motion sets all durations to 0ms without changing the cubic Bézier curves."
+      >
+        <button type="button" onClick={() => setExpanded(!expanded)} style={{ minHeight: "var(--lumen-space-target)" }}>
+          {expanded ? "Shrink bars" : "Expand bars"}
+        </button>
+        {[
+          ["fast", "ease-standard"],
+          ["normal", "ease-enter"],
+          ["slow", "ease-exit"],
+        ].map(([duration, easing]) => (
+          <div key={duration} style={{ marginTop: "var(--lumen-space-lg)" }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--lumen-space-sm)" }}>
+              <TokenValue token={`--lumen-motion-${duration}`} />
+              <TokenValue token={`--lumen-motion-${easing}`} />
+            </div>
+            <div
+              style={{
+                marginTop: "var(--lumen-space-sm)",
+                height: "var(--lumen-space-lg)",
+                background: "var(--lumen-color-primary)",
+                transformOrigin: "left",
+                transform: expanded ? "scaleX(1)" : "scaleX(0.25)",
+                transition: `transform var(--lumen-motion-${duration}) var(--lumen-motion-${easing})`,
+              }}
+            />
+          </div>
+        ))}
+      </Section>
+    </div>
+  );
+}
+
+export const Motion: Story = {
+  render: () => <MotionDemo />,
 };
 
 /* -------------------------------- containers ------------------------------- */
@@ -633,16 +704,16 @@ export const Radius: Story = {
 
 /* --------------------------------- borders --------------------------------- */
 
-const borderTokens = ["outline", "outline-strong", "error", "focus-ring", "none"];
+const borderTokens = ["outline", "outline-strong", "control", "divider", "error", "focus-ring", "none"];
 
 export const Borders: Story = {
   parameters: {
     docs: {
       description: {
         story: [
-          "Border tokens are **composed** tokens (`color` + `width` + `style` in one) exposed as `var(--lumen-border-<name>)`: `outline`, `outline-strong`, `error`, `focus-ring`, `none`. Apply one token for a whole border — do not compose color/width/style at the call site.",
+          "Border tokens combine color, width and style in `var(--lumen-border-<name>)`. Use `control` for interactive boundaries and `divider` for separators.",
           "",
-          "The widths come from the scalar tokens `--lumen-outline-width` (1px) and `--lumen-focus-ring-width` (2px), and the colors reference `colors.outline*`, `colors.error` and `colors.focus-ring`, so one change re-themes every border. For a focus indicator use the `focus-ring` border as an `outline` offset by `--lumen-space-focus-offset` (see the last sample).",
+          "For a focus indicator use the `focus-ring` border as an `outline` offset by `--lumen-space-focus-offset` (see the last sample).",
         ].join("\n"),
       },
     },

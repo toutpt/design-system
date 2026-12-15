@@ -2,6 +2,8 @@ Props of the `Switch` component (`@toutpt/lumen-react`). Self-contained file; re
 
 This component is **not customizable**: `className` and `style` are typed `never` and must not be passed. Styling comes only from semantic theme tokens (see `theming.md` in this folder).
 
+The 20px thumb sits 3px inside the 44×26px track. It moves from inline start to inline end when checked, mirrors in RTL, and switches instantly with reduced motion. The label remains part of the hit target.
+
 Excluded (typed `never`): `className`, `style`.
 
 # label

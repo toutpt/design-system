@@ -16,9 +16,9 @@ presentational and non-interactive.
   omitted, the separator is unnamed.
 - Horizontal: `border: none`, `block-size: outline-width`,
   `inline-size: 100%`, `margin-block: spacing.sm`,
-  `background: colors.outline`.
+  `background: colors.divider`.
 - Vertical: `border: none`, `inline-size: outline-width`,
-  `block-size: 100%`, `background: colors.outline`.
+  `block-size: 100%`, `background: colors.divider`.
 - Non-interactive: not focusable, no hover/pressed state, no keyboard
   handling, not in the tab order. Never use color as the only state cue —
   a divider has no state.

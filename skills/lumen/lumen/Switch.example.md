@@ -3,6 +3,6 @@ Example usage of `Switch` (`@toutpt/lumen-react`). Self-contained file; maintain
 import { Switch } from "@toutpt/lumen-react";
 
 ```tsx
-<Switch label="Enable notifications">Label</Switch>
+<Switch label="Enable notifications" defaultChecked />
 <Switch aria-label="Enable notifications" />
 ```

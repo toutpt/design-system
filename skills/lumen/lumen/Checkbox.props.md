@@ -2,6 +2,8 @@ Props of the `Checkbox` component (`@toutpt/lumen-react`). Self-contained file; 
 
 This component is **not customizable**: `className` and `style` are typed `never` and must not be passed. Styling comes only from semantic theme tokens (see `theming.md` in this folder).
 
+The check mark and mixed-state dash fit the same 20px square as the input. The enclosing label provides the larger `spacing.target` hit area.
+
 Excluded (typed `never`): `className`, `style`.
 
 # label

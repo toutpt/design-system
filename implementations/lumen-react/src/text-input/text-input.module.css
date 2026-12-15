@@ -21,7 +21,7 @@
   box-sizing: border-box;
   min-block-size: var(--lumen-space-target);
   padding: var(--lumen-space-sm);
-  border: var(--lumen-border-outline);
+  border: var(--lumen-border-control, var(--lumen-border-outline-strong));
   border-radius: var(--lumen-radius-md);
   background-color: var(--lumen-color-surface-container);
   color: var(--lumen-color-on-surface);

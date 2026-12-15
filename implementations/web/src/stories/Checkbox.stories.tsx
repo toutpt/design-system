@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
+import { expect } from "storybook/test";
 import { Checkbox } from "@toutpt/lumen-react";
 
 const meta: Meta<typeof Checkbox> = {
@@ -41,6 +42,20 @@ export const AriaLabelOnly: Story = {
 };
 
 export const AllStates: Story = {
+  play: async ({ canvasElement }) => {
+    const inputs = canvasElement.querySelectorAll<HTMLInputElement>('input[type="checkbox"]');
+    await expect(inputs.length).toBeGreaterThan(0);
+    for (const input of inputs) {
+      const glyph = input.closest("label")?.querySelector("svg");
+      if (!glyph) throw new Error("Missing checkbox indicator");
+      const box = input.getBoundingClientRect();
+      const mark = glyph.getBoundingClientRect();
+      await expect([box.width, box.height]).toEqual([20, 20]);
+      await expect([mark.x, mark.y, mark.width, mark.height]).toEqual([
+        box.x, box.y, box.width, box.height,
+      ]);
+    }
+  },
   render: () => (
     <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
       <Checkbox label="Unchecked" />

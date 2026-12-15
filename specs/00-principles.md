@@ -4,6 +4,12 @@
 
 Ship one design **language** with many **skins**. An OEM (or a product line) supplies a theme kit. Applications keep the same layout rules, type roles, and component anatomy. Users can switch validation themes to see whether the product is actually themed.
 
+## Baseline and direction
+
+The original `outline` against `surface-container` gave field boundaries only 1.65:1 contrast in reference, 1.73:1 in dark and 1.49:1 in OEM warm. All fall short of the [3:1 requirement](02-accessibility.md#color-and-contrast) when the boundary identifies the field. Use `borders.control` for fields and reserve `borders.divider` for decorative separation.
+
+Aim for a **quiet, precise, content-first** interface. Group content with space and aligned type before adding borders or shadows. Keep it **responsive** by adapting controls without compressing reading space. Make interactions **trustworthy** with visible focus, immediate feedback and explicit selection and error cues.
+
 ## Goals
 
 1. **Specify once, implement many times** — web, native Windows, native Android first; other platforms follow the same tokens.

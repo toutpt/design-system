@@ -5,6 +5,7 @@ import "@toutpt/lumen-web-themes/themes.css";
 
 const themeItems = [
   { value: "reference", title: "Reference (system)" },
+  { value: "reference-light", title: "Reference (light)" },
   { value: "reference-dark", title: "Dark" },
   { value: "high-contrast", title: "High contrast" },
   { value: "oem-warm", title: "OEM warm" },
@@ -14,17 +15,23 @@ const preview: Preview = {
   decorators: [
     (Story, context) => {
       const theme: string = context.globals?.lumenTheme ?? "reference";
+      const density: string = context.globals?.lumenDensity ?? "compact";
       // Portal-rendered content (popovers, tooltips) mounts on document.body,
       // outside this wrapper, so the theme attribute must also live on <html>
       // for CSS variables to resolve inside portals.
       useEffect(() => {
-        const prev = document.documentElement.getAttribute("data-lumen-theme");
-        document.documentElement.setAttribute("data-lumen-theme", theme);
+        const root = document.documentElement;
+        const prevTheme = root.dataset.lumenTheme;
+        const prevDensity = root.dataset.lumenDensity;
+        root.dataset.lumenTheme = theme;
+        root.dataset.lumenDensity = density;
         return () => {
-          if (prev === null) document.documentElement.removeAttribute("data-lumen-theme");
-          else document.documentElement.setAttribute("data-lumen-theme", prev);
+          if (prevTheme === undefined) delete root.dataset.lumenTheme;
+          else root.dataset.lumenTheme = prevTheme;
+          if (prevDensity === undefined) delete root.dataset.lumenDensity;
+          else root.dataset.lumenDensity = prevDensity;
         };
-      }, [theme]);
+      }, [theme, density]);
       // Paint the canvas with the theme's own surface token so dark themes
       // get a dark background automatically.
       const canvasStyle = {
@@ -33,13 +40,24 @@ const preview: Preview = {
         color: "var(--lumen-color-on-surface)",
       } as const;
       return (
-        <div data-lumen-theme={theme} style={canvasStyle}>
+        <div data-lumen-theme={theme} data-lumen-density={density} style={canvasStyle}>
           <Story />
         </div>
       );
     },
   ],
   globalTypes: {
+    lumenDensity: {
+      title: "Density",
+      defaultValue: "compact",
+      toolbar: {
+        dynamicTitle: true,
+        items: [
+          { value: "compact", title: "Compact (pointer adaptive)" },
+          { value: "comfortable", title: "Comfortable" },
+        ],
+      },
+    },
     lumenTheme: {
       title: "Theme",
       defaultValue: "reference",

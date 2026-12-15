@@ -48,7 +48,7 @@
  *   [data-lumen-theme="<name>-dark"]                                 (forced dark,
  *     from <name>-dark.json — or dark.json for the reference theme "lumen")
  *   @media (prefers-color-scheme: dark) { [data-lumen-theme="<name>"] { colors } }
- *   @media (pointer: coarse) { [data-lumen-theme^="<name>"] { spacing rhythm } }
+ *   Comfortable density and coarse pointers restore the touch rhythm.
  *
  * Spacing is pointer-adaptive: token `spacing.*` values are the coarse (touch)
  * rhythm emitted under @media (pointer: coarse); the base block uses the compact
@@ -188,6 +188,17 @@ function varsForTheme(tokens) {
       }
     } else if (g === 'colors' && value === undefined) {
       for (const [k, v] of entries(node)) groups.color.push([`--lumen-color-${k}`, fmt(v)]);
+    } else if (g === 'motion') {
+      for (const [k, v] of entries(node)) {
+        if (Array.isArray(v)) {
+          if (v.length !== 4 || !v.every(Number.isFinite) || [v[0], v[2]].some(x => x < 0 || x > 1)) {
+            throw new Error(`Invalid cubic Bezier curve: motion.${k}`);
+          }
+          groups.other.push([`--lumen-motion-${k}`, `cubic-bezier(${v.join(', ')})`]);
+        } else {
+          groups.other.push([`--lumen-motion-${k}`, fmt(v)]);
+        }
+      }
     } else if (g === 'elevation') {
       // handled separately for _base.css
     } else if (g === 'borders' && value === undefined) {
@@ -262,30 +273,6 @@ const FINE_SPACING = {
   xs: '2px', sm: '4px', md: '8px', lg: '16px', xl: '24px',
   '2xl': '32px', '3xl': '48px', gutter: '8px', margin: '8px', target: '32px',
 };
-// Keys whose values are identical in both rhythms stay in the base block only.
-const COARSE_ONLY_EXCLUDED = new Set(['focus-offset', 'grid-columns', 'content-max']);
-
-function spacingEntries(tokens) {
-  const s = tokens.spacing ?? tokens['spacing'] ?? {};
-  return entries(s);
-}
-
-function baseSpacingVars(tokens) {
-  const fine = entries(tokens.spacingFine ?? tokens['spacing-fine'] ?? {});
-  const fineMap = new Map(fine);
-  const out = [];
-  for (const [k, v] of spacingEntries(tokens)) {
-    if (k in FINE_SPACING) out.push([`--lumen-space-${k}`, fineMap.get(k) ?? FINE_SPACING[k]]);
-    else out.push([`--lumen-space-${k}`, v]);
-  }
-  return out;
-}
-
-function coarseSpacingVars(tokens) {
-  return spacingEntries(tokens)
-    .filter(([k]) => !COARSE_ONLY_EXCLUDED.has(k))
-    .map(([k, v]) => [`--lumen-space-${k}`, v]);
-}
 
 // ---------------------------------------------------------------------------
 // @fontsource imports derived from the typography roles
@@ -339,9 +326,33 @@ function renderBlock(selectors, scheme, vars, comment) {
   return lines.join('\n');
 }
 
+function themeBlocks(selectors, scheme, tokens) {
+  const fine = new Map(entries(tokens.spacingFine ?? tokens['spacing-fine']));
+  const touch = [];
+  const compact = varsForTheme(tokens).map(([name, value]) => {
+    if (!name.startsWith('--lumen-space-')) return [name, value];
+    const key = name.slice('--lumen-space-'.length);
+    if (!Object.hasOwn(FINE_SPACING, key)) return [name, value];
+    touch.push([name, value]);
+    return [name, fine.get(key) ?? FINE_SPACING[key]];
+  });
+  const blocks = [renderBlock(selectors, scheme, compact)];
+  if (touch.length) {
+    blocks.push(renderBlock(selectors.map(s => `${s}[data-lumen-density="comfortable"]`), null, touch));
+    blocks.push(`@media (pointer: coarse) {\n${renderBlock(selectors, null, touch)}\n}`);
+  }
+  const reduced = Object.entries(tokens.motion ?? {})
+    .filter(([, token]) => token.$type === 'duration')
+    .map(([key]) => [`--lumen-motion-${kebab(key)}`, '0ms']);
+  if (reduced.length) {
+    blocks.push(`@media (prefers-reduced-motion: reduce) {\n${renderBlock(selectors, null, reduced)}\n}`);
+  }
+  return blocks.join('\n\n');
+}
+
 function themeCss(name, tokens, darkTokens) {
-  const isDark = name.endsWith('-dark');
-  const lightSelectors = isDark
+  const isDark = name === 'dark' || name.endsWith('-dark');
+  const lightSelectors = name.endsWith('-dark')
     ? [`[data-lumen-theme="${name}"]`]
     : [`[data-lumen-theme="${name}"]`, `[data-lumen-theme="${name}-light"]`];
 
@@ -374,19 +385,12 @@ function themeCss(name, tokens, darkTokens) {
 
   const parts = [header];
 
-  // Base (light) block: full token table, but spacing keys use the compact
-  // fine-pointer rhythm (token spacing values are the coarse rhythm and are
-  // emitted under @media (pointer: coarse) below).
-  const fineSpacing = new Map(baseSpacingVars(tokens));
-  const ordered = varsForTheme(tokens).map(([v, val]) =>
-    v.startsWith('--lumen-space-') ? [v, fineSpacing.get(v) ?? val] : [v, val]
-  );
-  parts.push(renderBlock(lightSelectors, isDark ? 'dark' : 'light', ordered));
+  parts.push(themeBlocks(lightSelectors, isDark ? 'dark' : 'light', tokens));
 
   // Forced dark block + prefers-color-scheme override, when a dark companion exists.
   if (darkTokens) {
     parts.push('');
-    parts.push(renderBlock([`[data-lumen-theme="${name}-dark"]`], 'dark', varsForTheme(darkTokens)));
+    parts.push(themeBlocks([`[data-lumen-theme="${name}-dark"]`], 'dark', darkTokens));
     parts.push('');
     parts.push([
       '@media (prefers-color-scheme: dark) {',
@@ -394,16 +398,6 @@ function themeCss(name, tokens, darkTokens) {
       '}',
     ].join('\n'));
   }
-
-  // Pointer-adaptive spacing: token spacing values are the coarse (touch) rhythm.
-  parts.push('');
-  parts.push([
-    '@media (pointer: coarse) {',
-    ...renderBlock([`[data-lumen-theme^="${name}"]`], null, coarseSpacingVars(tokens))
-      .split('\n')
-      .map((l) => (l ? INDENT + l : l)),
-    '}',
-  ].join('\n'));
 
   return parts.join('\n') + '\n';
 }
@@ -436,8 +430,8 @@ function rootCss(themeNames) {
     ' * each theme file is autonomous (bundles its dark mode and its font faces).',
     ' *',
     ' * Apply a theme by setting data-lumen-theme on the document (or any subtree):',
-    ' *   <html data-lumen-theme="lumen">          -> follows the system color scheme',
-    ' *   <html data-lumen-theme="lumen-dark">     -> forced dark',
+    ` *   <html data-lumen-theme="${referenceName}">          -> default theme`,
+    ` *   <html data-lumen-theme="${referenceName}-dark">     -> forced dark (if available)`,
     ' * Components use var(--*) only.',
     ' */',
     '',

@@ -1,6 +1,6 @@
 .Hr {
   border: none;
-  border-top: var(--lumen-border-outline);
+  border-top: var(--lumen-border-divider, var(--lumen-border-outline));
   margin-block: var(--lumen-space-sm);
   inline-size: 100%;
 }

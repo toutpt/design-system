@@ -14,10 +14,13 @@ Roles are defined in the `typography` group of `tokens/*.json`. Implementations 
 | `body-lg` | 18px | 400 | Long-form lead |
 | `body-md` | 16px | 400 | Default UI copy |
 | `body-sm` | 14px | 400 | Secondary copy, dense tables |
+| `body-prose` | 16px | 400 | Long-form reading and conversation, line height 1.65 |
 | `label-lg` | 14px | 600 | Buttons, tabs, field labels |
 | `label-md` | 12px | 600 | Chips, badges |
+| `label-navigation` | 14px | 500 | Navigation items, line height 1.5 |
 | `caption` | 12px | 400 | Meta, timestamps |
-| `code` | 14px | 400 | Code blocks, inline code, terminal output |
+| `code` | 14px | 400 | Code blocks and terminal output |
+| `code-inline` | 14px | 400 | Monospace fragments in prose, line height 1.5 |
 
 Minimum readable UI copy is `body-sm` (14px). Helper text may use `caption` if contrast is AA.
 
@@ -33,7 +36,7 @@ License OEM fonts in the implementation repo, not in this spec repo, unless the 
 
 ## Metrics
 
-- Unitless `lineHeight` in YAML is a multiplier of `fontSize`.
+- Unitless `lineHeight` multiplies `fontSize`. `code-inline` shares the `code` family and monospace fallback.
 - Truncation: one-line titles may ellipsize; body copy wraps. Never truncate error text.
 - Tabular numbers for data: enable via `fontFeature` when introduced; until then, use the platform tabular-nums flag without changing roles.
 

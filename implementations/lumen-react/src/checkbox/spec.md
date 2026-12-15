@@ -15,7 +15,8 @@ label on the trailing edge).
 - Prefer a native `<input type="checkbox">` associated with a clickable
   `body-md` label. The visible label may be omitted when an `aria-label`
   provides the accessible name (aria-label-only is valid).
-- The visual glyph is 20px; the interactive hit target is at least
+- The check mark and mixed-state dash share the 20px square input bounds;
+  the interactive hit target is at least
   `spacing.target` in both dimensions.
 - Unchecked uses `outline-strong` on `surface-container`. Checked uses
   `primary` with an on-primary check mark. A visible check shape is required;

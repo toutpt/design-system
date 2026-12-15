@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
+import { expect } from "storybook/test";
 import { IconButton } from "@toutpt/lumen-react";
 
 const meta: Meta<typeof IconButton> = {
@@ -55,12 +56,15 @@ export const Disabled: Story = {
 };
 
 export const AllVariants: Story = {
+  play: async ({ canvasElement }) => {
+    await expect(canvasElement.querySelectorAll("button svg")).toHaveLength(4);
+  },
   render: () => (
     <div style={{ display: "flex", gap: "0.75rem", alignItems: "center" }}>
-      <IconButton variant="primary" aria-label="Delete"><TrashIcon /></IconButton>
-      <IconButton variant="secondary" aria-label="Edit"><EditIcon /></IconButton>
-      <IconButton variant="quiet" aria-label="Favorite"><StarIcon /></IconButton>
-      <IconButton variant="primary" aria-label="Delete" disabled><TrashIcon /></IconButton>
+      <IconButton variant="primary" aria-label="Delete">{TrashIcon}</IconButton>
+      <IconButton variant="secondary" aria-label="Edit">{EditIcon}</IconButton>
+      <IconButton variant="quiet" aria-label="Favorite">{StarIcon}</IconButton>
+      <IconButton variant="primary" aria-label="Delete" disabled>{TrashIcon}</IconButton>
     </div>
   ),
 };

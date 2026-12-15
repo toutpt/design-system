@@ -111,6 +111,54 @@
     "inverse-on-surface": {
       "$value": "#F7F3EC",
       "$type": "color"
+    },
+    "surface-subtle": {
+      "$value": "#F1EAE0",
+      "$type": "color"
+    },
+    "surface-raised": {
+      "$value": "#FFFDFB",
+      "$type": "color"
+    },
+    "surface-hover": {
+      "$value": "#F2EBE2",
+      "$type": "color"
+    },
+    "surface-pressed": {
+      "$value": "#E9DFD1",
+      "$type": "color"
+    },
+    "surface-selected": {
+      "$value": "#F9E1D8",
+      "$type": "color"
+    },
+    "on-surface-muted": {
+      "$value": "#675D51",
+      "$type": "color"
+    },
+    "divider": {
+      "$value": "#E5DCCE",
+      "$type": "color"
+    },
+    "outline-control": {
+      "$value": "#81715F",
+      "$type": "color"
+    },
+    "primary-container": {
+      "$value": "#F9E1D8",
+      "$type": "color"
+    },
+    "on-primary-container": {
+      "$value": "#722016",
+      "$type": "color"
+    },
+    "info": {
+      "$value": "#365C70",
+      "$type": "color"
+    },
+    "on-info": {
+      "$value": "#FFFFFF",
+      "$type": "color"
     }
   },
   "typography": {
@@ -349,6 +397,64 @@
         "$value": 0,
         "$type": "dimension"
       }
+    },
+    "body-prose": {
+      "fontFamily": {
+        "$value": "Source Sans 3, 'Segoe UI', sans-serif",
+        "$type": "fontFamily"
+      },
+      "fontSize": {
+        "$value": "16px",
+        "$type": "dimension"
+      },
+      "fontWeight": {
+        "$value": 400,
+        "$type": "fontWeight"
+      },
+      "lineHeight": {
+        "$value": 1.65,
+        "$type": "number"
+      }
+    },
+    "label-navigation": {
+      "fontFamily": {
+        "$value": "Source Sans 3, 'Segoe UI', sans-serif",
+        "$type": "fontFamily"
+      },
+      "fontSize": {
+        "$value": "14px",
+        "$type": "dimension"
+      },
+      "fontWeight": {
+        "$value": 500,
+        "$type": "fontWeight"
+      },
+      "lineHeight": {
+        "$value": 1.5,
+        "$type": "number"
+      }
+    },
+    "code-inline": {
+      "fontFamily": {
+        "$value": "Source Code Pro, 'JetBrains Mono', monospace",
+        "$type": "fontFamily"
+      },
+      "fontSize": {
+        "$value": "14px",
+        "$type": "dimension"
+      },
+      "fontWeight": {
+        "$value": 400,
+        "$type": "fontWeight"
+      },
+      "lineHeight": {
+        "$value": 1.5,
+        "$type": "number"
+      },
+      "letterSpacing": {
+        "$value": 0,
+        "$type": "dimension"
+      }
     }
   },
   "rounded": {
@@ -491,6 +597,26 @@
     "content-max": {
       "$value": "1200px",
       "$type": "dimension"
+    },
+    "content-field": {
+      "$value": "16px",
+      "$type": "dimension"
+    },
+    "content-card": {
+      "$value": "24px",
+      "$type": "dimension"
+    },
+    "content-workspace": {
+      "$value": "32px",
+      "$type": "dimension"
+    },
+    "content-section": {
+      "$value": "48px",
+      "$type": "dimension"
+    },
+    "content-turn": {
+      "$value": "32px",
+      "$type": "dimension"
     }
   },
   "container": {
@@ -587,6 +713,63 @@
         "width": "0px",
         "style": "none"
       }
+    },
+    "control": {
+      "$type": "border",
+      "$value": {
+        "color": "{colors.outline-control.$value}",
+        "width": "{outlineWidth.$value}",
+        "style": "solid"
+      }
+    },
+    "divider": {
+      "$type": "border",
+      "$value": {
+        "color": "{colors.divider.$value}",
+        "width": "{outlineWidth.$value}",
+        "style": "solid"
+      }
+    }
+  },
+  "motion": {
+    "fast": {
+      "$value": "100ms",
+      "$type": "duration"
+    },
+    "normal": {
+      "$value": "160ms",
+      "$type": "duration"
+    },
+    "slow": {
+      "$value": "240ms",
+      "$type": "duration"
+    },
+    "ease-standard": {
+      "$value": [
+        0.4,
+        0,
+        0.2,
+        1
+      ],
+      "$type": "cubicBezier"
+    },
+    "ease-enter": {
+      "$value": [
+        0,
+        0,
+        0.2,
+        1
+      ],
+      "$type": "cubicBezier"
+    },
+    "ease-exit": {
+      "$value": [
+        0.4,
+        0,
+        1,
+        1
+      ],
+      "$type": "cubicBezier"
     }
   }
 }

@@ -2,6 +2,12 @@
 
 Token files have an `elevation` group (unitless z-order scale) and a `shadow` group (box-shadow composites, `$type: "shadow"`). The two are separate axes: `elevation.*` orders layers in z, `shadow.*` gives a layer visual depth. This spec maps visual levels to the `shadow.*` keys; theme files carry both the z-order and the shadow values.
 
+Keep the `elevation.*` scale: `base` for page content, `backdrop` for scrims, `modal` for dialogs and `overlay` for floating UI above them. Reserve `highest` and `maximum` for exceptional top layers. Visual levels below are not z-index values.
+
+## Corner radius
+
+Use `rounded.none` for flush edges, `sm` for small details, `md` for controls, `lg` for cards and `xl` for large panels. Reserve `full` for pills and circles. Radius describes shape, not stacking order.
+
 ## Shadow token keys
 
 | Key | Used at level | Web CSS variable |
@@ -18,8 +24,8 @@ Shadow color is a hex8 literal: tinted from the theme's `on-surface` at low opac
 | --- | --- |
 | 0 Canvas | `surface` |
 | 1 Resting container | `surface-container` + 1px `outline` |
-| 2 Overlay (menu, popover) | `surface-container` + scrim optional + 1px `outline-strong` or a single soft shadow tinted from `on-surface` at low opacity |
-| 3 Modal | `scrim` + container as level 1–2 |
+| 2 Overlay (menu, popover) | `surface-raised` with `borders.outline-strong` or `shadow.overlay` |
+| 3 Modal | `scrim` behind `surface-raised` with `borders.outline-strong` or `shadow.modal` |
 
 Do not combine heavy shadow, thick border, and large fill change for the same layer.
 

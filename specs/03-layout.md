@@ -4,7 +4,7 @@ Tokens: `spacing.*` in each `tokens/*.json` theme file. Values are shared across
 
 ## Scale
 
-The scale is **pointer-adaptive on web**: two rhythms under the same token names, switched by `@media (pointer: coarse)` in `implementations/web-themes/themes.css`. Native platforms use the coarse (touch) rhythm.
+Web controls use two rhythms under the same token names. Native platforms use the touch rhythm.
 
 Coarse-pointer (touch) rhythm — the values held in each theme file's `spacing.*` group:
 
@@ -13,8 +13,8 @@ Coarse-pointer (touch) rhythm — the values held in each theme file's `spacing.
 | `xs` | 4px | Icon padding, hairline offsets |
 | `sm` | 8px | Tight control padding, gaps between related icons |
 | `md` | 16px | Default inset, list padding, page gutter start |
-| `lg` | 24px | Card padding, section gap |
-| `xl` | 32px | Major section break |
+| `lg` | 24px | Control group gap |
+| `xl` | 32px | Wide toolbar inset |
 | `2xl` | 48px | Screen-level padding on large canvases |
 | `3xl` | 64px | Hero / empty-state isolation |
 | `target` | 44px | Min height/width of hit targets |
@@ -36,7 +36,21 @@ Fine-pointer (compact) rhythm — the web default, a 2-based grid:
 
 `none` (0), `grid-columns` (12), `content-max` (1200px), and `focus-offset` are identical in both rhythms. The two-rhythm split is an explicit exception to the single-rhythm rule; components consume `spacing.*` tokens only, so the switch requires no component code change.
 
-Values must come from the rhythm of the active pointer mode — do not mix rhythms or introduce off-scale values (10px, 13px). If a platform pixel snaps, snap to the nearest token of the active rhythm.
+## Density
+
+Set `data-lumen-density="comfortable"` on the element with `data-lumen-theme` to use the touch rhythm even with a fine pointer. With `compact` or no attribute, follow the pointer. Coarse pointers always use the touch rhythm and 44px targets.
+
+## Content spacing
+
+Content spacing stays fixed regardless of pointer or density. Use these `spacing.*` tokens instead of the adaptive control scale:
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `content-field` | 16px | Gap between form fields |
+| `content-card` | 24px | Card inset |
+| `content-workspace` | 32px | Workspace inset |
+| `content-section` | 48px | Gap between sections |
+| `content-turn` | 32px | Gap between conversation turns |
 
 ## Grid
 
@@ -80,7 +94,7 @@ Android uses window size classes with the same intent. Do not hide essential act
 
 ## Alignment and grouping
 
-- Related controls: 8px apart (`sm` on the touch rhythm, `md` on the fine rhythm). Unrelated groups: 24px (`lg`).
+- Related controls: at least 8px apart (`md` compact, `sm` touch). Unrelated control groups: `lg`.
 - One primary button per card or dialog footer. Footer actions: secondary/quiet left or dismiss, primary right in LTR (reverse in RTL).
 - Cards: one nesting level. Prefer lists plus section headers over card-in-card.
 
@@ -93,7 +107,3 @@ Android uses window size classes with the same intent. Do not hide essential act
 ## RTL
 
 Mirror start/end padding, icons that imply direction, and grid flow. Do not mirror brand logos or media that are not directional.
-
-## Density
-
-Default is comfortable. A future compact density must keep 44px targets on touch and 32px on fine pointers (overlap visually, not shrink hit area below token) unless the platform documents an exception (for example mouse-only Windows tools) **and** a11y still meets AA.

@@ -19,23 +19,34 @@ Required color keys in every token file: `primary`, `on-primary`,
 `error-hover`, `error-pressed`, `error-container`, `on-error-container`,
 `success`, `on-success`, `warning`, `on-warning`, `focus-ring`, `scrim`,
 `disabled-surface`, `disabled-on-surface`, `inverse-surface`,
-`inverse-on-surface`.
+`inverse-on-surface`, `surface-subtle`, `surface-raised`, `surface-hover`,
+`surface-pressed`, `surface-selected`, `on-surface-muted`, `divider`,
+`outline-control`, `primary-container`, `on-primary-container`, `info`, `on-info`.
 Pairing rule: `on-*` is the foreground for its own fill; never use
 `on-primary` on `surface`.
 
 Required type roles: `display`, `headline-lg`, `headline-md`, `headline-sm`,
 `title-md`, `body-lg`, `body-md`, `body-sm`, `label-lg`, `label-md`,
-`input-lg`, `input-md`, `caption`, `code`. `input-lg` / `input-md` are
+`input-lg`, `input-md`, `caption`, `code`, `body-prose` (16px/400/1.65),
+`label-navigation` (14px/500/1.5), `code-inline` (14px/400/1.5).
+`input-lg` / `input-md` are
 field-text roles whose `fontSize` matches `label-lg` / `label-md`.
-`code` is monospace and its `fontFamily` must end in a generic `monospace`
-fallback.
+Use `code` for blocks and `code-inline` in prose. Both require a `monospace` fallback.
 
 Required radius keys: `none`, `sm`, `md`, `lg`, `xl`, `full`.
 Required spacing keys: `none`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`,
 `gutter`, `margin`, `target`, `focus-offset`, `grid-columns`, `content-max`.
-`target` is `44px` on coarse pointers and may be `32px` on fine pointers
-(web); `grid-columns` is unitless `12`; `content-max` is `1200px`. Do not
-invent new spacing values.
+`grid-columns` is unitless `12`; `content-max` is `1200px`. Also required:
+`content-field` (16px), `content-card` (24px), `content-workspace` (32px),
+`content-section` (48px), `content-turn` (32px). These never change with density or pointer.
+
+On the theme element, `data-lumen-density="comfortable"` uses touch spacing
+and a 44px `target`. `compact` or omission follows the pointer (32px fine,
+always 44px coarse).
+
+Required `motion.*` keys: `fast` (100ms), `normal` (160ms), `slow` (240ms)
+and `cubicBezier` curves `ease-standard`, `ease-enter`, `ease-exit`.
+Use `--lumen-motion-<key>` on web. Reduced motion sets durations to `0ms`.
 
 Required container keys (dimension tokens, identical in every theme — on web
 they generate `--lumen-container-<key>` CSS variables): `page-sm` (840px),
@@ -47,7 +58,9 @@ container pixel widths.
 
 Required border keys (composed DTCG `border` composites with `color`,
 `width`, `style`): `outline`, `outline-strong`, `error`, `focus-ring`,
-`none`. Widths reference `{outlineWidth.$value}` or `{focusRingWidth.$value}`.
+`none`, `control`, `divider`. Use `borders.control` (`outline-control`, at
+least 3:1 against adjacent fills) for fields and `borders.divider` (`divider`)
+for decorative separation. Widths reference `{outlineWidth.$value}` or `{focusRingWidth.$value}`.
 On web they generate `--lumen-border-<key>` CSS variables; use one token
 for a whole border instead of composing color, width, and style at the
 call site.

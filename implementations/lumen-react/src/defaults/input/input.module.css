@@ -4,7 +4,7 @@
   padding: var(--lumen-space-sm);
   background: var(--lumen-color-surface-container);
   color: var(--lumen-color-on-surface);
-  border: var(--lumen-border-outline);
+  border: var(--lumen-border-control, var(--lumen-border-outline-strong));
   border-radius: var(--lumen-radius-sm);
   font: var(--lumen-font-weight-body-md) var(--lumen-font-size-body-md) /
     var(--lumen-line-height-body-md) var(--lumen-font-family-body-md);

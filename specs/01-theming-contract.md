@@ -16,7 +16,8 @@ DTCG JSON has no built-in theme map. One file per theme under `tokens/` is the s
 | `container.*` | No | Container sizes are layout constants shared by every theme (see `03-layout.md`). |
 | `borders.*` | Yes | Composed `border` tokens (color + width + style). Values should reference `{colors.*.$value}` / `{outlineWidth.$value}` / `{focusRingWidth.$value}` so one change re-themes every border. |
 | `shadow.*` | Yes | Composed `shadow` tokens (`offsetX` + `offsetY` + `blur` + `spread` + `color`). High-contrast zeroes offsets/blur and uses a transparent color. See `06-elevation.md`. |
-| `components.*` | N/A | Component anatomy is spec, not tokens — token files contain only `colors`, `typography`, `rounded`, `elevation`, `shadow`, `spacing`, `container`, `borders`, plus the top-level `outlineWidth` and `focusRingWidth` scalars. Component references use `{path.$value}` everywhere. |
+| `motion.*` | No | Shared timing and easing. Respect reduced motion. |
+| `components.*` | N/A | Component anatomy belongs in specs. Component references use `{path.$value}` everywhere. |
 | Component hex literals | No | Only `{colors.*.$value}` / `{rounded.*.$value}` / `{spacing.*.$value}` / `{typography.*.$value}` / `{borders.*.$value}` / `{shadow.*.$value}`. Transparent `backgroundColor` may use `#00000000`. |
 
 ## Required color keys
@@ -25,22 +26,28 @@ Every token file must define:
 
 `primary`, `on-primary`, `primary-hover`, `primary-pressed`, `secondary`, `on-secondary`, `surface`, `surface-container`, `on-surface`, `on-surface-variant`, `outline`, `outline-strong`, `error`, `on-error`, `error-hover`, `error-pressed`, `error-container`, `on-error-container`, `success`, `on-success`, `warning`, `on-warning`, `focus-ring`, `scrim`, `disabled-surface`, `disabled-on-surface`, `inverse-surface`, `inverse-on-surface`
 
-Pairing rule: `on-*` is the foreground for that fill. Do not use `on-primary` on `surface`.
+Also required: `surface-subtle`, `surface-raised`, `surface-hover`, `surface-pressed`, `surface-selected`, `on-surface-muted`, `divider`, `outline-control`, `primary-container`, `on-primary-container`, `info`, `on-info`.
+
+Pairing rule: `on-*` is the foreground for that fill. Do not use `on-primary` on `surface`. See [color roles](05-color.md).
 
 ## Required type roles
 
-`display`, `headline-lg`, `headline-md`, `headline-sm`, `title-md`, `body-lg`, `body-md`, `body-sm`, `label-lg`, `label-md`, `input-lg`, `input-md`, `caption`, `code`
+`display`, `headline-lg`, `headline-md`, `headline-sm`, `title-md`, `body-lg`, `body-md`, `body-sm`, `body-prose`, `label-lg`, `label-md`, `label-navigation`, `input-lg`, `input-md`, `caption`, `code`, `code-inline`
 
 `input-lg` and `input-md` are field-text roles for form controls: their `fontSize` matches `label-lg` / `label-md` (so controls align with buttons at `spacing.target`), while `fontWeight` and `lineHeight` stay at body values.
 
-`code` is the monospace role for code blocks, inline code, and terminal output. Its `fontFamily` must end in a generic `monospace` fallback.
+Use `code` for blocks and terminal output and `code-inline` within prose. Both require a generic `monospace` fallback. See [typography](04-typography.md).
 
 ## Required radius and spacing keys
 
 Radius: `none`, `sm`, `md`, `lg`, `xl`, `full`  
 Spacing: `none`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`, `gutter`, `margin`, `target`, `focus-offset`, `grid-columns`, `content-max`
 
-`grid-columns` is unitless `12`. `content-max` is a dimension (`1200px`). `target` is `44px` (coarse pointer); on web, `spacing.*` values may be pointer-adaptive under the same names (see `03-layout.md`).
+`grid-columns` is unitless `12`. `content-max` is `1200px`. Also required: `content-field`, `content-card`, `content-workspace`, `content-section`, `content-turn`. These stay fixed across pointer and density changes. On web, `data-lumen-density="comfortable"` on the theme element uses touch spacing. `compact` or omission follows the pointer. Coarse targets are always `44px`. See [layout](03-layout.md).
+
+## Required motion keys
+
+`motion.*` includes `duration` tokens `fast` (100ms, control feedback), `normal` (160ms, state changes), `slow` (240ms, large transitions) and `cubicBezier` tokens `ease-standard`, `ease-enter`, `ease-exit`. Use standard for changes in place, enter for arrivals and exit for departures. Web exports `--lumen-motion-<key>`. Under `prefers-reduced-motion: reduce`, all durations become `0ms`.
 
 ## Required container keys
 
@@ -50,9 +57,9 @@ Every token file must define the `container.*` group of dimension tokens (layout
 
 Every token file must define composed `border` tokens under `borders.*`:
 
-`outline`, `outline-strong`, `error`, `focus-ring`, `none`
+`outline`, `outline-strong`, `control`, `divider`, `error`, `focus-ring`, `none`
 
-Each is a DTCG composite (`$type: "border"`) with `color`, `width`, and `style`. `outline` / `outline-strong` / `error` use `{outlineWidth.$value}` as width; `focus-ring` uses `{focusRingWidth.$value}`. On web these generate `--lumen-border-<key>` CSS variables; use one token for a whole border instead of composing color, width, and style at the call site.
+Each is a DTCG composite (`$type: "border"`) with `color`, `width`, and `style`. `control` uses `colors.outline-control` and `divider` uses `colors.divider`. Visible borders use `{outlineWidth.$value}` except `focus-ring`, which uses `{focusRingWidth.$value}`. On web use one `--lumen-border-<key>` variable for the whole border.
 
 ## Required shadow keys
 
