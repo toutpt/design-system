@@ -3,6 +3,8 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { useArgs } from "storybook/preview-api";
 import * as Icons from "@toutpt/lumen-icons/react";
 import { IconButton, Select, TextInput } from "@toutpt/lumen-react";
+import providers from "../../../../icons/brands/providers.json";
+import ecosystem from "../../../../icons/brands/ecosystem.json";
 
 const ICONS = Object.entries(Icons).map(([symbol, Component]) => ({
   name: symbol.replace(/Icon$/, "").replace(/([a-z])([A-Z])/g, "$1-$2").toLowerCase(),
@@ -67,6 +69,70 @@ export const AllIcons: StoryObj<{ size: number; query: string }> = {
           ))}
         </div>
         {!filtered.length && <p>No icons match “{query}”.</p>}
+      </div>
+    );
+  },
+};
+
+export const BrandFallbacks: StoryObj<{ size: number }> = {
+  argTypes: { size: { control: "select", options: [16, 20, 24, 32, 48] } },
+  args: { size: 20 },
+  render: function BrandFallbacks({ size }) {
+    const [query, setQuery] = useState("");
+    const search = query.trim().toLowerCase();
+    return (
+      <div style={{ fontFamily: "var(--lumen-font-family-body-md)", padding: "var(--lumen-space-lg)" }}>
+        <h2>Model picker</h2>
+        <div style={row}>
+          <Icons.AiIcon width={size} height={size} />
+          <Select aria-label="Model" options={[
+            { value: "claude", label: "Claude" },
+            { value: "gemini", label: "Gemini" },
+            { value: "custom", label: "Custom model" },
+          ]} />
+        </div>
+        <h2>Integrations</h2>
+        <p>These examples use the generic AI icon. The name identifies the product.</p>
+        <TextInput type="search" label="Filter by name or alias" value={query} onChange={setQuery} />
+        {[
+          { title: "Providers, assistants and coding agents", entries: providers },
+          { title: "Ecosystem and infrastructure", entries: ecosystem },
+        ].map(({ title, entries }) => {
+          const matches = entries.filter(({ name, aliases, slug }) =>
+            [name, slug, ...aliases].some((term) => term.toLowerCase().includes(search)),
+          );
+          return (
+            <section key={title}>
+              <h3>{title} ({matches.length})</h3>
+              <ul style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))",
+                gap: "var(--lumen-space-md)",
+                padding: 0,
+              }}>
+                {matches.map(({ name }) => (
+                  <li key={name} style={row}>
+                    <Icons.AiIcon width={size} height={size} />{name}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })}
+        <footer style={{ fontSize: "var(--lumen-font-size-caption)" }}>
+          <p>These examples do not imply affiliation with or endorsement by any vendor.</p>
+          <p>
+            OpenAI, ChatGPT and Codex belong to OpenAI. OpenCode is a trademark of Anomaly.
+            Groq is a trademark of Groq LLC and/or its affiliates. Midjourney is a trademark
+            of Midjourney, Inc. We are not endorsed by or affiliated with Midjourney, Inc.
+            Pinecone is a registered trademark of Pinecone Systems, Inc. Cloudflare trademarks
+            belong to Cloudflare, Inc. in the United States and other jurisdictions.
+          </p>
+          <p>
+            vLLM®, Model Context Protocol® (MCP™), Agent2Agent™ (A2A™) and Milvus®
+            are trademarks of their respective owners under the Linux Foundation trademark policy.
+          </p>
+        </footer>
       </div>
     );
   },

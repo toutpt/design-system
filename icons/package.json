@@ -10,8 +10,9 @@
   ],
   "license": "MIT",
   "files": [
-    "*.svg",
-    "lib",
+    "/*.svg",
+    "lib/react",
+    "lib/brands",
     "README.md"
   ],
   "exports": {
@@ -20,10 +21,14 @@
       "default": "./lib/react/index.js"
     },
     "./*.svg": "./*.svg",
+    "./brands/*": null,
+    "./lib/*": null,
     "./README.md": "./README.md"
   },
   "scripts": {
-    "build": "node scripts/generate-react.mjs && tsc -p tsconfig.json"
+    "build": "node scripts/generate-react.mjs && tsc -p tsconfig.json",
+    "prepack": "pnpm run build",
+    "test:generator": "node --test scripts/generate-react.test.mjs"
   },
   "peerDependencies": {
     "react": ">=18.0.0"

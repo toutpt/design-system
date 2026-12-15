@@ -1,8 +1,8 @@
 # Icon Design Specification
 
 This specification defines the shared visual, technical, and naming rules for
-icons in this repository. Apply it to every new icon and when updating an
-existing one. Prefer clear, durable interface conventions over short-lived
+core icons in this repository. For third-party identities, see
+[Brand marks](#8-brand-marks). Prefer clear, durable interface conventions over short-lived
 visual trends; the result should feel current for modern applications in 2026
 and remain coherent as the set grows.
 
@@ -142,3 +142,27 @@ Before adding an icon:
 
 When uncertain about the requested meaning, ask for clarification rather than
 adding an ambiguous or duplicate icon.
+
+## 8. Brand marks
+
+Third-party marks identify a provider or product, not an action. Follow the
+[rights review](../icons/brands/README.md). Only a reviewed, approved mark
+with explicit package redistribution rights may have a source file at
+`icons/brands/<slug>.svg`. Shared identities reuse that file and its exact
+React export. Do not include marks in the core barrel.
+
+- Preserve the authorized viewBox, aspect ratio, clear space, stroke geometry,
+  fills and colors. Core 24-unit, 2-unit stroke and monochrome rules do not
+  apply. Use `currentColor` only with monochrome permission; fixed colors
+  require official-color permission and verification against the approved
+  artwork. Do not crop or redraw a mark to fit the core set.
+- Supply a standalone `svg` with namespace, numeric dimensions, viewBox and
+  explicit fill (on the root or each child). The generator accepts only
+  self-closing `path`, `rect`, `circle`, `ellipse`, `line`, `polygon` and
+  `polyline` children with double-quoted geometry and supported presentation
+  attributes. Do not silently flatten groups, drop transforms, substitute
+  paints or omit required details. Defer unsupported artwork.
+- Check permitted sizes, backgrounds, minimum spacing and attribution before
+  release. Keep decorative marks hidden and controls named. Where the terms
+  or 3:1 meaningful-icon contrast cannot be met, use a generic `AiIcon` and
+  the visible product name instead.

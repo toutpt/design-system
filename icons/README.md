@@ -3,7 +3,7 @@
 The shared monoline SVG icon set of the lumen design system. One standalone
 file per icon, named by semantic kebab-case (`icons/add.svg`, `icons/user.svg`).
 
-Every icon is authored on a `24 × 24` canvas with a `2`-unit `currentColor`
+Every core icon is authored on a `24 × 24` canvas with a `2`-unit `currentColor`
 stroke, so icons stay monochromatic and follow the active theme's text color.
 Consumers scale the same source to the standard sizes (16, 20, 24, 32, 48 px).
 
@@ -19,7 +19,7 @@ Every icon ships as a raw SVG file:
 import addIconUrl from "@toutpt/lumen-icons/add.svg";
 ```
 
-The `/react` subpath export ships every icon as a typed React component
+The `/react` subpath export ships every core icon as a typed React component
 (PascalCase name + `Icon`, one component per SVG file). The components are
 generated from the SVG sources, so adding a new `*.svg` to the package
 automatically adds a new component on the next build. They render the source
@@ -63,6 +63,46 @@ name when the provider is unknown. Use `AgentIcon` for one agent and
 notification and transfer glyphs have also been rebalanced without renaming
 any exports. See **Icons → All Icons** and **Icons → Agent Workspace** in
 Storybook for the full set and compact controls.
+
+## Brand identities
+
+**No brand marks ship yet.** Use a decorative `AiIcon` beside the visible
+product name. The same fallback applies when a mark's terms, minimum size,
+clear space, background or contrast rule out its use. See **Icons → Brand
+Fallbacks** in Storybook for a model picker and searchable integration list.
+
+Once a release includes an approved mark, import its raw asset from
+`@toutpt/lumen-icons/brands/<slug>.svg` or its exact, case-sensitive named
+component from `@toutpt/lumen-icons/brands/react`, never from `/react`.
+Brand components default to `aria-hidden="true"` and accept ARIA attributes
+and `role`, not styling or geometry overrides. Name icon-only controls
+on the control itself. Read `lib/brands/NOTICES.txt` in that release for
+attribution, guidelines and restrictions. Lumen's MIT license does not grant
+rights to third-party marks. Do not assume permission to recolor or copy them.
+
+### Maintainers
+
+Follow the [rights review](brands/README.md) before adding `brands/<slug>.svg`.
+The build checks both inventories together and requires exactly one file for
+each approved mark. It stages only reviewed SVGs, React output and notices
+under `lib/brands/`. `prepack` rebuilds from source to remove retired assets.
+
+With the **first** approval, keep `"./brands/*": null` and add these entries
+to `package.json` → `exports`. Remove the two entries with the last mark.
+
+```json
+{
+  "./brands/*.svg": "./lib/brands/*.svg",
+  "./brands/react": {
+    "types": "./lib/brands/react/index.d.ts",
+    "default": "./lib/brands/react/index.js"
+  }
+}
+```
+
+Run `pnpm --filter @toutpt/lumen-icons run build` and
+`node --test icons/scripts/*.test.mjs` from the workspace root. The packed
+consumer test uses fictional artwork, not third-party assets.
 
 ## Rules
 
