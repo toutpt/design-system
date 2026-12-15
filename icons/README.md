@@ -41,6 +41,29 @@ Requires `react >= 18` (peer dependency). The component sources in
 Or inline the SVG markup directly; add `aria-hidden="true"` when adjacent text
 already communicates the meaning, and give icon-only controls an accessible name.
 
+## Choosing an icon
+
+The 100 core icons are provider-neutral. Pair `AiIcon` with the visible model
+name when the provider is unknown. Use `AgentIcon` for one agent and
+`AgentsIcon` for a team, not for human accounts (`UserIcon`, `UsersIcon`).
+
+| Intent | Icon |
+| --- | --- |
+| Generate a different answer / repeat a failed run / reload current data | `RegenerateIcon` / `RetryIcon` / `RefreshIcon` |
+| Enter a prompt / open a command shell | `PromptIcon` / `TerminalIcon` |
+| Connect workflow steps / fork code / share an item | `WorkflowIcon` / `BranchIcon` / `ShareIcon` |
+| Choose a model / store data / host a service | `ModelIcon` / `DatabaseIcon` / `ServerIcon` |
+| Remember context / allocate compute | `MemoryIcon` / `CpuIcon` |
+| Manage a credential / set policy / lock access | `KeyIcon` / `ShieldIcon` / `LockIcon` |
+| Connect an integration / insert a link / attach a file | `PlugIcon` / `LinkIcon` / `AttachmentIcon` |
+| Remove from a list / cancel an action / dismiss / delete | `RemoveIcon` / `CancelIcon` / `CloseIcon` / `DeleteIcon` |
+
+`RemoveIcon` now uses a minus, `ShareIcon` uses connected nodes and
+`SettingsIcon` uses a gear. The check, copy, draft, image, open mail,
+notification and transfer glyphs have also been rebalanced without renaming
+any exports. See **Icons → All Icons** and **Icons → Agent Workspace** in
+Storybook for the full set and compact controls.
+
 ## Rules
 
 - Authoring, geometry, naming, and accessibility rules: [`specs/09-icon-assets.md`](../specs/09-icon-assets.md).

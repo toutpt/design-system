@@ -18,19 +18,21 @@ export function ImageIcon(props: IconProps) {
       aria-hidden={ariaHidden}
     >
       <rect
-        x="4"
-        y="5"
-        width="16"
-        height="14"
+        x="3"
+        y="4"
+        width="18"
+        height="16"
         rx="2"
       />
-      <path
-        d="M8 15l2.5-3 2.5 3 2.2-3 4.8 6H4l4-6z"
-      />
       <circle
-        cx="9"
+        cx="8"
         cy="9"
         r="1.5"
+        fill="currentColor"
+        stroke="none"
+      />
+      <path
+        d="M8 16l6-6 3 3"
       />
     </svg>
   );

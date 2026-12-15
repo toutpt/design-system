@@ -17,13 +17,8 @@ export function RemoveIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <circle
-        cx="12"
-        cy="12"
-        r="8"
-      />
       <path
-        d="M9 9l6 6M15 9l-6 6"
+        d="M5 12h14"
       />
     </svg>
   );

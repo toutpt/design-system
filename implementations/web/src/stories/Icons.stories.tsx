@@ -1,235 +1,156 @@
-import { useMemo, useState } from "react";
-import type { ComponentType } from "react";
+import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
-// Every icon of @toutpt/lumen-icons as an explicit React component import, so
-// the gallery always mirrors the package's `/react` export — new icons show
-// up here as soon as they are added to the package.
-import {
-  AddIcon,
-  ArchiveIcon,
-  ArrowLeftIcon,
-  AttachmentIcon,
-  CalendarIcon,
-  CancelIcon,
-  CheckIcon,
-  ChevronDownIcon,
-  ChevronRightIcon,
-  ClockIcon,
-  CloseIcon,
-  CopyIcon,
-  DeleteIcon,
-  DownloadIcon,
-  DraftIcon,
-  EditIcon,
-  ExternalLinkIcon,
-  FavoriteIcon,
-  FavoritedIcon,
-  FileIcon,
-  FilterIcon,
-  FolderIcon,
-  ForwardIcon,
-  HelpIcon,
-  HomeIcon,
-  ImageIcon,
-  InboxIcon,
-  InfoIcon,
-  LabelIcon,
-  LoadingIcon,
-  LockIcon,
-  MailOpenIcon,
-  MailIcon,
-  MenuIcon,
-  MoreIcon,
-  NextIcon,
-  NotificationIcon,
-  PreviousIcon,
-  PrintIcon,
-  RedoIcon,
-  RefreshIcon,
-  RemoveIcon,
-  ReplyAllIcon,
-  ReplyIcon,
-  SaveIcon,
-  SearchIcon,
-  SendIcon,
-  SettingsIcon,
-  ShareIcon,
-  SortIcon,
-  SpamIcon,
-  UndoIcon,
-  UploadIcon,
-  UserIcon,
-  UsersIcon,
-  WarningIcon,
-} from "@toutpt/lumen-icons/react";
+import { useArgs } from "storybook/preview-api";
+import * as Icons from "@toutpt/lumen-icons/react";
+import { IconButton, Select, TextInput } from "@toutpt/lumen-react";
 
-const ICONS: { name: string; Component: ComponentType }[] = [
-  { name: "add", Component: AddIcon },
-  { name: "archive", Component: ArchiveIcon },
-  { name: "arrow-left", Component: ArrowLeftIcon },
-  { name: "attachment", Component: AttachmentIcon },
-  { name: "calendar", Component: CalendarIcon },
-  { name: "cancel", Component: CancelIcon },
-  { name: "check", Component: CheckIcon },
-  { name: "chevron-down", Component: ChevronDownIcon },
-  { name: "chevron-right", Component: ChevronRightIcon },
-  { name: "clock", Component: ClockIcon },
-  { name: "close", Component: CloseIcon },
-  { name: "copy", Component: CopyIcon },
-  { name: "delete", Component: DeleteIcon },
-  { name: "download", Component: DownloadIcon },
-  { name: "draft", Component: DraftIcon },
-  { name: "edit", Component: EditIcon },
-  { name: "external-link", Component: ExternalLinkIcon },
-  { name: "favorite", Component: FavoriteIcon },
-  { name: "favorited", Component: FavoritedIcon },
-  { name: "file", Component: FileIcon },
-  { name: "filter", Component: FilterIcon },
-  { name: "folder", Component: FolderIcon },
-  { name: "forward", Component: ForwardIcon },
-  { name: "help", Component: HelpIcon },
-  { name: "home", Component: HomeIcon },
-  { name: "image", Component: ImageIcon },
-  { name: "inbox", Component: InboxIcon },
-  { name: "info", Component: InfoIcon },
-  { name: "label", Component: LabelIcon },
-  { name: "loading", Component: LoadingIcon },
-  { name: "lock", Component: LockIcon },
-  { name: "mail-open", Component: MailOpenIcon },
-  { name: "mail", Component: MailIcon },
-  { name: "menu", Component: MenuIcon },
-  { name: "more", Component: MoreIcon },
-  { name: "next", Component: NextIcon },
-  { name: "notification", Component: NotificationIcon },
-  { name: "previous", Component: PreviousIcon },
-  { name: "print", Component: PrintIcon },
-  { name: "redo", Component: RedoIcon },
-  { name: "refresh", Component: RefreshIcon },
-  { name: "remove", Component: RemoveIcon },
-  { name: "reply-all", Component: ReplyAllIcon },
-  { name: "reply", Component: ReplyIcon },
-  { name: "save", Component: SaveIcon },
-  { name: "search", Component: SearchIcon },
-  { name: "send", Component: SendIcon },
-  { name: "settings", Component: SettingsIcon },
-  { name: "share", Component: ShareIcon },
-  { name: "sort", Component: SortIcon },
-  { name: "spam", Component: SpamIcon },
-  { name: "undo", Component: UndoIcon },
-  { name: "upload", Component: UploadIcon },
-  { name: "user", Component: UserIcon },
-  { name: "users", Component: UsersIcon },
-  { name: "warning", Component: WarningIcon },
-];
+const ICONS = Object.entries(Icons).map(([symbol, Component]) => ({
+  name: symbol.replace(/Icon$/, "").replace(/([a-z])([A-Z])/g, "$1-$2").toLowerCase(),
+  Component,
+})).sort((a, b) => a.name.localeCompare(b.name));
 
-const SIZES = [16, 20, 24, 32, 48] as const;
-
-const meta: Meta = {
+const meta = {
   title: "Icons",
-  parameters: {
-    layout: "padded",
-  },
-};
+  parameters: { layout: "padded" },
+} satisfies Meta;
 
 export default meta;
 
-type Story = StoryObj<typeof meta>;
+const row = {
+  display: "flex",
+  alignItems: "center",
+  flexWrap: "wrap",
+  gap: "var(--lumen-space-md)",
+} as const;
 
-function IconGallery({ size, query }: { size: number; query: string }) {
-  const filtered = useMemo(
-    () => ICONS.filter((icon) => icon.name.includes(query.trim().toLowerCase())),
-    [query]
-  );
-
-  return (
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))", gap: "0.75rem" }}>
-      {/* Icon components ship fixed 24×24 attributes; scale them to the card size. */}
-      <style>{`.lumen-icon-gallery-icon svg { inline-size: 100%; block-size: 100%; }`}</style>
-      {filtered.map((icon) => (
-        <div
-          key={icon.name}
-          title={icon.name}
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            gap: "0.5rem",
-            padding: "1rem 0.5rem",
-            borderRadius: "var(--lumen-shape-radius-md, 8px)",
-            background: "var(--lumen-color-surface-container)",
-            color: "var(--lumen-color-on-surface)",
-          }}
-        >
-          <span
-            aria-hidden="true"
-            className="lumen-icon-gallery-icon"
-            style={{ inlineSize: size, blockSize: size, display: "inline-flex" }}
-          >
-            <icon.Component />
-          </span>
-          <code
-            style={{
-              fontSize: "0.75rem",
-              color: "var(--lumen-color-on-surface-variant)",
-              overflow: "hidden",
-              textOverflow: "ellipsis",
-              maxInlineSize: "100%",
-            }}
-          >
-            {icon.name}
-          </code>
-        </div>
-      ))}
-      {filtered.length === 0 && (
-        <p style={{ color: "var(--lumen-color-on-surface-variant)" }}>
-          No icons match “{query}”.
-        </p>
-      )}
-    </div>
-  );
-}
-
-export const AllIcons: Story = {
+export const AllIcons: StoryObj<{ size: number; query: string }> = {
   argTypes: {
-    size: {
-      control: "select",
-      options: SIZES,
-      description: "Rendered pixel size (see specs/08-iconography.md)",
-    },
-    query: {
-      control: "text",
-      description: "Filter icons by name",
-    },
+    size: { control: "select", options: [16, 20, 24, 32, 48] },
+    query: { control: "text" },
   },
-  args: {
-    size: 24,
-    query: "",
-  },
-  render: (args) => {
-    const [query, setQuery] = useState(args.query);
+  args: { size: 24, query: "" },
+  render: ({ size, query }) => {
+    const [, updateArgs] = useArgs();
+    const filtered = ICONS.filter(({ name }) => name.includes(query.trim().toLowerCase()));
     return (
-      <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: "1rem", flexWrap: "wrap" }}>
-          <h1 style={{ fontSize: "1.25rem", margin: 0, color: "var(--lumen-color-on-surface)" }}>
-            Icons ({ICONS.length})
-          </h1>
-          <input
+      <div style={{ fontFamily: "var(--lumen-font-family-body-md)", padding: "var(--lumen-space-lg)" }}>
+        <div style={{ ...row, justifyContent: "space-between", marginBottom: "var(--lumen-space-lg)" }}>
+          <h1 style={{ fontSize: "var(--lumen-font-size-headline-md)" }}>Icons ({ICONS.length})</h1>
+          <TextInput
             type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Filter by name…"
             aria-label="Filter icons by name"
-            style={{
-              padding: "0.5rem 0.75rem",
-              borderRadius: "var(--lumen-shape-radius-sm, 4px)",
-              border: "var(--lumen-border-outline)",
-              background: "var(--lumen-color-surface)",
-              color: "var(--lumen-color-on-surface)",
-              minInlineSize: "16rem",
-            }}
+            placeholder="Filter by name…"
+            value={query}
+            onChange={(value) => updateArgs({ query: value })}
           />
         </div>
-        <IconGallery size={args.size} query={query} />
+        <div style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))",
+          gap: "var(--lumen-space-md)",
+        }}>
+          {filtered.map(({ name, Component }) => (
+            <div key={name} style={{
+              display: "grid",
+              justifyItems: "center",
+              gap: "var(--lumen-space-md)",
+              padding: "var(--lumen-space-lg) var(--lumen-space-sm)",
+              borderRadius: "var(--lumen-radius-md)",
+              background: "var(--lumen-color-surface-container)",
+            }}>
+              <Component width={size} height={size} />
+              <code style={{
+                fontSize: "var(--lumen-font-size-caption)",
+                color: "var(--lumen-color-on-surface-variant)",
+              }}>{name}</code>
+            </div>
+          ))}
+        </div>
+        {!filtered.length && <p>No icons match “{query}”.</p>}
+      </div>
+    );
+  },
+};
+
+const configuration = [
+  ["Agent", Icons.AgentIcon], ["Team", Icons.AgentsIcon], ["Model", Icons.ModelIcon],
+  ["Prompt", Icons.PromptIcon], ["Memory", Icons.MemoryIcon], ["Tools", Icons.ToolIcon],
+  ["Workflow", Icons.WorkflowIcon], ["Knowledge", Icons.KnowledgeIcon], ["Context", Icons.ContextIcon],
+] as const;
+
+const settings = [
+  ["Compute", Icons.CpuIcon], ["Memory", Icons.MemoryIcon], ["Database", Icons.DatabaseIcon],
+  ["Model", Icons.ModelIcon], ["Credentials", Icons.KeyIcon], ["Policy", Icons.ShieldIcon],
+  ["Access", Icons.LockIcon],
+] as const;
+
+const views = [
+  ["Dashboard", Icons.DashboardIcon], ["Sidebar", Icons.SidebarIcon],
+  ["Grid", Icons.GridIcon], ["List", Icons.ListIcon],
+] as const;
+
+export const AgentWorkspace: StoryObj = {
+  render: function Workspace() {
+    const [muted, setMuted] = useState(false);
+    const [rating, setRating] = useState<"up" | "down" | null>(null);
+    const [view, setView] = useState("Grid");
+    return (
+      <div style={{ fontFamily: "var(--lumen-font-family-body-md)" }}>
+        <h2>Agent configuration</h2>
+        <div style={row}>
+          <Icons.AiIcon />
+          <Select aria-label="Model" options={[
+            { value: "local", label: "Local model" },
+            { value: "custom", label: "Custom model" },
+          ]} />
+        </div>
+        <ul style={{ ...row, padding: 0 }}>
+          {configuration.map(([name, Icon]) => (
+            <li key={name} style={row}><Icon width={20} height={20} />{name}</li>
+          ))}
+        </ul>
+        <h2>Conversation</h2>
+        <div role="group" aria-label="Compose" style={row}>
+          <IconButton aria-label="Attach file"><Icons.AttachmentIcon /></IconButton>
+          <IconButton aria-label="Mute microphone" aria-pressed={muted} onClick={() => setMuted(!muted)}>
+            {muted ? <Icons.MicrophoneOffIcon /> : <Icons.MicrophoneIcon />}
+          </IconButton>
+          <IconButton aria-label="Send message" variant="primary"><Icons.SendIcon /></IconButton>
+        </div>
+        <div role="group" aria-label="Response" style={{ ...row, marginTop: "var(--lumen-space-md)" }}>
+          <IconButton aria-label="Copy response"><Icons.CopyIcon /></IconButton>
+          <IconButton aria-label="Regenerate response"><Icons.RegenerateIcon /></IconButton>
+          <IconButton aria-label="Helpful" aria-pressed={rating === "up"}
+            onClick={() => setRating(rating === "up" ? null : "up")}><Icons.ThumbsUpIcon /></IconButton>
+          <IconButton aria-label="Not helpful" aria-pressed={rating === "down"}
+            onClick={() => setRating(rating === "down" ? null : "down")}><Icons.ThumbsDownIcon /></IconButton>
+          {rating && <span>{rating === "up" ? "Helpful" : "Not helpful"}</span>}
+        </div>
+        <h2>Run controls</h2>
+        <div role="group" aria-label="Run controls" style={row}>
+          <IconButton aria-label="Start run"><Icons.PlayIcon /></IconButton>
+          <IconButton aria-label="Pause run"><Icons.PauseIcon /></IconButton>
+          <IconButton aria-label="Stop run"><Icons.StopIcon /></IconButton>
+          <IconButton aria-label="Retry run"><Icons.RetryIcon /></IconButton>
+          <Icons.LoadingIcon /> Pending
+          <Icons.WarningIcon /> Warning
+        </div>
+        <h2>Workspace view</h2>
+        <div role="group" aria-label="Workspace view" style={row}>
+          {views.map(([name, Icon]) => (
+            <IconButton key={name} aria-label={name} aria-pressed={view === name}
+              variant={view === name ? "primary" : "secondary"} onClick={() => setView(name)}>
+              <Icon />
+            </IconButton>
+          ))}
+          {view}
+        </div>
+        <h2>Settings</h2>
+        <ul style={{ display: "grid", gap: "var(--lumen-space-md)", padding: 0 }}>
+          {settings.map(([name, Icon]) => (
+            <li key={name} style={row}><Icon width={16} height={16} />{name}</li>
+          ))}
+        </ul>
       </div>
     );
   },

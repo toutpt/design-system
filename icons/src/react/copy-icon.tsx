@@ -18,14 +18,14 @@ export function CopyIcon(props: IconProps) {
       aria-hidden={ariaHidden}
     >
       <rect
-        x="7"
-        y="6"
+        x="9"
+        y="8"
         width="11"
         height="13"
-        rx="1.5"
+        rx="2"
       />
       <path
-        d="M5 18H6a1 1 0 0 1-1-1V7a2 2 0 0 1 2-2h10a1 1 0 0 1 1 1v1"
+        d="M5 16V5a2 2 0 0 1 2-2h9"
       />
     </svg>
   );
