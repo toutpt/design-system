@@ -90,3 +90,7 @@ If two themes look identical, the implementation is not themed.
 ## Adding OEM production themes
 
 Place production OEM token files under `tokens/` (or a private repo that still uses these token paths). Do not fork `specs/07-components.md` per OEM.
+
+## Required terminal colors
+
+Use the monospace `code` role on `colors.terminal`. Use `on-terminal` for commands and output, `terminal-prompt` for user and host, `terminal-path` for directories, and `terminal-error` for labeled errors. Each needs 4.5:1 contrast against `terminal`. Use `terminal-cursor` for the caret (3:1 minimum). Pair `terminal-selection` with `on-terminal-selection` (4.5:1 minimum).

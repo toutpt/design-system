@@ -1,0 +1,78 @@
+.terminal-demo {
+  max-width: 80ch;
+  margin: var(--lumen-space-lg) auto;
+  overflow: hidden;
+  border: var(--lumen-border-outline-strong);
+  border-radius: var(--lumen-radius-lg);
+  background: var(--lumen-color-terminal);
+  color: var(--lumen-color-on-terminal);
+  font: var(--lumen-font-weight-code) var(--lumen-font-size-code) / var(--lumen-line-height-code) var(--lumen-font-family-code);
+  letter-spacing: var(--lumen-letter-spacing-code);
+  overflow-wrap: anywhere;
+}
+
+.terminal-demo header,
+.terminal-demo form,
+.terminal-demo button {
+  display: flex;
+  align-items: center;
+  gap: var(--lumen-space-md);
+}
+
+.terminal-demo header {
+  padding: var(--lumen-space-xs) var(--lumen-space-md) var(--lumen-space-xs) var(--lumen-space-lg);
+  background: var(--lumen-color-surface-container);
+  color: var(--lumen-color-on-surface);
+  border-bottom: var(--lumen-border-outline);
+}
+
+.terminal-demo button {
+  margin-left: auto;
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: center;
+  cursor: pointer;
+  background: transparent;
+  color: inherit;
+  border: none;
+  border-radius: var(--lumen-radius-sm);
+}
+
+.terminal-demo button:hover { background: var(--lumen-color-surface); }
+.terminal-demo button:focus-visible { outline: var(--lumen-border-focus-ring); }
+
+.term-screen {
+  height: min(22em, 60vh);
+  padding: var(--lumen-space-lg);
+  overflow: auto;
+  white-space: pre-wrap;
+}
+
+.terminal-demo form { flex-wrap: wrap; }
+
+.terminal-demo input {
+  flex: 1 1 12ch;
+  min-width: 0;
+  min-height: 44px;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  caret-color: var(--lumen-color-terminal-cursor);
+}
+
+.term-screen:focus-visible,
+.terminal-demo input:focus-visible {
+  outline: var(--lumen-focus-ring-width) solid var(--lumen-color-terminal-cursor);
+  outline-offset: calc(-1 * var(--lumen-focus-ring-width));
+}
+
+.term-screen ::selection {
+  color: var(--lumen-color-on-terminal-selection);
+  background: var(--lumen-color-terminal-selection);
+}
+
+.term-user { color: var(--lumen-color-terminal-prompt); }
+.term-path { color: var(--lumen-color-terminal-path); }
+.term-error { color: var(--lumen-color-terminal-error); }

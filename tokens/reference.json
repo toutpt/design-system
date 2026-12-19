@@ -1,5 +1,37 @@
 {
   "colors": {
+    "terminal": {
+      "$value": "#142032",
+      "$type": "color"
+    },
+    "on-terminal": {
+      "$value": "#EAF2FF",
+      "$type": "color"
+    },
+    "terminal-prompt": {
+      "$value": "#83EAB5",
+      "$type": "color"
+    },
+    "terminal-path": {
+      "$value": "#91C9FF",
+      "$type": "color"
+    },
+    "terminal-error": {
+      "$value": "#FF9898",
+      "$type": "color"
+    },
+    "terminal-cursor": {
+      "$value": "#FFD580",
+      "$type": "color"
+    },
+    "terminal-selection": {
+      "$value": "#B7D9FF",
+      "$type": "color"
+    },
+    "on-terminal-selection": {
+      "$value": "#142032",
+      "$type": "color"
+    },
     "primary": {
       "$value": "#315BD6",
       "$type": "color"

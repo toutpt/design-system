@@ -151,6 +151,19 @@ const colorGroups: { title: string; tokens: string[] }[] = [
     ],
   },
   {
+    title: "Terminal",
+    tokens: [
+      "terminal",
+      "on-terminal",
+      "terminal-prompt",
+      "terminal-path",
+      "terminal-error",
+      "terminal-cursor",
+      "terminal-selection",
+      "on-terminal-selection",
+    ],
+  },
+  {
     title: "Surfaces & text",
     tokens: [
       "surface",
@@ -198,6 +211,11 @@ const pairings = [
   { fill: "error-container", fg: "on-error-container" },
   { fill: "surface", fg: "on-surface" },
   { fill: "surface-container", fg: "on-surface" },
+  { fill: "terminal", fg: "on-terminal" },
+  { fill: "terminal", fg: "terminal-prompt" },
+  { fill: "terminal", fg: "terminal-path" },
+  { fill: "terminal", fg: "terminal-error" },
+  { fill: "terminal-selection", fg: "on-terminal-selection" },
   { fill: "inverse-surface", fg: "inverse-on-surface" },
 ];
 
