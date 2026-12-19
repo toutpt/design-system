@@ -19,6 +19,7 @@ export * from "./pagination";
 export * from "./panel";
 export * from "./popover";
 export * from "./radio";
+export * from "./range-slider";
 export * from "./select";
 export * from "./switch";
 export * from "./tabs";

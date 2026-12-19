@@ -37,6 +37,7 @@ implementation evidence.
 - [Select](components/select.md)
 - [Checkbox](components/checkbox.md)
 - [Radio](components/radio.md)
+- [Range slider](components/range-slider.md)
 - [Switch](components/switch.md)
 - [Chip](components/chip.md)
 - [Tabs](components/tabs.md)

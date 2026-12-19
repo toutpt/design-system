@@ -24,6 +24,8 @@ DTCG JSON has no built-in theme map. One file per theme under `tokens/` is the s
 
 Every token file must define:
 
+- `slider-accent` for the range thumb and active track (defaults to primary).
+
 `primary`, `on-primary`, `primary-hover`, `primary-pressed`, `secondary`, `on-secondary`, `surface`, `surface-container`, `on-surface`, `on-surface-variant`, `outline`, `outline-strong`, `error`, `on-error`, `error-hover`, `error-pressed`, `error-container`, `on-error-container`, `success`, `on-success`, `warning`, `on-warning`, `focus-ring`, `scrim`, `disabled-surface`, `disabled-on-surface`, `inverse-surface`, `inverse-on-surface`
 
 Also required: `surface-subtle`, `surface-raised`, `surface-hover`, `surface-pressed`, `surface-selected`, `on-surface-muted`, `divider`, `outline-control`, `primary-container`, `on-primary-container`, `info`, `on-info`.

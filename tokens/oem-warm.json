@@ -1,5 +1,9 @@
 {
   "colors": {
+    "slider-accent": {
+      "$value": "{colors.primary.$value}",
+      "$type": "color"
+    },
     "terminal": {
       "$value": "#281E19",
       "$type": "color"

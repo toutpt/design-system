@@ -1,0 +1,81 @@
+.RangeSlider {
+  min-inline-size: 0;
+  color: var(--lumen-color-on-surface);
+  font: var(--lumen-font-weight-body-md) var(--lumen-font-size-body-md) /
+    var(--lumen-line-height-body-md) var(--lumen-font-family-body-md);
+}
+
+.Header {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--lumen-space-md);
+  overflow-wrap: anywhere;
+}
+
+.Scale {
+  padding: var(--lumen-space-md);
+}
+
+.Input {
+  display: block;
+  margin: 0;
+  inline-size: 100%;
+  block-size: 44px;
+  accent-color: var(--lumen-color-slider-accent, var(--lumen-color-primary));
+  cursor: pointer;
+}
+
+.Input:disabled {
+  cursor: default;
+}
+
+.Input:focus-visible {
+  outline: var(--lumen-border-focus-ring);
+  outline-offset: var(--lumen-space-focus-offset);
+}
+
+.Ticks {
+  display: flex;
+  justify-content: space-between;
+  margin-inline: 8px;
+  text-align: center;
+}
+
+.Ticks > span {
+  --cell: min(5em, 100% / var(--intervals));
+  inline-size: var(--cell);
+  margin-inline: calc(var(--cell) / -2);
+  container-type: inline-size;
+  display: grid;
+  justify-content: center;
+  justify-items: center;
+  white-space: nowrap;
+}
+
+.Ticks > span::before {
+  content: "";
+  block-size: var(--lumen-space-md);
+  border-inline-start: var(--lumen-outline-width) solid currentColor;
+}
+
+.Ticks > [data-selected="true"] {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.Discrete {
+  padding-inline: 2.5em;
+}
+
+.Ticks > span > span {
+  max-inline-size: 100cqi;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@container (width < 4.5em) {
+  .Ticks > span > span {
+    display: none;
+  }
+}

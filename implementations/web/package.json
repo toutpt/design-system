@@ -8,6 +8,7 @@
     "build-storybook": "pnpm --filter @toutpt/lumen-icons run build && pnpm --filter @toutpt/lumen-web-themes run build && storybook build"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.2",
     "@storybook/addon-docs": "^11.0.2",
     "@storybook/react": "^11.0.2",
     "@storybook/react-vite": "^11.0.2",

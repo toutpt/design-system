@@ -187,7 +187,7 @@ function varsForTheme(tokens) {
         else groups.space.push([`--lumen-space-${k}`, fmt(v)]);
       }
     } else if (g === 'colors' && value === undefined) {
-      for (const [k, v] of entries(node)) groups.color.push([`--lumen-color-${k}`, fmt(v)]);
+      for (const [k, v] of entries(node)) groups.color.push([`--lumen-color-${k}`, cssValue(v)]);
     } else if (g === 'motion') {
       for (const [k, v] of entries(node)) {
         if (Array.isArray(v)) {

@@ -87,6 +87,8 @@ Validation themes and what they catch: `reference` is the baseline,
 color-only state, and `oem-warm` catches hardcoded blue, Inter, 8px radius.
 If two themes look identical, the implementation is not themed.
 
+Range sliders use colors.slider-accent (--lumen-color-slider-accent), which defaults to colors.primary in every kit.
+
 ## Required terminal colors
 
 Use the monospace `code` role on `colors.terminal`. Use `on-terminal` for commands and output, `terminal-prompt` for user and host, `terminal-path` for directories, and `terminal-error` for labeled errors. Each needs 4.5:1 contrast against `terminal`. Use `terminal-cursor` for the caret (3:1 minimum). Pair `terminal-selection` with `on-terminal-selection` (4.5:1 minimum).
