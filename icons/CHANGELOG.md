@@ -1,5 +1,11 @@
 # @toutpt/lumen-icons
 
+## 0.5.0
+
+### Minor Changes
+
+- af4a89d: Add terminal and clear-terminal icons and semantic terminal colors for every theme.
+
 ## 0.4.0
 
 ### Minor Changes

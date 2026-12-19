@@ -1,5 +1,16 @@
 # @toutpt/lumen-react
 
+## 2.8.0
+
+### Minor Changes
+
+- 3f253b0: Add RangeSlider for stepped numbers and ordered options with decorated ticks. Themes can customize the slider accent.
+
+### Patch Changes
+
+- Updated dependencies [af4a89d]
+  - @toutpt/lumen-icons@0.5.0
+
 ## 2.7.0
 
 ### Minor Changes

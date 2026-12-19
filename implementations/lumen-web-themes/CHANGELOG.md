@@ -1,5 +1,12 @@
 # @toutpt/lumen-web-themes
 
+## 0.9.0
+
+### Minor Changes
+
+- 3f253b0: Add RangeSlider for stepped numbers and ordered options with decorated ticks. Themes can customize the slider accent.
+- af4a89d: Add terminal and clear-terminal icons and semantic terminal colors for every theme.
+
 ## 0.8.0
 
 ### Minor Changes
