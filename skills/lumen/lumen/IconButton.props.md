@@ -2,6 +2,8 @@ Props of the `IconButton` component (`@toutpt/lumen-react`). Self-contained file
 
 This component is **not customizable**: `className` and `style` are typed `never` and must not be passed. Styling comes only from semantic theme tokens (see `theming.md` in this folder).
 
+Icon buttons do not shrink in flex layouts; the containing row should wrap or scroll when space is limited.
+
 Inherits: `extends Omit<
     ButtonProps,
     "type" | "children" | "aria-label" | "className" | "style"

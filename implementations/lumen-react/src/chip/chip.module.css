@@ -1,5 +1,6 @@
 .Chip {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   gap: var(--lumen-space-xs);
   box-sizing: border-box;

@@ -1,5 +1,6 @@
 .IconButton {
   display: inline-flex;
+  flex-shrink: 0;
 }
 
 /* Square target: equal padding on all sides around the 20px glyph. The

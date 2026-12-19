@@ -21,6 +21,7 @@ Inspiration: [shadcn/ui Button](https://ui.shadcn.com/docs/components/button)
   with a strong outline), `quiet` (no border, default body background with
   the default body text color). The deprecated `tertiary` variant is
   automatically rendered as `quiet`.
+- Icon buttons do not shrink when placed in a constrained flex row.
 - Space and Enter activate. Show hover and pressed states without using them
   as a substitute for visible keyboard focus (2px `focus-ring` outline offset
   by `spacing.focus-offset`).

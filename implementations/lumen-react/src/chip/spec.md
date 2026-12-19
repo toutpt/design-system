@@ -19,6 +19,8 @@ visible check mark).
   `aria-pressed`.
 - The visible pill is 32px high; its hit target is at least
   `spacing.target` high. Maintain at least 8px between adjacent targets.
+- Chips do not shrink in constrained flex rows, preserving the label and pill
+  shape; allow the row to wrap or scroll when space is limited.
 - Labels use `label-md`. Selected chips use primary/on-primary and must also
   expose selected state semantically.
 - Space and Enter toggle the chip. A group of chips may allow multiple

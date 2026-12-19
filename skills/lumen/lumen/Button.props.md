@@ -2,6 +2,8 @@ Props of the `Button` component (`@toutpt/lumen-react`). Self-contained file; re
 
 This component is **not customizable**: `className` and `style` are typed `never` and must not be passed. Styling comes only from semantic theme tokens (see `theming.md` in this folder).
 
+Button items do not shrink in flex layouts; the containing row should wrap or scroll when space is limited.
+
 Inherits: `extends Omit<ComponentPropsWithoutRef<"button">, "className" | "style">`.
 
 Excluded (typed `never`): `className`, `style`.

@@ -2,6 +2,8 @@ Props of the `Chip` component (`@toutpt/lumen-react`). Self-contained file; rege
 
 This component is **not customizable**: `className` and `style` are typed `never` and must not be passed. Styling comes only from semantic theme tokens (see `theming.md` in this folder).
 
+Chip items do not shrink in flex layouts; the containing row should wrap or scroll when space is limited.
+
 Excluded (typed `never`): `className`, `style`.
 
 # children

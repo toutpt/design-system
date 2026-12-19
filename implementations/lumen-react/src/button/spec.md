@@ -33,6 +33,8 @@ that replaces the label).
   pointer-adaptive on web: **48px on coarse pointers** (touch) and **32px on
   fine pointers** (mouse/trackpad), with no component code change — height
   follows `spacing.target` and `spacing.md` padding.
+- Buttons do not shrink when placed in a constrained flex row; let the
+  container wrap or scroll rather than compressing the action.
 - An optional leading icon is 20px and decorative when the label already
   conveys the action. Icon-only actions use [Icon button](icon-button.md).
 - Space and Enter activate. Pointer down shows pressed; keyboard navigation
