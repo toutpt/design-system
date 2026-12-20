@@ -1,5 +1,11 @@
 # @toutpt/lumen-react
 
+## 2.8.1
+
+### Patch Changes
+
+- f6509f2: Prevent controls from shrinking in flex layouts
+
 ## 2.8.0
 
 ### Minor Changes
