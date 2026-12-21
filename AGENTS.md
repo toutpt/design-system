@@ -33,7 +33,7 @@ When asked to “check theming”, confirm layout, type, and components resolve 
 
 ## Accessibility
 
-Follow `specs/02-accessibility.md`. Do not use color as the only state cue. Visible focus is required. Minimum target size is 44×44 CSS px (or platform equivalent). Do not disable zoom on web. Prefer platform semantics (roles, names, states) over fake widgets.
+Follow `specs/02-accessibility.md`. Do not use color as the only state cue. Visible focus is required. Minimum target size is 44×44 CSS px on touch/coarse pointers and 32×32 CSS px on desktop fine pointers (mouse/trackpad), both driven by `spacing.target` (or platform equivalent). Do not disable zoom on web. Prefer platform semantics (roles, names, states) over fake widgets.
 
 ## Screenshots
 

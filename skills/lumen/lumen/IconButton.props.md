@@ -11,6 +11,11 @@ Inherits: `extends Omit<
 
 Excluded (typed `never`): `className`, `style`.
 
+# loading
+
+- Type: `boolean` (optional, default `false`)
+- Loading state: replaces the icon with a 20px spinner while keeping the accessible name and the full target size. Sets `aria-busy` and uses the native `disabled` attribute, so a focused button loses focus when loading starts. A loading icon button cannot be activated.
+
 # children
 
 - Type: `ReactNode` (required)

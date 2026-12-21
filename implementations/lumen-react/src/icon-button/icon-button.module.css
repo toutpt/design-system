@@ -70,3 +70,29 @@
   inline-size: 20px;
   block-size: 20px;
 }
+
+.Spinner {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.Spinner svg {
+  inline-size: 20px;
+  block-size: 20px;
+  animation: lumen-icon-button-spin 1s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Spinner svg {
+    animation: none;
+  }
+}
+
+@keyframes lumen-icon-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

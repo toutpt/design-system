@@ -13,3 +13,7 @@ import { IconButton } from "@toutpt/lumen-react";
 ```tsx
 <IconButton variant="quiet" aria-label="Favorite">...</IconButton>
 ```
+
+```tsx
+<IconButton variant="primary" aria-label="Save" loading>...</IconButton>
+```

@@ -15,6 +15,8 @@ Icon buttons provide a compact action without a visible text label.
 - Space and Enter activate. Show hover and pressed states without using them
   as a substitute for visible keyboard focus.
 - Disabled icon buttons expose native disabled state and cannot activate.
+- Loading replaces the icon with a spinner, keeps the accessible name and the
+  full target size, sets `aria-busy`, and cannot activate.
 - If the action needs clarification, provide a supplementary tooltip, not as
   the accessible name.
 

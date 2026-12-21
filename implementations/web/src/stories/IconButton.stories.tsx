@@ -14,6 +14,7 @@ const meta: Meta<typeof IconButton> = {
     },
     "aria-label": { control: "text", description: "Accessible name (required)" },
     disabled: { control: "boolean", description: "Disabled state" },
+    loading: { control: "boolean", description: "Loading state with spinner" },
   },
 };
 
@@ -55,9 +56,13 @@ export const Disabled: Story = {
   args: { variant: "primary", disabled: true, "aria-label": "Delete item", children: TrashIcon },
 };
 
+export const Loading: Story = {
+  args: { variant: "primary", loading: true, "aria-label": "Saving", children: TrashIcon },
+};
+
 export const AllVariants: Story = {
   play: async ({ canvasElement }) => {
-    await expect(canvasElement.querySelectorAll("button svg")).toHaveLength(4);
+    await expect(canvasElement.querySelectorAll("button svg")).toHaveLength(5);
   },
   render: () => (
     <div style={{ display: "flex", gap: "0.75rem", alignItems: "center" }}>
@@ -65,6 +70,7 @@ export const AllVariants: Story = {
       <IconButton variant="secondary" aria-label="Edit">{EditIcon}</IconButton>
       <IconButton variant="quiet" aria-label="Favorite">{StarIcon}</IconButton>
       <IconButton variant="primary" aria-label="Delete" disabled>{TrashIcon}</IconButton>
+      <IconButton variant="primary" aria-label="Saving" loading>{TrashIcon}</IconButton>
     </div>
   ),
 };

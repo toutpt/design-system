@@ -27,6 +27,11 @@ Inspiration: [shadcn/ui Button](https://ui.shadcn.com/docs/components/button)
   by `spacing.focus-offset`).
 - Disabled icon buttons expose the native disabled state, use disabled tokens,
   and cannot activate.
+- Loading replaces the icon with a 20px spinner, keeps the accessible name
+  and the full target size, sets `aria-busy`, and cannot activate. It uses the
+  native `disabled` attribute (same as Button), so a focused button loses
+  focus when loading starts. Reduced motion stops the spinner animation; the
+  loading state is also conveyed by the spinner shape, not color alone.
 - If the action needs clarification, provide a supplementary tooltip, not as
   the accessible name.
 
