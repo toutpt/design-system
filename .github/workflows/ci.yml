@@ -27,7 +27,7 @@ jobs:
         run: pnpm build
 
       - name: Test icon inventory and exports
-        run: node --test icons/scripts/*.test.mjs
+        run: pnpm --filter @toutpt/lumen-icons run test
 
       - name: Test lumen-react
         run: pnpm --filter @toutpt/lumen-react run test

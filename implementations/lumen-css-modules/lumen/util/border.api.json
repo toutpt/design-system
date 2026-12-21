@@ -1,4 +1,23 @@
 {
   "name": "Border",
-  "props": []
+  "props": [
+    {
+      "name": "border",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from border.module.css"
+    },
+    {
+      "name": "border-strong",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from border.module.css"
+    },
+    {
+      "name": "border-0",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from border.module.css"
+    }
+  ]
 }

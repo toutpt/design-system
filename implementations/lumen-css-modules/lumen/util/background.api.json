@@ -1,4 +1,155 @@
 {
   "name": "Background",
-  "props": []
+  "props": [
+    {
+      "name": "bg-primary",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from background.module.css"
+    },
+    {
+      "name": "bg-on-primary",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from background.module.css"
+    },
+    {
+      "name": "bg-secondary",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from background.module.css"
+    },
+    {
+      "name": "bg-on-secondary",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from background.module.css"
+    },
+    {
+      "name": "bg-surface",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from background.module.css"
+    },
+    {
+      "name": "bg-surface-container",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from background.module.css"
+    },
+    {
+      "name": "bg-on-surface",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from background.module.css"
+    },
+    {
+      "name": "bg-on-surface-variant",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from background.module.css"
+    },
+    {
+      "name": "bg-outline",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from background.module.css"
+    },
+    {
+      "name": "bg-outline-strong",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from background.module.css"
+    },
+    {
+      "name": "bg-error",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from background.module.css"
+    },
+    {
+      "name": "bg-on-error",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from background.module.css"
+    },
+    {
+      "name": "bg-error-container",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from background.module.css"
+    },
+    {
+      "name": "bg-on-error-container",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from background.module.css"
+    },
+    {
+      "name": "bg-success",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from background.module.css"
+    },
+    {
+      "name": "bg-on-success",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from background.module.css"
+    },
+    {
+      "name": "bg-warning",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from background.module.css"
+    },
+    {
+      "name": "bg-on-warning",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from background.module.css"
+    },
+    {
+      "name": "bg-inverse-surface",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from background.module.css"
+    },
+    {
+      "name": "bg-inverse-on-surface",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from background.module.css"
+    },
+    {
+      "name": "bg-scrim",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from background.module.css"
+    },
+    {
+      "name": "bg-focus-ring",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from background.module.css"
+    },
+    {
+      "name": "bg-disabled-surface",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from background.module.css"
+    },
+    {
+      "name": "bg-disabled-on-surface",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from background.module.css"
+    },
+    {
+      "name": "bg-transparent",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from background.module.css"
+    }
+  ]
 }

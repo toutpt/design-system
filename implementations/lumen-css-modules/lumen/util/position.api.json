@@ -1,4 +1,203 @@
 {
   "name": "Position",
-  "props": []
+  "props": [
+    {
+      "name": "static",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from position.module.css"
+    },
+    {
+      "name": "relative",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from position.module.css"
+    },
+    {
+      "name": "absolute",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from position.module.css"
+    },
+    {
+      "name": "fixed",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from position.module.css"
+    },
+    {
+      "name": "sticky",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from position.module.css"
+    },
+    {
+      "name": "inset-0",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from position.module.css"
+    },
+    {
+      "name": "inset-auto",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from position.module.css"
+    },
+    {
+      "name": "inset-x-0",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from position.module.css"
+    },
+    {
+      "name": "inset-y-0",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from position.module.css"
+    },
+    {
+      "name": "top-0",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from position.module.css"
+    },
+    {
+      "name": "right-0",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from position.module.css"
+    },
+    {
+      "name": "bottom-0",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from position.module.css"
+    },
+    {
+      "name": "left-0",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from position.module.css"
+    },
+    {
+      "name": "inset-s",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from position.module.css"
+    },
+    {
+      "name": "inset-m",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from position.module.css"
+    },
+    {
+      "name": "inset-l",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from position.module.css"
+    },
+    {
+      "name": "inset-xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from position.module.css"
+    },
+    {
+      "name": "-top-s",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from position.module.css"
+    },
+    {
+      "name": "-right-s",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from position.module.css"
+    },
+    {
+      "name": "-bottom-s",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from position.module.css"
+    },
+    {
+      "name": "-left-s",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from position.module.css"
+    },
+    {
+      "name": "-top-m",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from position.module.css"
+    },
+    {
+      "name": "-right-m",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from position.module.css"
+    },
+    {
+      "name": "-bottom-m",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from position.module.css"
+    },
+    {
+      "name": "-left-m",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from position.module.css"
+    },
+    {
+      "name": "-top-l",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from position.module.css"
+    },
+    {
+      "name": "-right-l",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from position.module.css"
+    },
+    {
+      "name": "-bottom-l",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from position.module.css"
+    },
+    {
+      "name": "-left-l",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from position.module.css"
+    },
+    {
+      "name": "-top-xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from position.module.css"
+    },
+    {
+      "name": "-right-xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from position.module.css"
+    },
+    {
+      "name": "-bottom-xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from position.module.css"
+    },
+    {
+      "name": "-left-xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from position.module.css"
+    }
+  ]
 }

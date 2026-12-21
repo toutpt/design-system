@@ -21,6 +21,7 @@ export * from "./popover";
 export * from "./radio";
 export * from "./range-slider";
 export * from "./select";
+export * from "./status-dot";
 export * from "./switch";
 export * from "./tabs";
 export * from "./text-input";

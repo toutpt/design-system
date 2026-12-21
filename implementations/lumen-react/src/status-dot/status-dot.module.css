@@ -1,0 +1,26 @@
+/* 8px (spacing.sm) circle filled with the semantic color of its variant. */
+.StatusDot {
+  display: block;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  inline-size: var(--lumen-space-sm);
+  block-size: var(--lumen-space-sm);
+  border-radius: var(--lumen-radius-full);
+  background-color: var(--lumen-color-info);
+}
+
+.StatusDot[data-variant="success"] {
+  background-color: var(--lumen-color-success);
+}
+
+.StatusDot[data-variant="alert"] {
+  background-color: var(--lumen-color-error);
+}
+
+.StatusDot[data-variant="info"] {
+  background-color: var(--lumen-color-info);
+}
+
+.StatusDot[data-variant="warning"] {
+  background-color: var(--lumen-color-warning);
+}

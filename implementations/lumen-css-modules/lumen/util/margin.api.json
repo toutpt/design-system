@@ -1,4 +1,353 @@
 {
   "name": "Margin",
-  "props": []
+  "props": [
+    {
+      "name": "m-none",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "mx-none",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "my-none",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "mt-none",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "mr-none",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "mb-none",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "ml-none",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "m-xs",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "mx-xs",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "my-xs",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "mt-xs",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "mr-xs",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "mb-xs",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "ml-xs",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "m-sm",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "mx-sm",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "my-sm",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "mt-sm",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "mr-sm",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "mb-sm",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "ml-sm",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "m-md",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "mx-md",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "my-md",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "mt-md",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "mr-md",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "mb-md",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "ml-md",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "m-lg",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "mx-lg",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "my-lg",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "mt-lg",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "mr-lg",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "mb-lg",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "ml-lg",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "m-xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "mx-xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "my-xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "mt-xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "mr-xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "mb-xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "ml-xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "m-2xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "mx-2xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "my-2xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "mt-2xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "mr-2xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "mb-2xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "ml-2xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "m-3xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "mx-3xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "my-3xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "mt-3xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "mr-3xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "mb-3xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "ml-3xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "m-auto",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    },
+    {
+      "name": "mx-auto",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from margin.module.css"
+    }
+  ]
 }

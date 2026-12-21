@@ -1,4 +1,281 @@
 {
   "name": "Flex",
-  "props": []
+  "props": [
+    {
+      "name": "flex-row",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "flex-row-reverse",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "flex-col",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "flex-col-reverse",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "flex-wrap",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "flex-wrap-reverse",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "flex-nowrap",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "flex-1",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "flex-auto",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "flex-initial",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "flex-none",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "grow",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "grow-0",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "shrink",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "shrink-0",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "items-start",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "items-center",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "items-end",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "items-baseline",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "items-stretch",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "justify-start",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "justify-center",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "justify-end",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "justify-between",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "justify-around",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "justify-evenly",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "content-start",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "content-center",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "content-end",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "content-between",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "content-around",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "content-evenly",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "content-stretch",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "self-auto",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "self-start",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "self-center",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "self-end",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "self-stretch",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "gap-none",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "gap-xs",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "gap-sm",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "gap-md",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "gap-lg",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "gap-xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "gap-2xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    },
+    {
+      "name": "gap-3xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from flex.module.css"
+    }
+  ]
 }

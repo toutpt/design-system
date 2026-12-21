@@ -1,4 +1,41 @@
 {
   "name": "Layer",
-  "props": []
+  "props": [
+    {
+      "name": "z-base",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from layer.module.css"
+    },
+    {
+      "name": "z-backdrop",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from layer.module.css"
+    },
+    {
+      "name": "z-modal",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from layer.module.css"
+    },
+    {
+      "name": "z-overlay",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from layer.module.css"
+    },
+    {
+      "name": "z-highest",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from layer.module.css"
+    },
+    {
+      "name": "z-maximum",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from layer.module.css"
+    }
+  ]
 }

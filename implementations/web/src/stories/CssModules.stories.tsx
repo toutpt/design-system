@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { clx } from "@toutpt/lumen-css-modules";
+import { Button, StatusDot } from "@toutpt/lumen-react";
 import "@toutpt/lumen-web-themes/themes.css";
 
 const meta: Meta = {
@@ -106,6 +107,42 @@ export const SizingAndPosition: Story = {
             absolute top-0 right-0
           </div>
           <span className={clx("body-sm", "p-md", "block")}>relative parent, h-3xl</span>
+        </div>
+      </Section>
+      <Section title="position: inset-0 / inset-s / inset-m / inset-l / inset-xl">
+        <div className={clx("flex", "gap-md")}>
+          {(["inset-0", "inset-s", "inset-m", "inset-l", "inset-xl"] as const).map((inset) => (
+            <div
+              key={inset}
+              className={clx("relative", "border", "rounded-sm", "bg-surface-container")}
+              style={{ inlineSize: "8rem", blockSize: "8rem" }}
+            >
+              <div className={clx("absolute", inset, "bg-primary", "rounded-sm")} />
+              <code className={clx("caption", "absolute", "bottom-0", "left-0", "p-xs")}>{inset}</code>
+            </div>
+          ))}
+        </div>
+      </Section>
+      <Section title="position: negative offsets (-top-* -right-* / -bottom-* -left-*)">
+        <div className={clx("flex", "flex-wrap", "gap-3xl", "p-2xl")}>
+          {(["s", "m", "l", "xl"] as const).map((size) => (
+            <div key={`top-${size}`} className={clx("relative", "flex", "w-fit")}>
+              <Button>{`-top-${size} -right-${size}`}</Button>
+              <div className={clx("absolute", `-top-${size}`, `-right-${size}`)}>
+                <StatusDot variant="info" label="New" />
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className={clx("flex", "flex-wrap", "gap-3xl", "p-2xl")}>
+          {(["s", "m", "l", "xl"] as const).map((size) => (
+            <div key={`bottom-${size}`} className={clx("relative", "flex", "w-fit")}>
+              <Button>{`-bottom-${size} -left-${size}`}</Button>
+              <div className={clx("absolute", `-bottom-${size}`, `-left-${size}`)}>
+                <StatusDot variant="info" label="New" />
+              </div>
+            </div>
+          ))}
         </div>
       </Section>
     </div>

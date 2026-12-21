@@ -12,6 +12,26 @@ type Css = {
   "right-0": string;
   "bottom-0": string;
   "left-0": string;
+  "inset-s": string;
+  "inset-m": string;
+  "inset-l": string;
+  "inset-xl": string;
+  "-top-s": string;
+  "-right-s": string;
+  "-bottom-s": string;
+  "-left-s": string;
+  "-top-m": string;
+  "-right-m": string;
+  "-bottom-m": string;
+  "-left-m": string;
+  "-top-l": string;
+  "-right-l": string;
+  "-bottom-l": string;
+  "-left-l": string;
+  "-top-xl": string;
+  "-right-xl": string;
+  "-bottom-xl": string;
+  "-left-xl": string;
 };
 
 declare const classes: Css;

@@ -1,4 +1,341 @@
 {
   "name": "Padding",
-  "props": []
+  "props": [
+    {
+      "name": "p-none",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "px-none",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "py-none",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "pt-none",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "pr-none",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "pb-none",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "pl-none",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "p-xs",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "px-xs",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "py-xs",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "pt-xs",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "pr-xs",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "pb-xs",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "pl-xs",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "p-sm",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "px-sm",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "py-sm",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "pt-sm",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "pr-sm",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "pb-sm",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "pl-sm",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "p-md",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "px-md",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "py-md",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "pt-md",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "pr-md",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "pb-md",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "pl-md",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "p-lg",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "px-lg",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "py-lg",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "pt-lg",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "pr-lg",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "pb-lg",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "pl-lg",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "p-xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "px-xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "py-xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "pt-xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "pr-xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "pb-xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "pl-xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "p-2xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "px-2xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "py-2xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "pt-2xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "pr-2xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "pb-2xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "pl-2xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "p-3xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "px-3xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "py-3xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "pt-3xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "pr-3xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "pb-3xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    },
+    {
+      "name": "pl-3xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from padding.module.css"
+    }
+  ]
 }

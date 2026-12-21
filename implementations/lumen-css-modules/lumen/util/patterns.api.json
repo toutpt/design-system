@@ -1,4 +1,29 @@
 {
   "name": "Patterns",
-  "props": []
+  "props": [
+    {
+      "name": "disclosure-target",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from patterns.module.css"
+    },
+    {
+      "name": "disclosure-trigger",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from patterns.module.css"
+    },
+    {
+      "name": "focusable-target",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from patterns.module.css"
+    },
+    {
+      "name": "focusable-trigger",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from patterns.module.css"
+    }
+  ]
 }

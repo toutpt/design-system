@@ -49,3 +49,83 @@
 .left-0 {
   inset-inline-start: 0;
 }
+
+.inset-s {
+  inset: var(--lumen-space-sm);
+}
+
+.inset-m {
+  inset: var(--lumen-space-md);
+}
+
+.inset-l {
+  inset: var(--lumen-space-lg);
+}
+
+.inset-xl {
+  inset: var(--lumen-space-xl);
+}
+
+.\-top-s {
+  inset-block-start: calc(-1 * var(--lumen-space-sm));
+}
+
+.\-right-s {
+  inset-inline-end: calc(-1 * var(--lumen-space-sm));
+}
+
+.\-bottom-s {
+  inset-block-end: calc(-1 * var(--lumen-space-sm));
+}
+
+.\-left-s {
+  inset-inline-start: calc(-1 * var(--lumen-space-sm));
+}
+
+.\-top-m {
+  inset-block-start: calc(-1 * var(--lumen-space-md));
+}
+
+.\-right-m {
+  inset-inline-end: calc(-1 * var(--lumen-space-md));
+}
+
+.\-bottom-m {
+  inset-block-end: calc(-1 * var(--lumen-space-md));
+}
+
+.\-left-m {
+  inset-inline-start: calc(-1 * var(--lumen-space-md));
+}
+
+.\-top-l {
+  inset-block-start: calc(-1 * var(--lumen-space-lg));
+}
+
+.\-right-l {
+  inset-inline-end: calc(-1 * var(--lumen-space-lg));
+}
+
+.\-bottom-l {
+  inset-block-end: calc(-1 * var(--lumen-space-lg));
+}
+
+.\-left-l {
+  inset-inline-start: calc(-1 * var(--lumen-space-lg));
+}
+
+.\-top-xl {
+  inset-block-start: calc(-1 * var(--lumen-space-xl));
+}
+
+.\-right-xl {
+  inset-inline-end: calc(-1 * var(--lumen-space-xl));
+}
+
+.\-bottom-xl {
+  inset-block-end: calc(-1 * var(--lumen-space-xl));
+}
+
+.\-left-xl {
+  inset-inline-start: calc(-1 * var(--lumen-space-xl));
+}

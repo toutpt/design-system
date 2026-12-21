@@ -1,4 +1,41 @@
 {
   "name": "Radius",
-  "props": []
+  "props": [
+    {
+      "name": "rounded-none",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from radius.module.css"
+    },
+    {
+      "name": "rounded-sm",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from radius.module.css"
+    },
+    {
+      "name": "rounded-md",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from radius.module.css"
+    },
+    {
+      "name": "rounded-lg",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from radius.module.css"
+    },
+    {
+      "name": "rounded-xl",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from radius.module.css"
+    },
+    {
+      "name": "rounded-full",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from radius.module.css"
+    }
+  ]
 }

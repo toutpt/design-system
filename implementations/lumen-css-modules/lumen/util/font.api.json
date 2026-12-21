@@ -1,4 +1,71 @@
 {
   "name": "Font",
-  "props": []
+  "props": [
+    {
+      "name": "display",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from font.module.css"
+    },
+    {
+      "name": "headline-lg",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from font.module.css"
+    },
+    {
+      "name": "headline-md",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from font.module.css"
+    },
+    {
+      "name": "headline-sm",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from font.module.css"
+    },
+    {
+      "name": "title-md",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from font.module.css"
+    },
+    {
+      "name": "body-lg",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from font.module.css"
+    },
+    {
+      "name": "body-md",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from font.module.css"
+    },
+    {
+      "name": "body-sm",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from font.module.css"
+    },
+    {
+      "name": "label-lg",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from font.module.css"
+    },
+    {
+      "name": "label-md",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from font.module.css"
+    },
+    {
+      "name": "caption",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from font.module.css"
+    }
+  ]
 }

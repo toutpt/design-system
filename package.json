@@ -4,6 +4,13 @@
   "description": "OEM-themable design system specifications plus the React implementation.",
   "scripts": {
     "build": "pnpm -r --if-present run build",
+    "lint": "pnpm -r --if-present run lint",
+    "format:check": "pnpm -r --if-present run format:check",
+    "format:write": "pnpm -r --if-present run format:write",
+    "test": "pnpm -r --if-present run test",
+    "test:pack": "pnpm -r --if-present run test:pack",
+    "doctor": "node tools/lumen-cli/lib/cli.js doctor",
+    "check": "pnpm build && pnpm lint && pnpm format:check && pnpm test && pnpm test:pack && pnpm doctor",
     "changeset": "changeset",
     "version-packages": "changeset version",
     "release": "pnpm build && changeset publish",

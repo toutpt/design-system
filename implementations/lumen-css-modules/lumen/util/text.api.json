@@ -1,4 +1,239 @@
 {
   "name": "Text",
-  "props": []
+  "props": [
+    {
+      "name": "text-start",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from text.module.css"
+    },
+    {
+      "name": "text-center",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from text.module.css"
+    },
+    {
+      "name": "text-end",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from text.module.css"
+    },
+    {
+      "name": "text-justify",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from text.module.css"
+    },
+    {
+      "name": "underline",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from text.module.css"
+    },
+    {
+      "name": "line-through",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from text.module.css"
+    },
+    {
+      "name": "no-underline",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from text.module.css"
+    },
+    {
+      "name": "uppercase",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from text.module.css"
+    },
+    {
+      "name": "lowercase",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from text.module.css"
+    },
+    {
+      "name": "capitalize",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from text.module.css"
+    },
+    {
+      "name": "truncate",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from text.module.css"
+    },
+    {
+      "name": "whitespace-nowrap",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from text.module.css"
+    },
+    {
+      "name": "whitespace-pre",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from text.module.css"
+    },
+    {
+      "name": "whitespace-pre-wrap",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from text.module.css"
+    },
+    {
+      "name": "whitespace-pre-line",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from text.module.css"
+    },
+    {
+      "name": "text-primary",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from text.module.css"
+    },
+    {
+      "name": "text-on-primary",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from text.module.css"
+    },
+    {
+      "name": "text-secondary",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from text.module.css"
+    },
+    {
+      "name": "text-on-secondary",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from text.module.css"
+    },
+    {
+      "name": "text-surface",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from text.module.css"
+    },
+    {
+      "name": "text-surface-container",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from text.module.css"
+    },
+    {
+      "name": "text-on-surface",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from text.module.css"
+    },
+    {
+      "name": "text-on-surface-variant",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from text.module.css"
+    },
+    {
+      "name": "text-outline",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from text.module.css"
+    },
+    {
+      "name": "text-outline-strong",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from text.module.css"
+    },
+    {
+      "name": "text-error",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from text.module.css"
+    },
+    {
+      "name": "text-on-error",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from text.module.css"
+    },
+    {
+      "name": "text-error-container",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from text.module.css"
+    },
+    {
+      "name": "text-on-error-container",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from text.module.css"
+    },
+    {
+      "name": "text-success",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from text.module.css"
+    },
+    {
+      "name": "text-on-success",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from text.module.css"
+    },
+    {
+      "name": "text-warning",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from text.module.css"
+    },
+    {
+      "name": "text-on-warning",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from text.module.css"
+    },
+    {
+      "name": "text-inverse-surface",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from text.module.css"
+    },
+    {
+      "name": "text-inverse-on-surface",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from text.module.css"
+    },
+    {
+      "name": "text-scrim",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from text.module.css"
+    },
+    {
+      "name": "text-focus-ring",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from text.module.css"
+    },
+    {
+      "name": "text-disabled-surface",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from text.module.css"
+    },
+    {
+      "name": "text-disabled-on-surface",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from text.module.css"
+    }
+  ]
 }

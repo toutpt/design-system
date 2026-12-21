@@ -22,6 +22,7 @@ Component index of `@toutpt/lumen-react`. One line per component. Self-contained
 - **Popover** (`popover`) — Popovers are trigger-anchored floating panels that can contain interactive content, unlike tooltips.
 - **Radio** (`radio`) — Radio buttons select exactly one option from a group.
 - **Select** (`select`) — Select lets the user pick one option from a list, triggered by a button.
+- **StatusDot** (`status-dot`) — A status dot is a small colored circle that indicates a state: green for online, red for alert, blue for new, amber for warning.
 - **RangeSlider** (`range-slider`) — Pick a stepped number or an ordered option.
 - **Switch** (`switch`) — Switches immediately enable or disable a setting.
 - **Tabs** (`tabs`) — Tabs switch between peer views within the same context.

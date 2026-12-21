@@ -1,4 +1,653 @@
 {
   "name": "Grid",
-  "props": []
+  "props": [
+    {
+      "name": "justify-items-start",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "justify-items-end",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "justify-items-end-safe",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "justify-items-center",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "justify-items-safe-center",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "justify-items-stretch",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "justify-items-normal",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "grid-flow-row",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "grid-flow-col",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "grid-flow-dense",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "grid-flow-row-dense",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "grid-flow-col-dense",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "grid-cols-none",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "grid-cols-1",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "grid-cols-2",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "grid-cols-3",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "grid-cols-4",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "grid-cols-5",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "grid-cols-6",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "grid-cols-7",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "grid-cols-8",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "grid-cols-9",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "grid-cols-10",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "grid-cols-11",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "grid-cols-12",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "grid-cols-subgrid",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "grid-rows-subgrid",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "grid-rows-none",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "grid-rows-1",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "grid-rows-2",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "grid-rows-3",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "grid-rows-4",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "auto-cols-auto",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "auto-cols-min",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "auto-cols-max",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "auto-cols-fr",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "auto-rows-auto",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "auto-rows-min",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "auto-rows-max",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "auto-rows-fr",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-span-1",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-span-2",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-span-3",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-span-4",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-span-5",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-span-6",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-span-7",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-span-8",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-span-9",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-span-10",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-span-11",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-span-12",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-span-full",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-start-1",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-start-2",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-start-3",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-start-4",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-start-5",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-start-6",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-start-7",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-start-8",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-start-9",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-start-10",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-start-11",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-start-12",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-end-1",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-end-2",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-end-3",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-end-4",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-end-5",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-end-6",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-end-7",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-end-8",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-end-9",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-end-10",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-end-11",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-end-12",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "-col-end-1",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-auto",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-1",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-2",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-3",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-4",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-5",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-6",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-7",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-8",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-9",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-10",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-11",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "col-12",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "row-span-1",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "row-span-2",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "row-span-3",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "row-span-4",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "row-start-1",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "row-start-2",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "row-start-3",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "row-start-4",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "row-end-1",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "row-end-2",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "row-end-3",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "row-end-4",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "row-auto",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "row-1",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "row-2",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "row-3",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    },
+    {
+      "name": "row-4",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from grid.module.css"
+    }
+  ]
 }

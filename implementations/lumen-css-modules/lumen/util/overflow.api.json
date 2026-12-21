@@ -1,4 +1,77 @@
 {
   "name": "Overflow",
-  "props": []
+  "props": [
+    {
+      "name": "overflow-visible",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from overflow.module.css"
+    },
+    {
+      "name": "overflow-hidden",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from overflow.module.css"
+    },
+    {
+      "name": "overflow-scroll",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from overflow.module.css"
+    },
+    {
+      "name": "overflow-auto",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from overflow.module.css"
+    },
+    {
+      "name": "overflow-x-visible",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from overflow.module.css"
+    },
+    {
+      "name": "overflow-x-hidden",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from overflow.module.css"
+    },
+    {
+      "name": "overflow-x-scroll",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from overflow.module.css"
+    },
+    {
+      "name": "overflow-x-auto",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from overflow.module.css"
+    },
+    {
+      "name": "overflow-y-visible",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from overflow.module.css"
+    },
+    {
+      "name": "overflow-y-hidden",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from overflow.module.css"
+    },
+    {
+      "name": "overflow-y-scroll",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from overflow.module.css"
+    },
+    {
+      "name": "overflow-y-auto",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from overflow.module.css"
+    }
+  ]
 }

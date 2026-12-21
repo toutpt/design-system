@@ -1,4 +1,113 @@
 {
   "name": "Sizing",
-  "props": []
+  "props": [
+    {
+      "name": "w-0",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from sizing.module.css"
+    },
+    {
+      "name": "h-0",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from sizing.module.css"
+    },
+    {
+      "name": "w-auto",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from sizing.module.css"
+    },
+    {
+      "name": "h-auto",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from sizing.module.css"
+    },
+    {
+      "name": "w-full",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from sizing.module.css"
+    },
+    {
+      "name": "h-full",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from sizing.module.css"
+    },
+    {
+      "name": "w-screen",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from sizing.module.css"
+    },
+    {
+      "name": "h-screen",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from sizing.module.css"
+    },
+    {
+      "name": "w-fit",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from sizing.module.css"
+    },
+    {
+      "name": "h-fit",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from sizing.module.css"
+    },
+    {
+      "name": "w-min",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from sizing.module.css"
+    },
+    {
+      "name": "h-min",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from sizing.module.css"
+    },
+    {
+      "name": "w-max",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from sizing.module.css"
+    },
+    {
+      "name": "h-max",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from sizing.module.css"
+    },
+    {
+      "name": "min-w-0",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from sizing.module.css"
+    },
+    {
+      "name": "min-h-0",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from sizing.module.css"
+    },
+    {
+      "name": "min-w-target",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from sizing.module.css"
+    },
+    {
+      "name": "min-h-target",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from sizing.module.css"
+    }
+  ]
 }

@@ -1,4 +1,113 @@
 {
   "name": "Layout",
-  "props": []
+  "props": [
+    {
+      "name": "float-start",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from layout.module.css"
+    },
+    {
+      "name": "float-end",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from layout.module.css"
+    },
+    {
+      "name": "float-none",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from layout.module.css"
+    },
+    {
+      "name": "clear-start",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from layout.module.css"
+    },
+    {
+      "name": "clear-end",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from layout.module.css"
+    },
+    {
+      "name": "clear-both",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from layout.module.css"
+    },
+    {
+      "name": "clear-none",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from layout.module.css"
+    },
+    {
+      "name": "isolate",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from layout.module.css"
+    },
+    {
+      "name": "object-contain",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from layout.module.css"
+    },
+    {
+      "name": "object-cover",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from layout.module.css"
+    },
+    {
+      "name": "object-fill",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from layout.module.css"
+    },
+    {
+      "name": "object-none",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from layout.module.css"
+    },
+    {
+      "name": "object-scale-down",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from layout.module.css"
+    },
+    {
+      "name": "box-border",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from layout.module.css"
+    },
+    {
+      "name": "box-content",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from layout.module.css"
+    },
+    {
+      "name": "visible",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from layout.module.css"
+    },
+    {
+      "name": "invisible",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from layout.module.css"
+    },
+    {
+      "name": "container",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from layout.module.css"
+    }
+  ]
 }

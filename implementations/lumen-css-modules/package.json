@@ -31,6 +31,7 @@
     "cp:css": "cpx \"src/**/*.css\" lib",
     "cp:css:watch": "cpx \"src/**/*.css\" lib --watch",
     "stylelint": "stylelint \"src/**/*.css\"",
+    "lint": "pnpm run stylelint",
     "stylelint:fix": "stylelint \"src/**/*.css\" --fix",
     "format:write": "oxfmt --write .",
     "format:check": "oxfmt --check .",

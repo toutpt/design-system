@@ -1,4 +1,65 @@
 {
   "name": "Display",
-  "props": []
+  "props": [
+    {
+      "name": "contents",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from display.module.css"
+    },
+    {
+      "name": "hidden",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from display.module.css"
+    },
+    {
+      "name": "sr-only",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from display.module.css"
+    },
+    {
+      "name": "block",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from display.module.css"
+    },
+    {
+      "name": "inline",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from display.module.css"
+    },
+    {
+      "name": "inline-block",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from display.module.css"
+    },
+    {
+      "name": "flex",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from display.module.css"
+    },
+    {
+      "name": "inline-flex",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from display.module.css"
+    },
+    {
+      "name": "grid",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from display.module.css"
+    },
+    {
+      "name": "inline-grid",
+      "type": "string",
+      "required": true,
+      "description": "CSS-module class from display.module.css"
+    }
+  ]
 }
