@@ -65,7 +65,7 @@ export function useLumenTable<TData extends RowData>(
   const [rowSelection, setRowSelection] = useState<RowSelectionState>(
     () => initialState?.rowSelection ?? {},
   );
-  const [pagination, setPagination] = useState<PaginationState>(
+  const [_pagination, setPagination] = useState<PaginationState>(
     () => ({ pageIndex: 0, pageSize: 10, ...initialState?.pagination }),
   );
 

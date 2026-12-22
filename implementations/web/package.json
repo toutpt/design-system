@@ -5,7 +5,8 @@
   "description": "Storybook for the lumen design system",
   "scripts": {
     "storybook": "pnpm --filter @toutpt/lumen-icons run build && pnpm --filter @toutpt/lumen-web-themes run build && storybook dev -p 6006",
-    "build-storybook": "pnpm --filter @toutpt/lumen-icons run build && pnpm --filter @toutpt/lumen-web-themes run build && storybook build"
+    "build-storybook": "pnpm --filter @toutpt/lumen-icons run build && pnpm --filter @toutpt/lumen-web-themes run build && storybook build",
+    "lint": "oxlint ."
   },
   "devDependencies": {
     "@playwright/test": "1.65.2",
@@ -22,6 +23,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "oxlint": "^1.96.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "storybook": "^11.0.2",

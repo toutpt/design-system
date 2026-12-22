@@ -1,23 +1,21 @@
 {
-  "env": {
-    "node": true,
-    "browser": true,
-    "es2021": true
-  },
-  "plugins": ["react", "unicorn", "oxc", "typescript"],
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "env": { "builtin": true },
+  "plugins": ["typescript", "unicorn", "oxc", "react"],
   "settings": {
     "jsx-a11y/label-has-associated-control": "warn",
     "react/prop-types": "off"
   },
-  "rules": {
+  "categories": {
     "correctness": "error",
     "suspicious": "warn",
     "style": "warn",
     "perf": "warn",
     "restriction": "warn",
-    "nursery": "off",
+    "nursery": "off"
+  },
+  "rules": {
     "react/display-name": "off",
-    "react/jsx-uses-react": "off",
     "react/react-in-jsx-scope": "off"
   }
 }

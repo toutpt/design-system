@@ -18,10 +18,10 @@ export function EditIcon(props: IconProps) {
       aria-hidden={ariaHidden}
     >
       <path
-        d="M4 20l4.5-1 9-9-3.5-3.5-9 9L4 20z"
+        d="M3 21l1.5-6L16 3.5a2 2 0 0 1 3 0L20.5 5a2 2 0 0 1 0 3L9 19.5z"
       />
       <path
-        d="M13.5 5.5l3 3"
+        d="M13 6.5l4.5 4.5M4.5 15L9 19.5"
       />
     </svg>
   );

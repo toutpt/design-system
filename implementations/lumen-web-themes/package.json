@@ -4,6 +4,7 @@
     "description": "Web themes for the lumen design system, with bundled font faces",
     "scripts": {
         "build": "node scripts/build-themes.mjs",
+        "lint": "oxlint .",
         "test:pack": "node scripts/check-pack.mjs && node --test test/themes.test.mjs"
     },
     "files": [
@@ -31,5 +32,8 @@
         "@fontsource/source-code-pro": "^5.3.1",
         "@fontsource/source-sans-3": "^5.3.1",
         "@fontsource/source-serif-4": "^5.3.1"
+    },
+    "devDependencies": {
+        "oxlint": "^1.96.0"
     }
 }

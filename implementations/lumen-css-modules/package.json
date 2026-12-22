@@ -33,6 +33,7 @@
     "stylelint": "stylelint \"src/**/*.css\"",
     "lint": "pnpm run stylelint",
     "stylelint:fix": "stylelint \"src/**/*.css\" --fix",
+    "lint": "oxlint . && pnpm run stylelint",
     "format:write": "oxfmt --write .",
     "format:check": "oxfmt --check .",
     "test:pack": "node scripts/check-pack.mjs",

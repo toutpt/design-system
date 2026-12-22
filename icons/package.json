@@ -27,6 +27,7 @@
   },
   "scripts": {
     "build": "node scripts/generate-react.mjs && tsc -p tsconfig.json",
+    "lint": "oxlint .",
     "prepack": "pnpm run build",
     "test:generator": "node --test scripts/generate-react.test.mjs",
     "test": "node --test scripts/*.test.mjs"
@@ -36,6 +37,7 @@
   },
   "devDependencies": {
     "@types/react": "^19.3.3",
+    "oxlint": "^1.96.0",
     "typescript": "^7.0.2"
   }
 }

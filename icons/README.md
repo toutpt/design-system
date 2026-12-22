@@ -43,7 +43,7 @@ already communicates the meaning, and give icon-only controls an accessible name
 
 ## Choosing an icon
 
-The 100 core icons are provider-neutral. Pair `AiIcon` with the visible model
+The core icons are provider-neutral. Pair `AiIcon` with the visible model
 name when the provider is unknown. Use `AgentIcon` for one agent and
 `AgentsIcon` for a team, not for human accounts (`UserIcon`, `UsersIcon`).
 

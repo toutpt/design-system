@@ -18,10 +18,10 @@ export function RegenerateIcon(props: IconProps) {
       aria-hidden={ariaHidden}
     >
       <path
-        d="M3 10a9.75 9.75 0 0 1 18 0M21 5v5h-5"
+        d="M3 12a9 9 0 0 1 16.8-4.5L20 8M20 3v5h-5"
       />
       <path
-        d="M21 14a9.75 9.75 0 0 1-18 0M3 19v-5h5"
+        d="M21 12a9 9 0 0 1-16.8 4.5L4 16M4 21v-5h5"
       />
     </svg>
   );

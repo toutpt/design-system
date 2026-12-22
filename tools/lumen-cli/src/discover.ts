@@ -37,7 +37,7 @@ function parseWorkspaceGlobs(workspaceFile: string): string[] {
   let inPackages = false;
   for (const raw of lines) {
     const line = raw.replace(/#.*$/, "").trimEnd();
-    if (/^packages:/.test(line)) {
+    if (line.startsWith("packages:")) {
       inPackages = true;
       continue;
     }

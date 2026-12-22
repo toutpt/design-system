@@ -15,9 +15,14 @@
     "version-packages": "changeset version",
     "release": "pnpm build && changeset publish",
     "storybook": "pnpm --filter @toutpt/web run storybook",
-    "storybook:build": "pnpm --filter @toutpt/web run build-storybook"
+    "storybook:build": "pnpm --filter @toutpt/web run build-storybook",
+    "lint": "pnpm -r --if-present run lint",
+    "test": "pnpm -r --if-present run test",
+    "format:check": "oxfmt --check .",
+    "format:write": "oxfmt --write ."
   },
   "devDependencies": {
-    "@changesets/cli": "^3.0.3"
+    "@changesets/cli": "^3.0.3",
+    "oxfmt": "0.81.0"
   }
 }
