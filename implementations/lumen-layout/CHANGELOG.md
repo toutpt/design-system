@@ -1,5 +1,12 @@
 # @toutpt/lumen-layout
 
+## 0.1.3
+
+### Patch Changes
+
+- Updated dependencies [de6c13e]
+  - @toutpt/lumen-css-modules@0.3.0
+
 ## 0.1.2
 
 ### Patch Changes

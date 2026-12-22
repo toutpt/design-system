@@ -1,5 +1,11 @@
 # @toutpt/lumen-icons
 
+## 0.6.0
+
+### Minor Changes
+
+- 9bd92a8: Add Git workflow icons and refine edit and regenerate icons
+
 ## 0.5.0
 
 ### Minor Changes

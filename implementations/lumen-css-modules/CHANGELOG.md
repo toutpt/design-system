@@ -1,5 +1,11 @@
 # @toutpt/lumen-css-modules
 
+## 0.3.0
+
+### Minor Changes
+
+- de6c13e: Add `inset-{s,m,l,xl}` and negative offset utilities (`-top-*`, `-right-*`, `-bottom-*`, `-left-*`) to the position module for badge and overlay placement.
+
 ## 0.2.0
 
 ### Minor Changes

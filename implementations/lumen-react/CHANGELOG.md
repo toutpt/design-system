@@ -1,5 +1,17 @@
 # @toutpt/lumen-react
 
+## 2.9.0
+
+### Minor Changes
+
+- d311091: feat(icon-button): add `loading` prop. While loading, a 20px spinner replaces the icon, the accessible name and full target size are kept, `aria-busy` is set, and the button cannot be activated.
+- de6c13e: Add the `StatusDot` component: a small colored circle (`variant="success|alert|info|warning"`) that indicates a state such as online, alert or new.
+
+### Patch Changes
+
+- Updated dependencies [9bd92a8]
+  - @toutpt/lumen-icons@0.6.0
+
 ## 2.8.1
 
 ### Patch Changes
