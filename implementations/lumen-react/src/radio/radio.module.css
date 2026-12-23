@@ -75,7 +75,7 @@
   inline-size: 8px;
   block-size: 8px;
   border-radius: var(--lumen-radius-full);
-  background-color: currentColor;
+  background-color: currentcolor;
 }
 
 .Label {

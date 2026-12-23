@@ -3,18 +3,18 @@
   "version": "2.9.0",
   "description": "React components for the lumen design system",
   "keywords": [
-    "react",
     "design-system",
-    "lumen"
+    "lumen",
+    "react"
   ],
   "license": "MIT",
   "author": "",
-  "main": "lib/index.js",
   "files": [
     "lib",
     "lumen.knowledge.json",
     "lumen"
   ],
+  "main": "lib/index.js",
   "module": "lib/index.js",
   "types": "lib/index.d.ts",
   "exports": {
@@ -40,9 +40,6 @@
     "@base-ui/react": "^1.9.0",
     "@toutpt/lumen-icons": "workspace:^"
   },
-  "peerDependencies": {
-    "react": ">=18.0.0"
-  },
   "devDependencies": {
     "@types/react": "^19.3.3",
     "cpx2": "^9.1.1",
@@ -53,5 +50,8 @@
     "stylelint": "^18.2.0",
     "stylelint-config-standard": "^41.1.0",
     "typescript": "^7.0.2"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0"
   }
 }

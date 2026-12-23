@@ -25,17 +25,13 @@
   cursor: pointer;
 }
 
-.Row:hover:not(:disabled):not([data-disabled="true"]):not(.Selected) {
-  background-color: var(--lumen-color-surface-container);
-}
-
 .Row:focus-visible {
   outline: var(--lumen-outline-width) solid var(--lumen-color-focus-ring);
   outline-offset: calc(var(--lumen-space-focus-offset) * -1);
 }
 
 .Selected,
-.Selected:hover:not(:disabled):not([data-disabled="true"]) {
+.Selected:not([data-disabled="true"]):hover:not(:disabled) {
   background-color: var(--lumen-color-secondary);
   border-inline-start-color: var(--lumen-color-primary);
   color: var(--lumen-color-on-secondary);
@@ -47,6 +43,10 @@
   border-inline-start-color: transparent;
   color: var(--lumen-color-disabled-on-surface);
   cursor: not-allowed;
+}
+
+.Row:not(.Selected):is(:hover:not([data-disabled="true"])):not(:disabled) {
+  background-color: var(--lumen-color-surface-container);
 }
 
 .Leading,

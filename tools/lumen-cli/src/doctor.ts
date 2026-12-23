@@ -15,8 +15,7 @@ export interface DoctorReport {
 
 function validateManifest(pkg: PackageKnowledge, report: DoctorReport): void {
   const { manifest, packageDir } = pkg;
-  const fail = (message: string) =>
-    report.errors.push({ packageName: pkg.packageName, message });
+  const fail = (message: string) => report.errors.push({ packageName: pkg.packageName, message });
 
   if (typeof manifest.package !== "string" || manifest.package === "") {
     fail("manifest.package must be a non-empty string");
@@ -55,9 +54,15 @@ function validateManifest(pkg: PackageKnowledge, report: DoctorReport): void {
 
 function checkContent(pkg: PackageKnowledge, report: DoctorReport): void {
   for (const entity of pkg.manifest.entities) {
-    const resolved: ResolvedEntity = { ...entity, packageName: pkg.packageName, packageDir: pkg.packageDir };
-    const hasDoc = resolveDoc(resolved, entity.name) !== null || resolveDoc(resolved, null) !== null;
-    const hasApi = resolveApi(resolved, entity.name) !== null || resolveApi(resolved, null) !== null;
+    const resolved: ResolvedEntity = {
+      ...entity,
+      packageName: pkg.packageName,
+      packageDir: pkg.packageDir,
+    };
+    const hasDoc =
+      resolveDoc(resolved, entity.name) !== null || resolveDoc(resolved, null) !== null;
+    const hasApi =
+      resolveApi(resolved, entity.name) !== null || resolveApi(resolved, null) !== null;
     if (!hasDoc && !hasApi) {
       report.warnings.push({
         packageName: pkg.packageName,

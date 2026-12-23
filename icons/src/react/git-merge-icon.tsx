@@ -17,24 +17,10 @@ export function GitMergeIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <circle
-        cx="6"
-        cy="5"
-        r="2.5"
-      />
-      <circle
-        cx="6"
-        cy="19"
-        r="2.5"
-      />
-      <circle
-        cx="18"
-        cy="19"
-        r="2.5"
-      />
-      <path
-        d="M6 7.5v9M6 8c0 6 12 1 12 8.5"
-      />
+      <circle cx="6" cy="5" r="2.5" />
+      <circle cx="6" cy="19" r="2.5" />
+      <circle cx="18" cy="19" r="2.5" />
+      <path d="M6 7.5v9M6 8c0 6 12 1 12 8.5" />
     </svg>
   );
 }

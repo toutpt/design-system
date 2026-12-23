@@ -17,23 +17,9 @@ export function ImageIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <rect
-        x="3"
-        y="4"
-        width="18"
-        height="16"
-        rx="2"
-      />
-      <circle
-        cx="8"
-        cy="9"
-        r="1.5"
-        fill="currentColor"
-        stroke="none"
-      />
-      <path
-        d="M8 16l6-6 3 3"
-      />
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <circle cx="8" cy="9" r="1.5" fill="currentColor" stroke="none" />
+      <path d="M8 16l6-6 3 3" />
     </svg>
   );
 }

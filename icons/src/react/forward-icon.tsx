@@ -17,12 +17,8 @@ export function ForwardIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <path
-        d="M15 17l5-5-5-5"
-      />
-      <path
-        d="M4 18v-2a4 4 0 0 1 4-4h12"
-      />
+      <path d="M15 17l5-5-5-5" />
+      <path d="M4 18v-2a4 4 0 0 1 4-4h12" />
     </svg>
   );
 }

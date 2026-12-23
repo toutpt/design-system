@@ -44,6 +44,7 @@
 
 .Ticks > span {
   --cell: min(5em, 100% / var(--intervals));
+
   inline-size: var(--cell);
   margin-inline: calc(var(--cell) / -2);
   container-type: inline-size;
@@ -56,7 +57,7 @@
 .Ticks > span::before {
   content: "";
   block-size: var(--lumen-space-md);
-  border-inline-start: var(--lumen-outline-width) solid currentColor;
+  border-inline-start: var(--lumen-outline-width) solid currentcolor;
 }
 
 .Ticks > [data-selected="true"] {

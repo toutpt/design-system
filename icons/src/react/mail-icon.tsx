@@ -17,16 +17,8 @@ export function MailIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <rect
-        x="4"
-        y="6"
-        width="16"
-        height="12"
-        rx="2"
-      />
-      <path
-        d="M5 7l7 6 7-6"
-      />
+      <rect x="4" y="6" width="16" height="12" rx="2" />
+      <path d="M5 7l7 6 7-6" />
     </svg>
   );
 }

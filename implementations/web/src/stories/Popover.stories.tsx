@@ -9,7 +9,16 @@ const meta: Meta<typeof Popover> = {
     content: { control: "text", description: "Popover body content" },
     placement: {
       control: "select",
-      options: ["top", "bottom", "left", "right", "top-start", "top-end", "bottom-start", "bottom-end"],
+      options: [
+        "top",
+        "bottom",
+        "left",
+        "right",
+        "top-start",
+        "top-end",
+        "bottom-start",
+        "bottom-end",
+      ],
       description: "Preferred placement (default: bottom)",
     },
     noPadding: {

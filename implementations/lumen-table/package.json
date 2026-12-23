@@ -3,12 +3,16 @@
   "version": "0.1.1",
   "description": "TanStack Table based data table components for the lumen design system",
   "keywords": [
-    "react",
     "design-system",
     "lumen",
+    "react",
     "table",
     "tanstack table"
   ],
+  "homepage": "https://github.com/toutpt/design-system/tree/main/implementations/lumen-table",
+  "bugs": {
+    "url": "https://github.com/toutpt/design-system/issues"
+  },
   "license": "MIT",
   "author": "",
   "repository": {
@@ -16,16 +20,12 @@
     "url": "git+https://github.com/toutpt/design-system.git",
     "directory": "implementations/lumen-table"
   },
-  "bugs": {
-    "url": "https://github.com/toutpt/design-system/issues"
-  },
-  "homepage": "https://github.com/toutpt/design-system/tree/main/implementations/lumen-table",
-  "main": "lib/index.js",
   "files": [
     "lib",
     "lumen.knowledge.json",
     "lumen"
   ],
+  "main": "lib/index.js",
   "module": "lib/index.js",
   "types": "lib/index.d.ts",
   "scripts": {
@@ -44,9 +44,6 @@
     "@tanstack/match-sorter-utils": "9.2.6",
     "@tanstack/react-table": "9.3.1"
   },
-  "peerDependencies": {
-    "react": ">=18.0.0"
-  },
   "devDependencies": {
     "@types/react": "^19.3.3",
     "cpx2": "^9.1.1",
@@ -56,5 +53,8 @@
     "stylelint": "^18.2.0",
     "stylelint-config-standard": "^41.1.0",
     "typescript": "^7.0.2"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0"
   }
 }

@@ -17,15 +17,9 @@ export function MicrophoneOffIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <path
-        d="M9.5 3.5A3 3 0 0 1 15 5v4M9 9v2a3 3 0 0 0 5 2.2"
-      />
-      <path
-        d="M5 11a7 7 0 0 0 11.4 5.4M19 11v2M12 18v4"
-      />
-      <path
-        d="M3 3l18 18"
-      />
+      <path d="M9.5 3.5A3 3 0 0 1 15 5v4M9 9v2a3 3 0 0 0 5 2.2" />
+      <path d="M5 11a7 7 0 0 0 11.4 5.4M19 11v2M12 18v4" />
+      <path d="M3 3l18 18" />
     </svg>
   );
 }

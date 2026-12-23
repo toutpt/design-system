@@ -17,12 +17,8 @@ export function ModelIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <path
-        d="M12 3 21 7 12 11 3 7Z"
-      />
-      <path
-        d="m3 12 9 4 9-4M3 17l9 4 9-4"
-      />
+      <path d="M12 3 21 7 12 11 3 7Z" />
+      <path d="m3 12 9 4 9-4M3 17l9 4 9-4" />
     </svg>
   );
 }

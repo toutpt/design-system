@@ -38,10 +38,7 @@ export function Panel({ heading, title, children }: PanelProps) {
   const titleId = `panel-title-${reactId}`;
 
   return (
-    <section
-      className={styles.Panel}
-      aria-labelledby={title !== undefined ? titleId : undefined}
-    >
+    <section className={styles.Panel} aria-labelledby={title !== undefined ? titleId : undefined}>
       {heading !== undefined || title !== undefined ? (
         <div className={styles.Heading}>
           {title !== undefined ? (

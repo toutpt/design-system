@@ -17,16 +17,8 @@ export function SidebarIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <rect
-        x="3"
-        y="4"
-        width="18"
-        height="16"
-        rx="2"
-      />
-      <path
-        d="M9 4v16"
-      />
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="M9 4v16" />
     </svg>
   );
 }

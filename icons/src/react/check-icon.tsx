@@ -17,9 +17,7 @@ export function CheckIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <path
-        d="M5 12l5 5 9-10"
-      />
+      <path d="M5 12l5 5 9-10" />
     </svg>
   );
 }

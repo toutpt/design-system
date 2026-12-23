@@ -24,7 +24,8 @@
   margin-block-end: calc(var(--lumen-outline-width) * -1);
   padding-inline: var(--lumen-space-md);
   border: none;
-  border-radius: var(--lumen-radius-sm) var(--lumen-radius-sm) var(--lumen-radius-none) var(--lumen-radius-none);
+  border-radius: var(--lumen-radius-sm) var(--lumen-radius-sm) var(--lumen-radius-none)
+    var(--lumen-radius-none);
   background-color: transparent;
   color: var(--lumen-color-on-surface-variant);
   font: var(--lumen-font-weight-label-lg) var(--lumen-font-size-label-lg) /
@@ -43,11 +44,6 @@
   border-radius: var(--lumen-radius-full);
   background-color: var(--lumen-color-primary);
   transform: scaleX(0);
-}
-
-.Tab:hover:not(:disabled):not(.Selected) {
-  background-color: var(--lumen-color-surface);
-  color: var(--lumen-color-on-surface);
 }
 
 .Tab:focus-visible {
@@ -70,6 +66,11 @@
 
 .Tab:disabled::after {
   background-color: var(--lumen-color-disabled-on-surface);
+}
+
+.Tab:not(.Selected):hover:not(:disabled) {
+  background-color: var(--lumen-color-surface);
+  color: var(--lumen-color-on-surface);
 }
 
 .Panel {

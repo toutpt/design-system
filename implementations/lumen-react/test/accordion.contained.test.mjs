@@ -27,11 +27,7 @@ test("contained variant adds the Contained class; default markup is unchanged", 
   assert.match(contained, /class="Panel"/);
 
   const plain = renderToStaticMarkup(
-    h(
-      Accordion,
-      null,
-      h(AccordionItem, { value: "details", header: "Details" }, "Details body"),
-    ),
+    h(Accordion, null, h(AccordionItem, { value: "details", header: "Details" }, "Details body")),
   );
   assert.match(plain, /class="Accordion"/);
   assert.equal(count(plain, "Contained"), 0);
@@ -115,11 +111,7 @@ test("disabled sections keep the disabled wiring in the contained variant", () =
       Accordion,
       { variant: "contained", defaultValue: "open" },
       renderItem("open"),
-      h(
-        AccordionItem,
-        { value: "locked", header: "Locked", disabled: true },
-        "Locked body",
-      ),
+      h(AccordionItem, { value: "locked", header: "Locked", disabled: true }, "Locked body"),
     ),
   );
   // Native disabled (leaves the tab order, announced as unavailable) is
@@ -139,7 +131,7 @@ test("headingLevel still chooses the heading element in the contained variant", 
       html.includes(`<h${level} class="Heading"`),
       `headingLevel ${level} renders h${level}`,
     );
-    assert.equal(count(html, "class=\"Accordion Contained\""), 1);
+    assert.equal(count(html, 'class="Accordion Contained"'), 1);
   }
   // The default heading level (3) is unchanged by the variant.
   const defaultLevel = renderToStaticMarkup(

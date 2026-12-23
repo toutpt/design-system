@@ -17,12 +17,8 @@ export function PinIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <path
-        d="M7 3h10l-1.5 3v4L19 14v1H5v-1l3.5-4V6Z"
-      />
-      <path
-        d="M12 15v6"
-      />
+      <path d="M7 3h10l-1.5 3v4L19 14v1H5v-1l3.5-4V6Z" />
+      <path d="M12 15v6" />
     </svg>
   );
 }

@@ -14,11 +14,10 @@ export type IconButtonVariant =
    */
   | "tertiary";
 
-export interface IconButtonProps
-  extends Omit<
-    ButtonProps,
-    "type" | "children" | "aria-label" | "className" | "style"
-  > {
+export interface IconButtonProps extends Omit<
+  ButtonProps,
+  "type" | "children" | "aria-label" | "className" | "style"
+> {
   /**
    * Concise accessible name describing the action (e.g. "Delete item").
    * Required because an icon button has no visible text label. If the action

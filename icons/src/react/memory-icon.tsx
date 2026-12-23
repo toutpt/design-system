@@ -17,16 +17,8 @@ export function MemoryIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <rect
-        x="3"
-        y="5"
-        width="18"
-        height="11"
-        rx="2"
-      />
-      <path
-        d="M7 9v3M12 9v3M17 9v3M6 16v3M10 16v3M14 16v3M18 16v3"
-      />
+      <rect x="3" y="5" width="18" height="11" rx="2" />
+      <path d="M7 9v3M12 9v3M17 9v3M6 16v3M10 16v3M14 16v3M18 16v3" />
     </svg>
   );
 }

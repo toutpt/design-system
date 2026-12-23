@@ -1,10 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 import { type ColumnDef, type RowSelectionState } from "@tanstack/react-table";
-import {
-  legacyCreateColumnHelper,
-  type LegacyFeatures,
-} from "@tanstack/react-table/legacy";
+import { legacyCreateColumnHelper, type LegacyFeatures } from "@tanstack/react-table/legacy";
 
 import { LumenTable } from "@toutpt/lumen-table";
 
@@ -20,7 +17,12 @@ const people: Person[] = [
   { name: "Alan Turing", age: 41, email: "alan@example.com", city: "Manchester" },
   { name: "Grace Hopper", age: 85, email: "grace@example.com", city: "New York" },
   { name: "Edsger Dijkstra", age: 72, email: "edsger@example.com", city: "Austin" },
-  { name: "Katherine Johnson", age: 101, email: "katherine@example.com", city: "White Sulphur Springs" },
+  {
+    name: "Katherine Johnson",
+    age: 101,
+    email: "katherine@example.com",
+    city: "White Sulphur Springs",
+  },
   { name: "Dennis Ritchie", age: 70, email: "dennis@example.com", city: "Bronxville" },
   { name: "Margaret Hamilton", age: 88, email: "margaret@example.com", city: "Boston" },
   { name: "Linus Torvalds", age: 55, email: "linus@example.com", city: "Helsinki" },

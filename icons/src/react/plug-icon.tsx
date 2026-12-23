@@ -17,12 +17,8 @@ export function PlugIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <path
-        d="M9 3v5m6-5v5M5 8h14"
-      />
-      <path
-        d="M6 8v4a6 6 0 0 0 12 0V8M12 18v3"
-      />
+      <path d="M9 3v5m6-5v5M5 8h14" />
+      <path d="M6 8v4a6 6 0 0 0 12 0V8M12 18v3" />
     </svg>
   );
 }

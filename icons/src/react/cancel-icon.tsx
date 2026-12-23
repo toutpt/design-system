@@ -17,14 +17,8 @@ export function CancelIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <circle
-        cx="12"
-        cy="12"
-        r="8"
-      />
-      <path
-        d="M8.5 8.5l7 7M15.5 8.5l-7 7"
-      />
+      <circle cx="12" cy="12" r="8" />
+      <path d="M8.5 8.5l7 7M15.5 8.5l-7 7" />
     </svg>
   );
 }

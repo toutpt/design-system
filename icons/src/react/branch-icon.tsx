@@ -17,24 +17,10 @@ export function BranchIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <circle
-        cx="6"
-        cy="6"
-        r="2.5"
-      />
-      <circle
-        cx="6"
-        cy="18"
-        r="2.5"
-      />
-      <circle
-        cx="18"
-        cy="6"
-        r="2.5"
-      />
-      <path
-        d="M6 8.5v7M6 15c0-6 12 0 12-6.5"
-      />
+      <circle cx="6" cy="6" r="2.5" />
+      <circle cx="6" cy="18" r="2.5" />
+      <circle cx="18" cy="6" r="2.5" />
+      <path d="M6 8.5v7M6 15c0-6 12 0 12-6.5" />
     </svg>
   );
 }

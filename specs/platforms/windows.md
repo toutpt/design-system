@@ -12,11 +12,11 @@ Target WinUI 3 / Windows App SDK unless a product documents WPF. Map kits to `Re
 
 ## Token mapping (illustrative)
 
-| Contract | WinUI |
-| --- | --- |
-| `surface` | `ApplicationPageBackgroundThemeBrush` override |
+| Contract  | WinUI                                                                                                              |
+| --------- | ------------------------------------------------------------------------------------------------------------------ |
+| `surface` | `ApplicationPageBackgroundThemeBrush` override                                                                     |
 | `primary` | Accent / `SystemAccentColor` override from OEM kit, not the user’s OS accent **unless** the OEM chooses to bind it |
-| `target` | Min 44 epx for pointer+touch; mouse-dense UIs still meet a11y when narration and contrast do |
+| `target`  | Min 44 epx for pointer+touch; mouse-dense UIs still meet a11y when narration and contrast do                       |
 
 OEM products that must ignore OS accent still must honor OS high contrast.
 

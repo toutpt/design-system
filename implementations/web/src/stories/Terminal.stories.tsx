@@ -7,7 +7,9 @@ import "./terminal.css";
 function Prompt() {
   return (
     <span>
-      <span className="term-user">guest@lumen</span>:<span className="term-path">~/design-system</span>{"$ "}
+      <span className="term-user">guest@lumen</span>:
+      <span className="term-path">~/design-system</span>
+      {"$ "}
     </span>
   );
 }
@@ -17,7 +19,11 @@ function output(command: string) {
     case "help":
       return "Commands: ls, pwd, whoami, echo TEXT, clear, help";
     case "ls":
-      return <><span className="term-path">icons/  specs/  tokens/</span>  README.md</>;
+      return (
+        <>
+          <span className="term-path">icons/ specs/ tokens/</span> README.md
+        </>
+      );
     case "pwd":
       return "/home/guest/design-system";
     case "whoami":
@@ -54,26 +60,40 @@ function TerminalDemo() {
           <ClearTerminalIcon />
         </button>
       </header>
-      <div ref={viewport} className="term-screen" tabIndex={0} role="region" aria-label="Terminal scrollback">
+      <div
+        ref={viewport}
+        className="term-screen"
+        tabIndex={0}
+        role="region"
+        aria-label="Terminal scrollback"
+      >
         <div role="log" aria-label="Command history">
           {lines.map((command, index) => (
             <div key={index}>
-              <Prompt />{command}
+              <Prompt />
+              {command}
               <div>{output(command)}</div>
             </div>
           ))}
         </div>
-        <form onSubmit={(event) => {
-          event.preventDefault();
-          const field = input.current!;
-          const command = field.value.trim();
-          field.value = "";
-          if (command === "clear") clear();
-          else if (command) setLines([...lines, command]);
-        }}>
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            const field = input.current!;
+            const command = field.value.trim();
+            field.value = "";
+            if (command === "clear") clear();
+            else if (command) setLines([...lines, command]);
+          }}
+        >
           <Prompt />
-          <input ref={input} aria-label="Command, type help for commands" autoComplete="off"
-            autoCapitalize="none" spellCheck={false} />
+          <input
+            ref={input}
+            aria-label="Command, type help for commands"
+            autoComplete="off"
+            autoCapitalize="none"
+            spellCheck={false}
+          />
         </form>
       </div>
     </section>

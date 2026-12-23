@@ -17,12 +17,8 @@ export function UndoIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <path
-        d="M8 5 3 10l5 5"
-      />
-      <path
-        d="M3 10h11a6 6 0 0 1 6 6"
-      />
+      <path d="M8 5 3 10l5 5" />
+      <path d="M3 10h11a6 6 0 0 1 6 6" />
     </svg>
   );
 }

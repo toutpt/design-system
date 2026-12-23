@@ -17,9 +17,7 @@ export function FilterIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <path
-        d="M4 5h16l-6 8v5l-4 2v-7L4 5z"
-      />
+      <path d="M4 5h16l-6 8v5l-4 2v-7L4 5z" />
     </svg>
   );
 }

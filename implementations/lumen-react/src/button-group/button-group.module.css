@@ -9,6 +9,7 @@
 .Group {
   display: inline-flex;
   align-items: stretch;
+
   /* No gap: grouped buttons are flush against each other. */
   gap: var(--lumen-space-none);
 }
@@ -17,32 +18,26 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+
   /* Groups are separated by spacing.md (8px) or larger — never sm — because
      adjacent targets below spacing.target need at least 8px between them. */
   gap: var(--lumen-space-md);
 }
 
-/* Collapse the double border between adjacent buttons to a single
-   outline-width line by pulling each button over its predecessor's border.
-   Logical margin mirrors in RTL. */
-.Group > :global(button[data-variant]) + :global(button[data-variant]) {
-  margin-inline-start: calc(var(--lumen-outline-width) * -1);
-}
-
 /* Rounded outer corners only: the first button rounds its leading (inline-
    start) corners, the last button its trailing (inline-end) corners, inner
    buttons stay square. */
-.Group > :global(button[data-variant]) {
+.Group > button[data-variant] {
   position: relative;
   border-radius: var(--lumen-radius-none);
 }
 
-.Group > :global(button[data-variant]):first-child {
+.Group > button[data-variant]:first-child {
   border-start-start-radius: var(--lumen-radius-md);
   border-end-start-radius: var(--lumen-radius-md);
 }
 
-.Group > :global(button[data-variant]):last-child {
+.Group > button[data-variant]:last-child {
   border-start-end-radius: var(--lumen-radius-md);
   border-end-end-radius: var(--lumen-radius-md);
 }
@@ -54,7 +49,14 @@
    over. This selector (class + element + attribute + pseudo-class) is more
    specific than the standalone button focus rule and intentionally overrides
    its positive offset only inside a group. */
-.Group > :global(button[data-variant]:focus-visible) {
+.Group > button[data-variant]:focus-visible {
   outline-offset: calc(-1 * var(--lumen-space-focus-offset));
   z-index: 1;
+}
+
+/* Collapse the double border between adjacent buttons to a single
+   outline-width line by pulling each button over its predecessor's border.
+   Logical margin mirrors in RTL. */
+.Group > button[data-variant] + button[data-variant] {
+  margin-inline-start: calc(var(--lumen-outline-width) * -1);
 }

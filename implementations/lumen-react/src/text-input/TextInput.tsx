@@ -25,10 +25,7 @@ export interface TextInputProps {
   placeholder?: string;
   value?: string;
   defaultValue?: string;
-  onChange?: (
-    value: string,
-    event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => void;
+  onChange?: (value: string, event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
   name?: string;
   autoComplete?: string;
   /** Components are not customizable: no className/style may be passed (see root AGENTS.md). */
@@ -78,9 +75,7 @@ export function TextInput({
   if (helperText) describedBy.push(helperId);
   if (errorText) describedBy.push(errorId);
 
-  const handleChange = (
-    event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
+  const handleChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     onChange?.(event.currentTarget.value, event);
   };
 
@@ -112,11 +107,7 @@ export function TextInput({
           {required ? <span className={styles.RequiredCue}> (required)</span> : null}
         </label>
       ) : null}
-      {multiline ? (
-        <textarea {...controlProps} />
-      ) : (
-        <input {...controlProps} type={type} />
-      )}
+      {multiline ? <textarea {...controlProps} /> : <input {...controlProps} type={type} />}
       {errorText ? (
         <span className={styles.ErrorText} id={errorId}>
           <span className={styles.Icon}>

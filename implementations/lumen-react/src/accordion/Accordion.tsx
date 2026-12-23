@@ -152,9 +152,7 @@ export function Accordion({
   children,
 }: AccordionProps) {
   const isControlled = value !== undefined;
-  const [internalValue, setInternalValue] = useState<string[]>(() =>
-    toArray(defaultValue),
-  );
+  const [internalValue, setInternalValue] = useState<string[]>(() => toArray(defaultValue));
   const openValues = isControlled ? toArray(value) : internalValue;
 
   const headersRef = useRef<Map<string, HTMLButtonElement>>(new Map());
@@ -177,43 +175,34 @@ export function Accordion({
     [type, openValues, isControlled, onValueChange],
   );
 
-  const registerHeader = useCallback(
-    (itemValue: string, element: HTMLButtonElement | null) => {
-      if (element) {
-        headersRef.current.set(itemValue, element);
-      } else {
-        headersRef.current.delete(itemValue);
-      }
-    },
-    [],
-  );
+  const registerHeader = useCallback((itemValue: string, element: HTMLButtonElement | null) => {
+    if (element) {
+      headersRef.current.set(itemValue, element);
+    } else {
+      headersRef.current.delete(itemValue);
+    }
+  }, []);
 
   // Arrow/Home/End navigation moves focus between enabled header buttons and
   // wraps at the ends. Disabled sections are skipped: a disabled button
   // cannot receive focus.
-  const focusHeader = useCallback(
-    (fromValue: string, direction: HeaderDirection) => {
-      const entries = [...headersRef.current.entries()].filter(
-        ([, element]) => !element.disabled,
-      );
-      if (entries.length === 0) return;
-      const index = entries.findIndex(([itemValue]) => itemValue === fromValue);
-      let target: [string, HTMLButtonElement];
-      if (direction === "first") {
-        target = entries[0];
-      } else if (direction === "last") {
-        target = entries[entries.length - 1];
-      } else if (direction === "next") {
-        target = entries[(index + 1) % entries.length] ?? entries[0];
-      } else {
-        target =
-          entries[(index - 1 + entries.length) % entries.length] ??
-          entries[entries.length - 1];
-      }
-      target[1].focus();
-    },
-    [],
-  );
+  const focusHeader = useCallback((fromValue: string, direction: HeaderDirection) => {
+    const entries = [...headersRef.current.entries()].filter(([, element]) => !element.disabled);
+    if (entries.length === 0) return;
+    const index = entries.findIndex(([itemValue]) => itemValue === fromValue);
+    let target: [string, HTMLButtonElement];
+    if (direction === "first") {
+      target = entries[0];
+    } else if (direction === "last") {
+      target = entries[entries.length - 1];
+    } else if (direction === "next") {
+      target = entries[(index + 1) % entries.length] ?? entries[0];
+    } else {
+      target =
+        entries[(index - 1 + entries.length) % entries.length] ?? entries[entries.length - 1];
+    }
+    target[1].focus();
+  }, []);
 
   const contextValue: AccordionContextValue = {
     openValues,
@@ -224,9 +213,7 @@ export function Accordion({
   };
 
   const rootClassName =
-    variant === "contained"
-      ? `${styles.Accordion} ${styles.Contained}`
-      : styles.Accordion;
+    variant === "contained" ? `${styles.Accordion} ${styles.Contained}` : styles.Accordion;
 
   return (
     <AccordionContext.Provider value={contextValue}>
@@ -241,12 +228,7 @@ export function Accordion({
  * `<Accordion>`; the open state is coordinated by the parent — one section at
  * a time in `"single"` mode, any number in `"multiple"` mode.
  */
-export function AccordionItem({
-  value,
-  header,
-  children,
-  disabled = false,
-}: AccordionItemProps) {
+export function AccordionItem({ value, header, children, disabled = false }: AccordionItemProps) {
   const context = useContext(AccordionContext);
   if (!context) {
     throw new Error("AccordionItem must be rendered inside an <Accordion>.");
@@ -258,13 +240,7 @@ export function AccordionItem({
   const panelId = `${autoId}-panel`;
   const open = openValues.includes(value);
 
-  const HeadingTag = `h${headingLevel}` as
-    | "h1"
-    | "h2"
-    | "h3"
-    | "h4"
-    | "h5"
-    | "h6";
+  const HeadingTag = `h${headingLevel}` as "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
 
   const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
     switch (event.key) {
@@ -315,12 +291,7 @@ export function AccordionItem({
           </span>
         </button>
       </HeadingTag>
-      <div
-        id={panelId}
-        role="region"
-        aria-labelledby={headerId}
-        className={styles.Panel}
-      >
+      <div id={panelId} role="region" aria-labelledby={headerId} className={styles.Panel}>
         <div className={styles.PanelInner}>
           <div className={styles.Content}>{children}</div>
         </div>

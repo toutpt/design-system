@@ -17,9 +17,7 @@ export function ChevronRightIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <path
-        d="M9 5l7 7-7 7"
-      />
+      <path d="M9 5l7 7-7 7" />
     </svg>
   );
 }

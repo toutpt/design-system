@@ -66,7 +66,9 @@ function runDoctorCommand(packages: ReturnType<typeof discoverKnowledge>, json: 
       process.stdout.write(`warning ${issue.packageName}: ${issue.message}\n`);
     }
     const summary = `${report.errors.length} errors, ${report.warnings.length} warnings across ${packages.length} packages`;
-    process.stdout.write(report.errors.length === 0 ? `doctor: OK (${summary})\n` : `doctor: FAILED (${summary})\n`);
+    process.stdout.write(
+      report.errors.length === 0 ? `doctor: OK (${summary})\n` : `doctor: FAILED (${summary})\n`,
+    );
   }
   return report.errors.length === 0 ? EXIT_OK : 1;
 }
@@ -137,10 +139,7 @@ function findEntity(
   const normalizedSlug = slug === "." ? "" : slug;
   return (
     entities.find(
-      (e) =>
-        e.type === type &&
-        e.slug === normalizedSlug &&
-        (name === null || e.name === name),
+      (e) => e.type === type && e.slug === normalizedSlug && (name === null || e.name === name),
     ) ?? null
   );
 }

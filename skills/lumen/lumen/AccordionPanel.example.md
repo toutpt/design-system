@@ -3,5 +3,7 @@ Example usage of `AccordionPanel` (`@toutpt/lumen-react`). Self-contained file; 
 import { AccordionPanel } from "@toutpt/lumen-react";
 
 ```tsx
-<AccordionPanel title="Explorer" defaultOpen>Label</AccordionPanel>
+<AccordionPanel title="Explorer" defaultOpen>
+  Label
+</AccordionPanel>
 ```

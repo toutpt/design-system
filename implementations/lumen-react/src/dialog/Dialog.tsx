@@ -10,8 +10,12 @@ import {
   type ReactNode,
   type SyntheticEvent,
 } from "react";
+import { AddIcon, RemoveIcon } from "@toutpt/lumen-icons/react";
 import { Dialog as NativeDialog } from "../defaults/dialog";
+import { IconButton } from "../icon-button";
 import styles from "./dialog.module.css";
+
+const sizes = ["sm", "md", "lg", "xl", "xxl", "full-inline", "full-screen"] as const;
 
 interface DialogContextValue {
   titleId: string;
@@ -52,15 +56,10 @@ export interface DialogProps {
    * be resolved through its explicit actions. Defaults to true.
    */
   dismissible?: boolean;
-  /**
-   * Width preset, applied from the `container.modal-*` tokens: `"sm"`
-   * (`container.modal-sm`, confirmations and small forms), `"md"`
-   * (`container.modal-md`, default), or `"lg"` (`container.modal-lg`, wide
-   * content such as tables). The dialog is never wider than its token and
-   * shrinks to the viewport minus the page margin on narrow screens.
-   * Defaults to `"md"`.
-   */
-  size?: "sm" | "md" | "lg";
+  /** Initial size on each open. Defaults to "md". */
+  size?: (typeof sizes)[number];
+  /** Show header buttons to step through the size presets. */
+  sizeUserControlled?: boolean;
   /**
    * Dialog content, composed from the slots: `DialogTitle` (visible heading,
    * associated via `aria-labelledby`), `DialogDescription` (associated via
@@ -125,12 +124,7 @@ export interface DialogCloseProps {
 function CloseIcon() {
   return (
     <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
-      <path
-        d="M5 5l10 10M15 5L5 15"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
+      <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
     </svg>
   );
 }
@@ -149,9 +143,7 @@ function CloseIcon() {
  * `DialogDescription` via `aria-describedby` when present. An explicit, named
  * dismiss control is provided unless `dismissible` is false; the backdrop
  * itself never dismisses, so important confirmations are not closed by an
- * accidental outside click. Width comes from the `size` prop mapped to the
- * `container.modal-*` tokens and is capped at the viewport minus the page
- * margin, so dialogs stay responsive on narrow screens. Do not nest dialogs.
+ * accidental outside click. Do not nest dialogs.
  */
 export function Dialog({
   open,
@@ -159,6 +151,7 @@ export function Dialog({
   onOpenChange,
   dismissible = true,
   size = "md",
+  sizeUserControlled = false,
   children,
 }: DialogProps) {
   const reactId = useId();
@@ -168,6 +161,11 @@ export function Dialog({
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
   const [descriptionCount, setDescriptionCount] = useState(0);
   const isOpen = open !== undefined ? open : uncontrolledOpen;
+  const [selection, setSelection] = useState<{ initial: typeof size; index: number } | null>(null);
+  if (selection && (!isOpen || !sizeUserControlled || selection.initial !== size)) {
+    setSelection(null);
+  }
+  const sizeIndex = selection?.index ?? sizes.indexOf(size);
   // Tracks the last open state already reported, so the native `close` event
   // fired by our own effect-driven close() does not notify twice.
   const lastNotified = useRef(isOpen);
@@ -183,7 +181,7 @@ export function Dialog({
       if (open === undefined) setUncontrolledOpen(next);
       onOpenChange?.(next);
     },
-    [open, onOpenChange]
+    [open, onOpenChange],
   );
 
   const requestClose = useCallback(() => {
@@ -198,6 +196,17 @@ export function Dialog({
     if (isOpen && !el.open) el.showModal();
     if (!isOpen && el.open) el.close();
   }, [isOpen]);
+
+  // A button that becomes disabled at an endpoint would drop keyboard focus,
+  // so hand focus to the opposite step button first.
+  const stepSize = (delta: -1 | 1) => {
+    const next = Math.min(sizes.length - 1, Math.max(0, sizeIndex + delta));
+    if (next === 0 || next === sizes.length - 1) {
+      const other = delta === 1 ? "Decrease dialog size" : "Increase dialog size";
+      dialogRef.current?.querySelector<HTMLButtonElement>(`button[aria-label="${other}"]`)?.focus();
+    }
+    setSelection({ initial: size, index: next });
+  };
 
   const handleCancel = (event: SyntheticEvent<HTMLDialogElement>) => {
     // Escape: prevent the native close and route through state so controlled
@@ -229,14 +238,7 @@ export function Dialog({
       requestClose,
       dismissible,
     }),
-    [
-      titleId,
-      descriptionId,
-      registerDescription,
-      unregisterDescription,
-      requestClose,
-      dismissible,
-    ]
+    [titleId, descriptionId, registerDescription, unregisterDescription, requestClose, dismissible],
   );
 
   return (
@@ -248,14 +250,36 @@ export function Dialog({
         {...{
           ref: dialogRef,
           "data-lumen-dialog": "",
-          "data-lumen-dialog-size": size,
+          "data-lumen-dialog-size": sizeUserControlled ? sizes[sizeIndex] : size,
           "aria-labelledby": titleId,
           "aria-describedby": descriptionCount > 0 ? descriptionId : undefined,
           onCancel: handleCancel,
           onClose: handleClose,
         }}
       >
-        {dismissible ? <DialogClose /> : null}
+        {sizeUserControlled ? (
+          <div className={styles.Controls}>
+            <IconButton
+              variant="quiet"
+              aria-label="Decrease dialog size"
+              disabled={sizeIndex === 0}
+              onClick={() => stepSize(-1)}
+            >
+              <RemoveIcon />
+            </IconButton>
+            <IconButton
+              variant="quiet"
+              aria-label="Increase dialog size"
+              disabled={sizeIndex === sizes.length - 1}
+              onClick={() => stepSize(1)}
+            >
+              <AddIcon />
+            </IconButton>
+            {dismissible && <DialogClose />}
+          </div>
+        ) : dismissible ? (
+          <DialogClose />
+        ) : null}
         {children}
       </NativeDialog>
     </DialogContext.Provider>
@@ -316,9 +340,7 @@ export function DialogActions({ children }: DialogActionsProps) {
  * action styled as a close button). Disabled when the dialog is not
  * dismissible.
  */
-export function DialogClose({
-  "aria-label": ariaLabel = "Close dialog",
-}: DialogCloseProps) {
+export function DialogClose({ "aria-label": ariaLabel = "Close dialog" }: DialogCloseProps) {
   const { requestClose, dismissible } = useDialogContext("DialogClose");
   return (
     <button

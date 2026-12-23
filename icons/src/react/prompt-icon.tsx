@@ -17,9 +17,7 @@ export function PromptIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <path
-        d="m4 6 6 6-6 6M12 18h8"
-      />
+      <path d="m4 6 6 6-6 6M12 18h8" />
     </svg>
   );
 }

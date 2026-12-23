@@ -17,15 +17,9 @@ export function HomeIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <path
-        d="M4 10.5L12 4l8 6.5"
-      />
-      <path
-        d="M6 9.5V19h12v-9.5"
-      />
-      <path
-        d="M10 19v-6h4v6"
-      />
+      <path d="M4 10.5L12 4l8 6.5" />
+      <path d="M6 9.5V19h12v-9.5" />
+      <path d="M10 19v-6h4v6" />
     </svg>
   );
 }

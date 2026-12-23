@@ -4,10 +4,13 @@ import { test } from "node:test";
 
 function luminance(hex) {
   assert.match(hex, /^#[a-f0-9]{6}$/i);
-  const [r, g, b] = hex.slice(1).match(/../g).map((channel) => {
-    const v = parseInt(channel, 16) / 255;
-    return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
-  });
+  const [r, g, b] = hex
+    .slice(1)
+    .match(/../g)
+    .map((channel) => {
+      const v = parseInt(channel, 16) / 255;
+      return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+    });
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
@@ -16,8 +19,11 @@ for (const theme of ["reference", "dark", "high-contrast", "oem-warm"]) {
   const base = css.split("}")[0];
 
   test(`${theme}: accessible field, focus and text contrast`, () => {
-    const colors = Object.fromEntries(base.matchAll(/--lumen-color-([\w-]+): (#[\da-f]+);/gi)
-      .map(([, name, value]) => [name, value]));
+    const colors = Object.fromEntries(
+      base
+        .matchAll(/--lumen-color-([\w-]+): (#[\da-f]+);/gi)
+        .map(([, name, value]) => [name, value]),
+    );
     function check(foreground, background, minimum) {
       const a = luminance(colors[foreground]) + 0.05;
       const b = luminance(colors[background]) + 0.05;
@@ -25,9 +31,17 @@ for (const theme of ["reference", "dark", "high-contrast", "oem-warm"]) {
       assert.ok(ratio >= minimum, `${foreground} on ${background}: ${ratio.toFixed(2)}:1`);
     }
     assert.match(base, /--lumen-border-control: .*var\(--lumen-color-outline-control\)/);
-    for (const fill of ["surface", "surface-container", "surface-subtle", "surface-raised",
-      "surface-hover", "surface-pressed", "surface-selected"]) {
-      for (const text of ["on-surface", "on-surface-variant", "on-surface-muted"]) check(text, fill, 4.5);
+    for (const fill of [
+      "surface",
+      "surface-container",
+      "surface-subtle",
+      "surface-raised",
+      "surface-hover",
+      "surface-pressed",
+      "surface-selected",
+    ]) {
+      for (const text of ["on-surface", "on-surface-variant", "on-surface-muted"])
+        check(text, fill, 4.5);
       check("outline-control", fill, 3);
       check("focus-ring", fill, 3);
     }

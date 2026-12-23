@@ -17,22 +17,10 @@ export function UsersIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <circle
-        cx="9"
-        cy="8"
-        r="3.5"
-      />
-      <path
-        d="M4.5 18c.8-2.2 2.5-3.5 4.5-3.5s3.7 1.3 4.5 3.5"
-      />
-      <circle
-        cx="17"
-        cy="9"
-        r="3"
-      />
-      <path
-        d="M13 18c.7-1.9 2.2-3 4-3s3.3 1.1 4 3"
-      />
+      <circle cx="9" cy="8" r="3.5" />
+      <path d="M4.5 18c.8-2.2 2.5-3.5 4.5-3.5s3.7 1.3 4.5 3.5" />
+      <circle cx="17" cy="9" r="3" />
+      <path d="M13 18c.7-1.9 2.2-3 4-3s3.3 1.1 4 3" />
     </svg>
   );
 }

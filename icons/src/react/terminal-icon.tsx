@@ -17,16 +17,8 @@ export function TerminalIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <rect
-        x="2"
-        y="5"
-        width="20"
-        height="14"
-        rx="2"
-      />
-      <path
-        d="M6 9l3 3-3 3M14 15h4"
-      />
+      <rect x="2" y="5" width="20" height="14" rx="2" />
+      <path d="M6 9l3 3-3 3M14 15h4" />
     </svg>
   );
 }

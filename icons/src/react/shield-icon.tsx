@@ -17,9 +17,7 @@ export function ShieldIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <path
-        d="M12 3c2.5 1.5 5 2.5 8 3v5c0 5-3.5 8.5-8 10.5C7.5 19.5 4 16 4 11V6c3-.5 5.5-1.5 8-3Z"
-      />
+      <path d="M12 3c2.5 1.5 5 2.5 8 3v5c0 5-3.5 8.5-8 10.5C7.5 19.5 4 16 4 11V6c3-.5 5.5-1.5 8-3Z" />
     </svg>
   );
 }

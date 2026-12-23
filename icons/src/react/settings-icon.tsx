@@ -17,11 +17,7 @@ export function SettingsIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <circle
-        cx="12"
-        cy="12"
-        r="3"
-      />
+      <circle cx="12" cy="12" r="3" />
       <path
         d="M11 3h2q1 0 1.3 1l.5 1.5 2 1.2 1.6-.3
     q1-.2 1.5.7l1 1.8q.5.9-.4 1.5L19 11v2l1.5.6

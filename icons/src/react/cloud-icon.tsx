@@ -17,9 +17,7 @@ export function CloudIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <path
-        d="M7 19a5 5 0 0 1-1-9.9C7.5 3 16.5 3.5 18 11a4 4 0 0 1 0 8Z"
-      />
+      <path d="M7 19a5 5 0 0 1-1-9.9C7.5 3 16.5 3.5 18 11a4 4 0 0 1 0 8Z" />
     </svg>
   );
 }

@@ -3,13 +3,13 @@
   flex: none;
 }
 
-.Icon :global(svg) {
+.Icon svg {
   inline-size: 100%;
   block-size: 100%;
 }
 
 /* Mirror the direction-implying glyph under RTL (specs/03-layout.md): a
    "right" chevron becomes "left" while "down" stays "down". */
-:global([dir="rtl"]) .Icon {
+[dir="rtl"] .Icon {
   scale: -1 1;
 }

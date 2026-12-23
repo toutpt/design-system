@@ -24,10 +24,7 @@ import { rankItem } from "@tanstack/match-sorter-utils";
  */
 export type LumenTableOptions<TData extends RowData> = Omit<
   LegacyTableOptions<TData>,
-  | "getCoreRowModel"
-  | "getSortedRowModel"
-  | "getFilteredRowModel"
-  | "getPaginationRowModel"
+  "getCoreRowModel" | "getSortedRowModel" | "getFilteredRowModel" | "getPaginationRowModel"
 >;
 
 /** Rank-based global filter, same behavior as material-react-table's fuzzy filter. */
@@ -56,18 +53,16 @@ export function useLumenTable<TData extends RowData>(
     ...rest
   } = options;
 
-  const [sorting, setSorting] = useState<SortingState>(
-    () => initialState?.sorting ?? [],
-  );
-  const [globalFilter, setGlobalFilter] = useState<unknown>(
-    () => initialState?.globalFilter ?? "",
-  );
+  const [sorting, setSorting] = useState<SortingState>(() => initialState?.sorting ?? []);
+  const [globalFilter, setGlobalFilter] = useState<unknown>(() => initialState?.globalFilter ?? "");
   const [rowSelection, setRowSelection] = useState<RowSelectionState>(
     () => initialState?.rowSelection ?? {},
   );
-  const [_pagination, setPagination] = useState<PaginationState>(
-    () => ({ pageIndex: 0, pageSize: 10, ...initialState?.pagination }),
-  );
+  const [_pagination, setPagination] = useState<PaginationState>(() => ({
+    pageIndex: 0,
+    pageSize: 10,
+    ...initialState?.pagination,
+  }));
 
   return useLegacyTable<TData>({
     getCoreRowModel: getCoreRowModel(),

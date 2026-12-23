@@ -1,8 +1,10 @@
 import type { ComponentPropsWithoutRef } from "react";
 import styles from "./option.module.css";
 
-export interface OptionProps
-  extends Omit<ComponentPropsWithoutRef<"option">, "className" | "style"> {}
+export interface OptionProps extends Omit<
+  ComponentPropsWithoutRef<"option">,
+  "className" | "style"
+> {}
 
 /**
  * Default-styled native <option>. Styling of <option> is browser-limited;

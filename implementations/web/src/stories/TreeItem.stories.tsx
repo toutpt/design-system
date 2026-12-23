@@ -19,13 +19,27 @@ export default meta;
 type Story = StoryObj<typeof TreeItem>;
 
 const FolderIcon = (
-  <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5">
+  <svg
+    viewBox="0 0 20 20"
+    width="16"
+    height="16"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.5"
+  >
     <path d="M2 5a2 2 0 012-2h4l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V5z" />
   </svg>
 );
 
 const FileIcon = (
-  <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5">
+  <svg
+    viewBox="0 0 20 20"
+    width="16"
+    height="16"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.5"
+  >
     <path d="M5 2h7l3 3v13H5V2z" />
     <path d="M12 2v3h3" />
   </svg>
@@ -67,7 +81,13 @@ export const Tree: Story = {
       <TreeItem label="App.tsx" icon={FileIcon} depth={2} selected onClick={() => {}} />
       <TreeItem label="index.ts" icon={FileIcon} depth={2} onClick={() => {}} />
       <TreeItem label="utils" icon={FolderIcon} depth={1} expandable onToggle={() => {}} />
-      <TreeItem label="README.md" icon={FileIcon} depth={1} trailing={<Badge dot />} onClick={() => {}} />
+      <TreeItem
+        label="README.md"
+        icon={FileIcon}
+        depth={1}
+        trailing={<Badge dot />}
+        onClick={() => {}}
+      />
     </div>
   ),
 };

@@ -17,9 +17,7 @@ export function GitStashIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <path
-        d="M3 11v9h18v-9h-4l-2 4H9l-2-4H3zM12 2v8M8 6l4 4 4-4"
-      />
+      <path d="M3 11v9h18v-9h-4l-2 4H9l-2-4H3zM12 2v8M8 6l4 4 4-4" />
     </svg>
   );
 }

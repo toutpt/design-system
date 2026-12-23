@@ -6,8 +6,15 @@ const meta: Meta<typeof Select> = {
   component: Select,
   tags: ["autodocs"],
   argTypes: {
-    label: { control: "text", description: "Persistent visible label (optional; use aria-label for an aria-label-only field)" },
-    "aria-label": { control: "text", description: "Accessible name when no visible label is rendered" },
+    label: {
+      control: "text",
+      description:
+        "Persistent visible label (optional; use aria-label for an aria-label-only field)",
+    },
+    "aria-label": {
+      control: "text",
+      description: "Accessible name when no visible label is rendered",
+    },
     placeholder: { control: "text", description: "Placeholder option" },
     helperText: { control: "text", description: "Helper text below the control" },
     errorText: { control: "text", description: "Error text (marks field invalid)" },

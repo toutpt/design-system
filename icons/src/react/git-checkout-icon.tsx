@@ -17,19 +17,9 @@ export function GitCheckoutIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <circle
-        cx="6"
-        cy="5"
-        r="2.5"
-      />
-      <circle
-        cx="6"
-        cy="19"
-        r="2.5"
-      />
-      <path
-        d="M6 7.5v9M6 15c0-7 7-9 14-9m-4-4 4 4-4 4"
-      />
+      <circle cx="6" cy="5" r="2.5" />
+      <circle cx="6" cy="19" r="2.5" />
+      <path d="M6 7.5v9M6 15c0-7 7-9 14-9m-4-4 4 4-4 4" />
     </svg>
   );
 }

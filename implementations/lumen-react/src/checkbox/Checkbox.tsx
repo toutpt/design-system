@@ -1,10 +1,4 @@
-import {
-  useEffect,
-  useId,
-  useRef,
-  type ChangeEvent,
-  type ReactNode,
-} from "react";
+import { useEffect, useId, useRef, type ChangeEvent, type ReactNode } from "react";
 import styles from "./checkbox.module.css";
 
 export interface CheckboxProps {

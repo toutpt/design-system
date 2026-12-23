@@ -1,13 +1,9 @@
 import type { ReactNode } from "react";
-import {
-  flexRender,
-  type RowData,
-} from "@tanstack/react-table";
+import { flexRender, type RowData } from "@tanstack/react-table";
 import { useLumenTable, type LumenTableOptions } from "./useLumenTable";
 import styles from "./table.module.css";
 
-export interface LumenTableProps<TData extends RowData>
-  extends LumenTableOptions<TData> {
+export interface LumenTableProps<TData extends RowData> extends LumenTableOptions<TData> {
   /** TanStack column definitions. */
   columns: LumenTableOptions<TData>["columns"];
   /** Row data. */
@@ -30,16 +26,8 @@ export interface LumenTableProps<TData extends RowData>
 function SortIcon() {
   return (
     <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-      <path
-        d="M8 3l3 4H5z"
-        fill="currentColor"
-        className="arrow-up"
-      />
-      <path
-        d="M8 13l-3-4h6z"
-        fill="currentColor"
-        className="arrow-down"
-      />
+      <path d="M8 3l3 4H5z" fill="currentColor" className="arrow-up" />
+      <path d="M8 13l-3-4h6z" fill="currentColor" className="arrow-down" />
     </svg>
   );
 }
@@ -85,9 +73,7 @@ const pageSizeOptions = [5, 10, 20, 50];
  * <LumenTable columns={columns} data={data} />
  * ```
  */
-export function LumenTable<TData extends RowData>(
-  props: LumenTableProps<TData>,
-) {
+export function LumenTable<TData extends RowData>(props: LumenTableProps<TData>) {
   const {
     columns,
     data,
@@ -107,16 +93,13 @@ export function LumenTable<TData extends RowData>(
   const globalFilterEnabled = table.options.enableGlobalFilter ?? true;
 
   const rows = table.getRowModel().rows;
-  const columnCount =
-    table.getVisibleLeafColumns().length + (selectionEnabled ? 1 : 0);
+  const columnCount = table.getVisibleLeafColumns().length + (selectionEnabled ? 1 : 0);
   const { pageIndex, pageSize } = table.getState().pagination;
   const pageCount = Math.max(table.getPageCount(), 1);
   const selectedCount = table.getSelectedRowModel().rows.length;
   const filteredCount = table.getFilteredRowModel().rows.length;
 
-  const containerClasses = className
-    ? `${styles.Container} ${className}`
-    : styles.Container;
+  const containerClasses = className ? `${styles.Container} ${className}` : styles.Container;
 
   return (
     <div className={containerClasses}>
@@ -144,8 +127,7 @@ export function LumenTable<TData extends RowData>(
                       className={styles.Checkbox}
                       aria-label="Select all rows"
                       ref={(el) => {
-                        if (el) el.indeterminate =
-                          table.getIsSomeRowsSelected();
+                        if (el) el.indeterminate = table.getIsSomeRowsSelected();
                       }}
                       checked={table.getIsAllRowsSelected()}
                       onChange={table.getToggleAllRowsSelectedHandler()}
@@ -178,23 +160,14 @@ export function LumenTable<TData extends RowData>(
                           onClick={header.column.getToggleSortingHandler()}
                         >
                           <span className={styles.HeadCellLabel}>
-                            {flexRender(
-                              header.column.columnDef.header,
-                              header.getContext(),
-                            )}
+                            {flexRender(header.column.columnDef.header, header.getContext())}
                           </span>
-                          <span
-                            className={styles.SortIcon}
-                            data-sorted={sorted || undefined}
-                          >
+                          <span className={styles.SortIcon} data-sorted={sorted || undefined}>
                             <SortIcon />
                           </span>
                         </button>
                       ) : (
-                        flexRender(
-                          header.column.columnDef.header,
-                          header.getContext(),
-                        )
+                        flexRender(header.column.columnDef.header, header.getContext())
                       )}
                     </th>
                   );
@@ -221,9 +194,7 @@ export function LumenTable<TData extends RowData>(
                   key={row.id}
                   className={styles.Row}
                   data-state={row.getIsSelected() ? "selected" : undefined}
-                  aria-selected={
-                    selectionEnabled ? row.getIsSelected() : undefined
-                  }
+                  aria-selected={selectionEnabled ? row.getIsSelected() : undefined}
                 >
                   {selectionEnabled ? (
                     <td className={styles.SelectCell}>
@@ -241,10 +212,7 @@ export function LumenTable<TData extends RowData>(
                   ) : null}
                   {row.getVisibleCells().map((cell) => (
                     <td key={cell.id} className={styles.Cell}>
-                      {flexRender(
-                        cell.column.columnDef.cell,
-                        cell.getContext(),
-                      )}
+                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </td>
                   ))}
                 </tr>
@@ -265,9 +233,7 @@ export function LumenTable<TData extends RowData>(
             <select
               className={styles.PageSize}
               value={pageSize}
-              onChange={(event) =>
-                table.setPageSize(Number(event.target.value))
-              }
+              onChange={(event) => table.setPageSize(Number(event.target.value))}
               aria-label="Rows per page"
             >
               {pageSizeOptions.map((size) => (

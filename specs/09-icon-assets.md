@@ -43,12 +43,12 @@ and remain coherent as the set grows.
 The SVG source remains on the 24-unit viewBox; consumers scale it to these
 standard CSS-pixel or raster-output sizes:
 
-| Size | Intended use |
-| --- | --- |
-| 16 × 16 px | Dense controls, compact lists, inline metadata |
-| 20 × 20 px | Compact controls and navigation |
-| 24 × 24 px | Default application UI size |
-| 32 × 32 px | Prominent controls and roomy layouts |
+| Size       | Intended use                                           |
+| ---------- | ------------------------------------------------------ |
+| 16 × 16 px | Dense controls, compact lists, inline metadata         |
+| 20 × 20 px | Compact controls and navigation                        |
+| 24 × 24 px | Default application UI size                            |
+| 32 × 32 px | Prominent controls and roomy layouts                   |
 | 48 × 48 px | Large touch targets, empty states, or feature callouts |
 
 - Keep the same source artwork scalable across all sizes; do not encode the

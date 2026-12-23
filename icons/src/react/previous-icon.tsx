@@ -17,12 +17,8 @@ export function PreviousIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <path
-        d="M15 5l-7 7 7 7"
-      />
-      <path
-        d="M8 12h11"
-      />
+      <path d="M15 5l-7 7 7 7" />
+      <path d="M8 12h11" />
     </svg>
   );
 }

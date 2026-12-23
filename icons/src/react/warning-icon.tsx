@@ -17,15 +17,9 @@ export function WarningIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <path
-        d="M12 3l9 16H3L12 3z"
-      />
-      <path
-        d="M12 9v4"
-      />
-      <path
-        d="M12 17h.01"
-      />
+      <path d="M12 3l9 16H3L12 3z" />
+      <path d="M12 9v4" />
+      <path d="M12 17h.01" />
     </svg>
   );
 }

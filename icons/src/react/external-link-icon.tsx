@@ -17,15 +17,9 @@ export function ExternalLinkIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <path
-        d="M14 5h5v5"
-      />
-      <path
-        d="M10 14L19 5"
-      />
-      <path
-        d="M19 13v6H5V5h6"
-      />
+      <path d="M14 5h5v5" />
+      <path d="M10 14L19 5" />
+      <path d="M19 13v6H5V5h6" />
     </svg>
   );
 }

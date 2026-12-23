@@ -47,9 +47,7 @@ export const WithFooter: Story = {
 export const WithoutTitle: Story = {
   render: () => (
     <div style={{ maxWidth: "360px" }}>
-      <Card>
-        A card without a title renders just the body content.
-      </Card>
+      <Card>A card without a title renders just the body content.</Card>
     </div>
   ),
 };

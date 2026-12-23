@@ -50,12 +50,7 @@ export function Avatar({ src, alt, name, size = "md" }: AvatarProps) {
   const accessibleName = src ? (alt && alt.trim() !== "" ? alt : name) : name;
 
   return (
-    <span
-      className={styles.Avatar}
-      data-size={size}
-      role="img"
-      aria-label={accessibleName}
-    >
+    <span className={styles.Avatar} data-size={size} role="img" aria-label={accessibleName}>
       {src ? (
         <img className={styles.Image} src={src} alt="" aria-hidden="true" />
       ) : (

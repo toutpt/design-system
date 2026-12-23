@@ -8,7 +8,7 @@ const meta: Meta<typeof ButtonGroup> = {
   argTypes: {
     label: {
       control: "text",
-      description: "Accessible name for the group (aria-label on role=\"group\")",
+      description: 'Accessible name for the group (aria-label on role="group")',
     },
     children: { control: false, description: "Button elements, rendered flush" },
   },
@@ -48,7 +48,9 @@ export const WithDisabledButton: Story = {
   render: (args) => (
     <ButtonGroup {...args}>
       <Button variant="secondary">Day</Button>
-      <Button variant="secondary" disabled>Week</Button>
+      <Button variant="secondary" disabled>
+        Week
+      </Button>
       <Button variant="secondary">Month</Button>
     </ButtonGroup>
   ),

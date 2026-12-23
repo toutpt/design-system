@@ -21,6 +21,7 @@
 .Field {
   --thumb-size: 20px;
   --inset: 3px;
+
   position: relative;
   display: inline-flex;
   flex: none;
@@ -43,14 +44,6 @@
   background-color: var(--lumen-color-primary);
 }
 
-.Switch:hover .Input:enabled:not(:checked) {
-  background-color: var(--lumen-color-outline-strong);
-}
-
-.Switch:hover .Input:enabled:checked {
-  background-color: var(--lumen-color-primary-hover);
-}
-
 .Input:focus-visible {
   outline: var(--lumen-border-focus-ring);
   outline-offset: var(--lumen-space-focus-offset);
@@ -60,6 +53,14 @@
   border: var(--lumen-outline-width) solid var(--lumen-color-disabled-on-surface);
   background-color: var(--lumen-color-disabled-surface);
   cursor: not-allowed;
+}
+
+.Switch:hover .Input:enabled:not(:checked) {
+  background-color: var(--lumen-color-outline-strong);
+}
+
+.Switch:hover .Input:enabled:checked {
+  background-color: var(--lumen-color-primary-hover);
 }
 
 .Thumb {

@@ -4,13 +4,13 @@ Normative for every implementation. Themes cannot weaken these rules.
 
 ## Standards
 
-| Surface | Bar |
-| --- | --- |
-| Reference and dark kits | [WCAG 2.2](https://www.w3.org/TR/WCAG22/) **Level AA** |
-| High-contrast kit | Treat as AAA-oriented / forced-colors: text ≥ 7:1 where practical; UI chrome ≥ 3:1; 2px+ borders |
-| Native Windows | UI Automation names/roles/states; respect High Contrast themes |
-| Native Android | Content descriptions, `minTouchTargetSize`, TalkBack, switch access |
-| Web | Accessible name, role, state; keyboard; no keyboard trap; honor `prefers-reduced-motion` and `prefers-contrast` |
+| Surface                 | Bar                                                                                                             |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Reference and dark kits | [WCAG 2.2](https://www.w3.org/TR/WCAG22/) **Level AA**                                                          |
+| High-contrast kit       | Treat as AAA-oriented / forced-colors: text ≥ 7:1 where practical; UI chrome ≥ 3:1; 2px+ borders                |
+| Native Windows          | UI Automation names/roles/states; respect High Contrast themes                                                  |
+| Native Android          | Content descriptions, `minTouchTargetSize`, TalkBack, switch access                                             |
+| Web                     | Accessible name, role, state; keyboard; no keyboard trap; honor `prefers-reduced-motion` and `prefers-contrast` |
 
 A contrast lint over token color pairs (fill vs `on-*` foreground) checks 4.5:1. That is necessary and **not sufficient** (icons, borders, focus, non-text contrast, motion, semantics).
 
@@ -27,7 +27,7 @@ A contrast lint over token color pairs (fill vs `on-*` foreground) checks 4.5:1.
 - All actions available with pointer are available with keyboard (or a documented platform equivalent: D-pad, switch).
 - Visible focus at all times when navigating with keyboard.
 - Tab order follows reading order. No traps.
-- Touch/pointer targets: **44×44 px** minimum (`spacing.target`). **Fine-pointer exception (web):** `spacing.target` may be **32×32 px** on fine pointers (mouse/trackpad), which meets WCAG 2.2 AA 2.5.8 (24px minimum); coarse pointers keep 44×44. Spacing between adjacent targets ≥ 8px when sizes are smaller than 44px *and* a 44px hit slop is not provided — on the fine-pointer rhythm this means gaps between adjacent controls use `md` (8px) or larger, never `sm` (4px).
+- Touch/pointer targets: **44×44 px** minimum (`spacing.target`). **Fine-pointer exception (web):** `spacing.target` may be **32×32 px** on fine pointers (mouse/trackpad), which meets WCAG 2.2 AA 2.5.8 (24px minimum); coarse pointers keep 44×44. Spacing between adjacent targets ≥ 8px when sizes are smaller than 44px _and_ a 44px hit slop is not provided — on the fine-pointer rhythm this means gaps between adjacent controls use `md` (8px) or larger, never `sm` (4px).
 
 ## Semantics
 
@@ -51,9 +51,9 @@ A contrast lint over token color pairs (fill vs `on-*` foreground) checks 4.5:1.
 
 For each component in `07-components.md`, implementations should record:
 
-1. Keyboard path  
-2. AT name/role/state (inspector or screenshot of a11y tree)  
-3. Contrast spot-check on reference **and** dark  
-4. High-contrast kit still operable  
+1. Keyboard path
+2. AT name/role/state (inspector or screenshot of a11y tree)
+3. Contrast spot-check on reference **and** dark
+4. High-contrast kit still operable
 
 Store visual evidence under `screenshots/` as documented there.

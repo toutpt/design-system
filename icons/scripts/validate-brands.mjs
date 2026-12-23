@@ -1,11 +1,25 @@
 import { readFile } from "node:fs/promises";
 
-const permissions = ["redistribution", "gallery", "copy", "modification", "monochrome", "officialColors"];
+const permissions = [
+  "redistribution",
+  "gallery",
+  "copy",
+  "modification",
+  "monochrome",
+  "officialColors",
+];
 const links = ["source", "guidelines", "license"];
 const restrictions = ["notices", "minimumSize", "spacing", "background"];
 const fields = [
-  "name", "relationship", "slug", "exportName", ...links, "reviewed",
-  "status", "rationale", ...restrictions,
+  "name",
+  "relationship",
+  "slug",
+  "exportName",
+  ...links,
+  "reviewed",
+  "status",
+  "rationale",
+  ...restrictions,
 ];
 
 function isText(value) {
@@ -23,7 +37,9 @@ function checkKeys(object, keys, label) {
 
 function checkRecord(record, index) {
   const label = `Brand ${index + 1} (${record?.name ?? "unnamed"})`;
-  const fail = (message) => { throw new Error(`${label}: ${message}`); };
+  const fail = (message) => {
+    throw new Error(`${label}: ${message}`);
+  };
   checkKeys(record, [...fields, "aliases", "permissions"], label);
   for (const key of fields) {
     if (!isText(record[key])) fail(`expected nonempty string for ${key}`);
@@ -31,14 +47,21 @@ function checkRecord(record, index) {
   const { aliases, slug, exportName, reviewed, status, permissions: rights } = record;
   if (!Array.isArray(aliases) || !aliases.every(isText)) fail("invalid aliases");
   if (!["approved", "shared", "pending", "excluded"].includes(status)) fail("invalid status");
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(reviewed) ||
-      !Number.isFinite(Date.parse(reviewed)) || !new Date(reviewed).toISOString().startsWith(reviewed)) {
+  if (
+    !/^\d{4}-\d{2}-\d{2}$/.test(reviewed) ||
+    !Number.isFinite(Date.parse(reviewed)) ||
+    !new Date(reviewed).toISOString().startsWith(reviewed)
+  ) {
     fail("reviewed must be a calendar date (YYYY-MM-DD)");
   }
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) fail("invalid slug");
-  if (exportName !== "unknown" && !/^[A-Z][A-Za-z0-9]*Icon$/.test(exportName)) fail("invalid exportName");
+  if (exportName !== "unknown" && !/^[A-Z][A-Za-z0-9]*Icon$/.test(exportName))
+    fail("invalid exportName");
   for (const key of links) {
-    if (record[key] !== "unknown" && (!/^https?:\/\/\S+$/.test(record[key]) || !URL.canParse(record[key]))) {
+    if (
+      record[key] !== "unknown" &&
+      (!/^https?:\/\/\S+$/.test(record[key]) || !URL.canParse(record[key]))
+    ) {
       fail(`${key} must be a public URL or unknown`);
     }
   }
@@ -48,13 +71,17 @@ function checkRecord(record, index) {
   }
   const cleared = status === "approved" || status === "shared";
   for (const key of fields) {
-    if (record[key].toLowerCase() === "unknown" && (cleared || key === "name" || key === "rationale")) {
+    if (
+      record[key].toLowerCase() === "unknown" &&
+      (cleared || key === "name" || key === "rationale")
+    ) {
       fail(`missing ${key}`);
     }
   }
   if (cleared) {
     if (rights.redistribution !== "yes") fail("redistribution not permitted");
-    if (rights.monochrome !== "yes" && rights.officialColors !== "yes") fail("no permitted rendering");
+    if (rights.monochrome !== "yes" && rights.officialColors !== "yes")
+      fail("no permitted rendering");
   }
 }
 
@@ -69,7 +96,8 @@ export function validateBrands(records) {
     const { name, aliases, status, slug, exportName } = record;
     for (const term of [name, ...aliases]) {
       const key = term.toLowerCase();
-      if (key === "unknown" || names.has(key)) throw new Error(`${name}: invalid or duplicate name/alias ${term}`);
+      if (key === "unknown" || names.has(key))
+        throw new Error(`${name}: invalid or duplicate name/alias ${term}`);
       names.add(key);
     }
     counts[status]++;
@@ -80,7 +108,8 @@ export function validateBrands(records) {
       marks.set(slug, record);
     }
     if (exportName !== "unknown") {
-      if (exports.has(exportName.toLowerCase())) throw new Error(`${name}: duplicate export ${exportName}`);
+      if (exports.has(exportName.toLowerCase()))
+        throw new Error(`${name}: duplicate export ${exportName}`);
       exports.add(exportName.toLowerCase());
     }
   }

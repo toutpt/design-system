@@ -27,9 +27,9 @@ const mainContent = (
   <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
     <h2 style={{ margin: 0 }}>Main content</h2>
     <p style={{ margin: 0 }}>
-      The app shell docks the side panel, property panel, and footer around this region, with
-      the playground panel underneath. The layout is always centered and capped by maxWidth;
-      below the expanded breakpoint everything stacks in a single column.
+      The app shell docks the side panel, property panel, and footer around this region, with the
+      playground panel underneath. The layout is always centered and capped by maxWidth; below the
+      expanded breakpoint everything stacks in a single column.
     </p>
   </div>
 );

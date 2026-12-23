@@ -3,10 +3,10 @@
   "version": "0.6.0",
   "description": "Monoline SVG icon set for the lumen design system",
   "keywords": [
-    "icons",
-    "svg",
     "design-system",
-    "lumen"
+    "icons",
+    "lumen",
+    "svg"
   ],
   "license": "MIT",
   "files": [
@@ -32,12 +32,12 @@
     "test:generator": "node --test scripts/generate-react.test.mjs",
     "test": "node --test scripts/*.test.mjs"
   },
-  "peerDependencies": {
-    "react": ">=18.0.0"
-  },
   "devDependencies": {
     "@types/react": "^19.3.3",
     "oxlint": "^1.96.0",
     "typescript": "^7.0.2"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0"
   }
 }

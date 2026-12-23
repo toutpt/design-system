@@ -30,10 +30,6 @@
   cursor: pointer;
 }
 
-.Header:hover:not(:disabled) {
-  background-color: var(--lumen-color-surface);
-}
-
 .Header:focus-visible {
   outline: var(--lumen-outline-width) solid var(--lumen-color-focus-ring);
   outline-offset: var(--lumen-space-focus-offset);
@@ -46,6 +42,10 @@
   background-color: var(--lumen-color-disabled-surface);
   color: var(--lumen-color-disabled-on-surface);
   cursor: not-allowed;
+}
+
+.Header:hover:not(:disabled) {
+  background-color: var(--lumen-color-surface);
 }
 
 .Label {

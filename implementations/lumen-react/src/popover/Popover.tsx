@@ -47,15 +47,8 @@ export function Popover({
         {children}
       </BasePopover.Trigger>
       <BasePopover.Portal>
-        <BasePopover.Positioner
-          side={side}
-          align={align}
-          sideOffset={6}
-          collisionPadding={8}
-        >
-          <BasePopover.Popup
-            className={clx(styles.Popover, noPadding && styles.NoPadding)}
-          >
+        <BasePopover.Positioner side={side} align={align} sideOffset={6} collisionPadding={8}>
+          <BasePopover.Popup className={clx(styles.Popover, noPadding && styles.NoPadding)}>
             {content}
           </BasePopover.Popup>
         </BasePopover.Positioner>

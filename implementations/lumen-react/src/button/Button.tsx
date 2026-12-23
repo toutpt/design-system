@@ -16,8 +16,10 @@ export type ButtonVariant =
   | "primary-destructive"
   | "secondary-destructive";
 
-export interface ButtonProps
-  extends Omit<ComponentPropsWithoutRef<"button">, "className" | "style"> {
+export interface ButtonProps extends Omit<
+  ComponentPropsWithoutRef<"button">,
+  "className" | "style"
+> {
   /**
    * Visual variant. Defaults to "secondary". Secondary uses the container
    * surface with a strong outline. Primary is the single highest-priority
@@ -86,9 +88,7 @@ export function Button({
           {icon}
         </span>
       ) : null}
-      <span className={loading ? styles.VisuallyHidden : styles.Label}>
-        {children}
-      </span>
+      <span className={loading ? styles.VisuallyHidden : styles.Label}>{children}</span>
     </NativeButton>
   );
 }

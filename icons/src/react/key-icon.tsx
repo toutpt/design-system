@@ -17,14 +17,8 @@ export function KeyIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <circle
-        cx="15"
-        cy="8"
-        r="5.5"
-      />
-      <path
-        d="M11.1 11.9 3.5 19.5l2 2m1-5 2 2"
-      />
+      <circle cx="15" cy="8" r="5.5" />
+      <path d="M11.1 11.9 3.5 19.5l2 2m1-5 2 2" />
     </svg>
   );
 }

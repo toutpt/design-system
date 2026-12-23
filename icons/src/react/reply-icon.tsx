@@ -17,12 +17,8 @@ export function ReplyIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <path
-        d="M9 17 4 12l5-5"
-      />
-      <path
-        d="M20 18v-2a4 4 0 0 0-4-4H4"
-      />
+      <path d="M9 17 4 12l5-5" />
+      <path d="M20 18v-2a4 4 0 0 0-4-4H4" />
     </svg>
   );
 }

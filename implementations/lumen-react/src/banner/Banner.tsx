@@ -71,12 +71,7 @@ function ErrorIcon() {
   return (
     <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
       <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" strokeWidth="2" />
-      <path
-        d="M7 7l6 6M13 7l-6 6"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
+      <path d="M7 7l6 6M13 7l-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
     </svg>
   );
 }
@@ -84,12 +79,7 @@ function ErrorIcon() {
 function DismissIcon() {
   return (
     <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
-      <path
-        d="M5 5l10 10M15 5L5 15"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
+      <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
     </svg>
   );
 }
@@ -101,13 +91,7 @@ const defaultIcons: Record<BannerVariant, ReactNode> = {
   error: <ErrorIcon />,
 };
 
-export function Banner({
-  variant = "info",
-  children,
-  icon,
-  role,
-  onDismiss,
-}: BannerProps) {
+export function Banner({ variant = "info", children, icon, role, onDismiss }: BannerProps) {
   const resolvedRole = role ?? (variant === "error" ? "alert" : "status");
   const resolvedIcon = icon === undefined ? defaultIcons[variant] : icon;
 
@@ -116,12 +100,7 @@ export function Banner({
       {resolvedIcon ? <span className={styles.Icon}>{resolvedIcon}</span> : null}
       <span className={styles.Label}>{children}</span>
       {onDismiss ? (
-        <button
-          type="button"
-          className={styles.Dismiss}
-          aria-label="Dismiss"
-          onClick={onDismiss}
-        >
+        <button type="button" className={styles.Dismiss} aria-label="Dismiss" onClick={onDismiss}>
           <DismissIcon />
         </button>
       ) : null}

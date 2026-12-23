@@ -149,18 +149,26 @@ export function TabList({ label, children }: TabListProps) {
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const list = listRef.current;
     if (!list) return;
-    const tabs = Array.from(
-      list.querySelectorAll<HTMLButtonElement>('button[role="tab"]'),
-    ).filter((tab) => !tab.disabled);
+    const tabs = Array.from(list.querySelectorAll<HTMLButtonElement>('button[role="tab"]')).filter(
+      (tab) => !tab.disabled,
+    );
     if (tabs.length === 0) return;
 
     const rtl = window.getComputedStyle(list).direction === "rtl";
     const currentIndex = tabs.indexOf(document.activeElement as HTMLButtonElement);
 
     let delta = 0;
-    if (event.key === "ArrowDown" || (event.key === "ArrowRight" && !rtl) || (event.key === "ArrowLeft" && rtl)) {
+    if (
+      event.key === "ArrowDown" ||
+      (event.key === "ArrowRight" && !rtl) ||
+      (event.key === "ArrowLeft" && rtl)
+    ) {
       delta = 1;
-    } else if (event.key === "ArrowUp" || (event.key === "ArrowLeft" && !rtl) || (event.key === "ArrowRight" && rtl)) {
+    } else if (
+      event.key === "ArrowUp" ||
+      (event.key === "ArrowLeft" && !rtl) ||
+      (event.key === "ArrowRight" && rtl)
+    ) {
       delta = -1;
     } else if (event.key === "Home") {
       event.preventDefault();
@@ -180,7 +188,13 @@ export function TabList({ label, children }: TabListProps) {
   };
 
   return (
-    <div ref={listRef} role="tablist" aria-label={label} className={styles.TabList} onKeyDown={onKeyDown}>
+    <div
+      ref={listRef}
+      role="tablist"
+      aria-label={label}
+      className={styles.TabList}
+      onKeyDown={onKeyDown}
+    >
       {children}
     </div>
   );

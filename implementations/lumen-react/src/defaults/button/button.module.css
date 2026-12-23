@@ -16,14 +16,6 @@
   cursor: pointer;
 }
 
-.Button:hover:not(:disabled) {
-  background-color: var(--lumen-color-primary-hover);
-}
-
-.Button:active:not(:disabled) {
-  background-color: var(--lumen-color-primary-pressed);
-}
-
 .Button:focus-visible {
   outline: var(--lumen-border-focus-ring);
   outline-offset: var(--lumen-space-focus-offset);
@@ -33,4 +25,12 @@
   background-color: var(--lumen-color-disabled-surface);
   color: var(--lumen-color-disabled-on-surface);
   cursor: not-allowed;
+}
+
+.Button:hover:not(:disabled) {
+  background-color: var(--lumen-color-primary-hover);
+}
+
+.Button:active:not(:disabled) {
+  background-color: var(--lumen-color-primary-pressed);
 }

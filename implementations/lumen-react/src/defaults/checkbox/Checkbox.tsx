@@ -1,8 +1,10 @@
 import { useEffect, useRef, type ComponentPropsWithoutRef } from "react";
 import styles from "./checkbox.module.css";
 
-export interface CheckboxProps
-  extends Omit<ComponentPropsWithoutRef<"input">, "className" | "style"> {
+export interface CheckboxProps extends Omit<
+  ComponentPropsWithoutRef<"input">,
+  "className" | "style"
+> {
   /** Indeterminate (mixed) state: sets the native indeterminate property and shows a dash glyph. */
   indeterminate?: boolean;
 }
@@ -18,12 +20,5 @@ export function Checkbox({ indeterminate, ...rest }: CheckboxProps) {
     }
   }, [indeterminate]);
 
-  return (
-    <input
-      {...rest}
-      ref={inputRef}
-      type="checkbox"
-      className={styles.Checkbox}
-    />
-  );
+  return <input {...rest} ref={inputRef} type="checkbox" className={styles.Checkbox} />;
 }

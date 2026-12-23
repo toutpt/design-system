@@ -1,15 +1,66 @@
 {
   "name": "LumenTableProps",
   "props": [
-    { "name": "columns", "type": "ColumnDef<TData, any>[]", "required": true, "description": "TanStack column definitions." },
+    {
+      "name": "columns",
+      "type": "ColumnDef<TData, any>[]",
+      "required": true,
+      "description": "TanStack column definitions."
+    },
     { "name": "data", "type": "TData[]", "required": true, "description": "Row data." },
-    { "name": "aria-label", "type": "string", "required": false, "default": "\"Data table\"", "description": "Accessible name for the table element." },
-    { "name": "isLoading", "type": "boolean", "required": false, "default": "false", "description": "Renders a loading row instead of data rows." },
-    { "name": "loadingMessage", "type": "ReactNode", "required": false, "default": "\"Loading…\"", "description": "Row content rendered while isLoading is true." },
-    { "name": "emptyMessage", "type": "ReactNode", "required": false, "default": "\"No records to display\"", "description": "Row content rendered when there are no rows." },
-    { "name": "showGlobalFilter", "type": "boolean", "required": false, "default": "true", "description": "Renders the global filter input." },
-    { "name": "showPagination", "type": "boolean", "required": false, "default": "true", "description": "Renders the pagination footer." },
-    { "name": "className", "type": "string", "required": false, "description": "Additional class name on the container." },
-    { "name": "...options", "type": "LumenTableOptions<TData>", "required": false, "description": "All TanStack TableOptions (state, onSortingChange, enableRowSelection, enableGlobalFilter, enablePagination, …) forwarded to useLumenTable." }
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "default": "\"Data table\"",
+      "description": "Accessible name for the table element."
+    },
+    {
+      "name": "isLoading",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Renders a loading row instead of data rows."
+    },
+    {
+      "name": "loadingMessage",
+      "type": "ReactNode",
+      "required": false,
+      "default": "\"Loading…\"",
+      "description": "Row content rendered while isLoading is true."
+    },
+    {
+      "name": "emptyMessage",
+      "type": "ReactNode",
+      "required": false,
+      "default": "\"No records to display\"",
+      "description": "Row content rendered when there are no rows."
+    },
+    {
+      "name": "showGlobalFilter",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Renders the global filter input."
+    },
+    {
+      "name": "showPagination",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Renders the pagination footer."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional class name on the container."
+    },
+    {
+      "name": "...options",
+      "type": "LumenTableOptions<TData>",
+      "required": false,
+      "description": "All TanStack TableOptions (state, onSortingChange, enableRowSelection, enableGlobalFilter, enablePagination, …) forwarded to useLumenTable."
+    }
   ]
 }

@@ -5,5 +5,7 @@ When to use: page-level status messages (info, success, warning, error). The tex
 ```tsx
 import { Banner } from "@toutpt/lumen-react";
 
-<Banner variant="error" onDismiss={dismiss}>Something failed</Banner>
+<Banner variant="error" onDismiss={dismiss}>
+  Something failed
+</Banner>;
 ```

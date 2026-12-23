@@ -5,16 +5,19 @@
 
 .AppShell {
   display: grid;
-  grid-template-areas:
-    "header header header"
-    "side-panel main property-panel"
-    "side-panel playground-panel property-panel"
-    "footer footer footer";
-  grid-template-rows: auto minmax(0, 1fr) auto auto;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template:
+    "header header header" auto
+    "side-panel main property-panel" minmax(0, 1fr)
+    "side-panel playground-panel property-panel" auto
+    "footer footer footer" auto / auto minmax(0, 1fr) auto;
   max-inline-size: var(--lumen-content-max);
   min-block-size: 100vh;
-  min-block-size: 100dvh;
+}
+
+@supports (min-block-size: 100dvh) {
+  .AppShell {
+    min-block-size: 100dvh;
+  }
 }
 
 .SkipLink {
@@ -70,15 +73,13 @@
    fit side by side: everything stacks in a single column. */
 @media (width < 840px) {
   .AppShell {
-    grid-template-areas:
-      "header"
-      "side-panel"
-      "main"
-      "playground-panel"
-      "property-panel"
-      "footer";
-    grid-template-rows: auto auto minmax(0, 1fr) auto auto auto;
-    grid-template-columns: minmax(0, 1fr);
+    grid-template:
+      "header" auto
+      "side-panel" auto
+      "main" minmax(0, 1fr)
+      "playground-panel" auto
+      "property-panel" auto
+      "footer" auto / minmax(0, 1fr);
   }
 
   .SidePanel,

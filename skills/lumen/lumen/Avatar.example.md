@@ -3,5 +3,7 @@ Example usage of `Avatar` (`@toutpt/lumen-react`). Self-contained file; maintain
 import { Avatar } from "@toutpt/lumen-react";
 
 ```tsx
-<Avatar name="Ada Lovelace" size="md">Label</Avatar>
+<Avatar name="Ada Lovelace" size="md">
+  Label
+</Avatar>
 ```

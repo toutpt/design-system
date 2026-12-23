@@ -17,9 +17,7 @@ export function ListIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <path
-        d="M3 6h1M3 12h1M3 18h1M9 6h12M9 12h12M9 18h12"
-      />
+      <path d="M3 6h1M3 12h1M3 18h1M9 6h12M9 12h12M9 18h12" />
     </svg>
   );
 }

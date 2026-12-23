@@ -17,14 +17,8 @@ export function GitPullIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <circle
-        cx="12"
-        cy="18"
-        r="3"
-      />
-      <path
-        d="M12 2v9M7 6l5 5 5-5M3 18h6m6 0h6"
-      />
+      <circle cx="12" cy="18" r="3" />
+      <path d="M12 2v9M7 6l5 5 5-5M3 18h6m6 0h6" />
     </svg>
   );
 }

@@ -44,15 +44,21 @@ export function RangeSlider(props: RangeSliderProps) {
   if (![min, max, step].every(Number.isFinite) || max <= min || step <= 0) {
     throw new RangeError("Provide an increasing range and positive step or at least two options");
   }
-  if (options && new Set(options.map(option => option.value)).size !== options.length) {
+  if (options && new Set(options.map((option) => option.value)).size !== options.length) {
     throw new RangeError("Range options must have unique values");
   }
 
   const current = props.value ?? local ?? options?.[0]?.value ?? min;
-  const position = options ? options.findIndex(option => option.value === current) : Number(current);
+  const position = options
+    ? options.findIndex((option) => option.value === current)
+    : Number(current);
   const steps = (position - min) / step;
-  if (!Number.isFinite(position) || position < min || position > max ||
-      Math.abs(steps - Math.round(steps)) > 1e-8) {
+  if (
+    !Number.isFinite(position) ||
+    position < min ||
+    position > max ||
+    Math.abs(steps - Math.round(steps)) > 1e-8
+  ) {
     throw new RangeError("Slider value must match an available step or option");
   }
   const text = options?.[position].label ?? props.formatValue?.(position) ?? String(position);
@@ -76,7 +82,7 @@ export function RangeSlider(props: RangeSliderProps) {
             aria-valuetext={text}
             disabled={disabled}
             name={options ? undefined : name}
-            onChange={event => {
+            onChange={(event) => {
               const next = event.currentTarget.valueAsNumber;
               if (props.options) {
                 const value = props.options[next].value;

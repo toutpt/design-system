@@ -1,39 +1,39 @@
 {
-    "name": "@toutpt/lumen-web-themes",
-    "version": "0.9.0",
-    "description": "Web themes for the lumen design system, with bundled font faces",
-    "scripts": {
-        "build": "node scripts/build-themes.mjs",
-        "lint": "oxlint .",
-        "test:pack": "node scripts/check-pack.mjs && node --test test/themes.test.mjs"
-    },
-    "files": [
-        "CHANGELOG.md",
-        "themes.css",
-        "themes",
-        "scripts",
-        "lumen.knowledge.json",
-        "lumen"
-    ],
-    "exports": {
-        "./themes.css": "./themes.css",
-        "./themes/reference.css": "./themes/reference.css",
-        "./themes/dark.css": "./themes/dark.css",
-        "./themes/high-contrast.css": "./themes/high-contrast.css",
-        "./themes/oem-warm.css": "./themes/oem-warm.css"
-    },
-    "sideEffects": [
-        "*.css"
-    ],
-    "dependencies": {
-        "@fontsource/inter": "^5.3.0",
-        "@fontsource/jetbrains-mono": "^5.3.0",
-        "@fontsource/sora": "^5.3.0",
-        "@fontsource/source-code-pro": "^5.3.1",
-        "@fontsource/source-sans-3": "^5.3.1",
-        "@fontsource/source-serif-4": "^5.3.1"
-    },
-    "devDependencies": {
-        "oxlint": "^1.96.0"
-    }
+  "name": "@toutpt/lumen-web-themes",
+  "version": "0.9.0",
+  "description": "Web themes for the lumen design system, with bundled font faces",
+  "files": [
+    "CHANGELOG.md",
+    "themes.css",
+    "themes",
+    "scripts",
+    "lumen.knowledge.json",
+    "lumen"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    "./themes.css": "./themes.css",
+    "./themes/reference.css": "./themes/reference.css",
+    "./themes/dark.css": "./themes/dark.css",
+    "./themes/high-contrast.css": "./themes/high-contrast.css",
+    "./themes/oem-warm.css": "./themes/oem-warm.css"
+  },
+  "scripts": {
+    "build": "node scripts/build-themes.mjs",
+    "lint": "oxlint .",
+    "test:pack": "node scripts/check-pack.mjs && node --test test/themes.test.mjs"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@fontsource/sora": "^5.3.0",
+    "@fontsource/source-code-pro": "^5.3.1",
+    "@fontsource/source-sans-3": "^5.3.1",
+    "@fontsource/source-serif-4": "^5.3.1"
+  },
+  "devDependencies": {
+    "oxlint": "^1.96.0"
+  }
 }

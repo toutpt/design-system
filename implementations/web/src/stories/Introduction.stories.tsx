@@ -43,16 +43,28 @@ export const Welcome: Story = {
         }}
       >
         This Storybook showcases the components from the
-        <code style={{ background: "var(--lumen-color-surface-container)", padding: "0.2rem 0.4rem", borderRadius: "4px" }}>
+        <code
+          style={{
+            background: "var(--lumen-color-surface-container)",
+            padding: "0.2rem 0.4rem",
+            borderRadius: "4px",
+          }}
+        >
           @toutpt/lumen-react
         </code>
         and
-        <code style={{ background: "var(--lumen-color-surface-container)", padding: "0.2rem 0.4rem", borderRadius: "4px" }}>
+        <code
+          style={{
+            background: "var(--lumen-color-surface-container)",
+            padding: "0.2rem 0.4rem",
+            borderRadius: "4px",
+          }}
+        >
           @toutpt/lumen-css-modules
         </code>
         packages. Each component is styled using CSS modules with semantic Lumen design tokens.
       </p>
-      
+
       <h2
         style={{
           fontSize: "1.5rem",
@@ -91,9 +103,9 @@ export const Welcome: Story = {
           marginBottom: "1rem",
         }}
       >
-        Components use CSS custom properties (--lumen-*) for all theme values.
-        Switch themes by changing the <code>data-lumen-theme</code> attribute on the HTML element,
-        or by importing different theme CSS files from
+        Components use CSS custom properties (--lumen-*) for all theme values. Switch themes by
+        changing the <code>data-lumen-theme</code> attribute on the HTML element, or by importing
+        different theme CSS files from
         <code>@toutpt/lumen-web-themes</code>.
       </p>
 
@@ -107,8 +119,8 @@ export const Welcome: Story = {
         Navigation
       </h2>
       <p style={{ lineHeight: "1.6" }}>
-        Use the sidebar to explore all available components. Each story demonstrates
-        the component's various variants, states, and usage patterns.
+        Use the sidebar to explore all available components. Each story demonstrates the component's
+        various variants, states, and usage patterns.
       </p>
     </div>
   ),

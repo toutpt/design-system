@@ -45,7 +45,14 @@ export const WithIcon: Story = {
     <div style={{ maxWidth: "400px" }}>
       <EmptyState
         icon={
-          <svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" strokeWidth="2">
+          <svg
+            viewBox="0 0 48 48"
+            width="48"
+            height="48"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+          >
             <rect x="6" y="10" width="36" height="28" rx="4" />
             <path d="M6 18l18 12 18-12" />
           </svg>

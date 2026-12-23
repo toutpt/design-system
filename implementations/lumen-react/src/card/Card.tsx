@@ -36,10 +36,7 @@ export function Card({ title, children, footer }: CardProps) {
   const titleId = `card-title-${reactId}`;
 
   return (
-    <section
-      className={styles.Card}
-      aria-labelledby={title !== undefined ? titleId : undefined}
-    >
+    <section className={styles.Card} aria-labelledby={title !== undefined ? titleId : undefined}>
       {title !== undefined ? (
         <h3 id={titleId} className={styles.Title}>
           {title}

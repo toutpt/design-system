@@ -1,10 +1,4 @@
-import {
-  createContext,
-  useContext,
-  useId,
-  type ChangeEvent,
-  type ReactNode,
-} from "react";
+import { createContext, useContext, useId, type ChangeEvent, type ReactNode } from "react";
 import styles from "./radio.module.css";
 
 interface RadioGroupContextValue {
@@ -94,20 +88,14 @@ export function Radio({
   const group = useContext(RadioGroupContext);
 
   const groupName = name ?? group?.name;
-  const isChecked =
-    checked ??
-    (group?.value !== undefined ? group.value === value : undefined);
+  const isChecked = checked ?? (group?.value !== undefined ? group.value === value : undefined);
   const initialChecked =
     defaultChecked ??
     (group?.defaultValue !== undefined ? group.defaultValue === value : undefined);
   const isDisabled = disabled ?? group?.disabled ?? false;
 
   return (
-    <label
-      className={styles.Radio}
-      htmlFor={inputId}
-      data-disabled={isDisabled || undefined}
-    >
+    <label className={styles.Radio} htmlFor={inputId} data-disabled={isDisabled || undefined}>
       <span className={styles.Field}>
         <input
           id={inputId}
@@ -161,9 +149,7 @@ export function RadioGroup({
       value={{ name: groupName, value, defaultValue, disabled, onChange }}
     >
       <fieldset className={styles.Group} aria-label={ariaLabel}>
-        {legend !== undefined ? (
-          <legend className={styles.Legend}>{legend}</legend>
-        ) : null}
+        {legend !== undefined ? <legend className={styles.Legend}>{legend}</legend> : null}
         {children}
       </fieldset>
     </RadioGroupContext.Provider>

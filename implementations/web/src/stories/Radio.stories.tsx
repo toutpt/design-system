@@ -6,8 +6,14 @@ const meta: Meta<typeof RadioGroup> = {
   component: RadioGroup,
   tags: ["autodocs"],
   argTypes: {
-    legend: { control: "text", description: "Group label (legend; optional — use aria-label for an aria-label-only group)" },
-    "aria-label": { control: "text", description: "Accessible name for the group when no legend is rendered" },
+    legend: {
+      control: "text",
+      description: "Group label (legend; optional — use aria-label for an aria-label-only group)",
+    },
+    "aria-label": {
+      control: "text",
+      description: "Accessible name for the group when no legend is rendered",
+    },
     defaultValue: { control: "text", description: "Initial selected value" },
     disabled: { control: "boolean", description: "Disable all options" },
   },

@@ -17,12 +17,8 @@ export function DraftIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <path
-        d="M7 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5h-5V3"
-      />
-      <path
-        d="M11 21l.5-3.5 5.5-5.5 3 3-5.5 5.5z"
-      />
+      <path d="M7 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5h-5V3" />
+      <path d="M11 21l.5-3.5 5.5-5.5 3 3-5.5 5.5z" />
     </svg>
   );
 }

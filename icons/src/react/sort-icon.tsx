@@ -17,18 +17,10 @@ export function SortIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <path
-        d="M8 5v14"
-      />
-      <path
-        d="M5 8l3-3 3 3"
-      />
-      <path
-        d="M16 19V5"
-      />
-      <path
-        d="M13 16l3 3 3-3"
-      />
+      <path d="M8 5v14" />
+      <path d="M5 8l3-3 3 3" />
+      <path d="M16 19V5" />
+      <path d="M13 16l3 3 3-3" />
     </svg>
   );
 }

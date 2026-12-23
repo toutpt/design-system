@@ -38,13 +38,9 @@
   outline-offset: var(--lumen-space-focus-offset);
 }
 
-textarea.Control {
+.Field > textarea {
   min-block-size: 88px;
   resize: vertical;
-}
-
-.Field[data-invalid="true"] .Control {
-  border: var(--lumen-border-error);
 }
 
 .Control:disabled {
@@ -57,16 +53,20 @@ textarea.Control {
   color: var(--lumen-color-disabled-on-surface);
 }
 
-.Field[data-disabled="true"] .Label,
-.Field[data-disabled="true"] .RequiredCue,
-.Field[data-disabled="true"] .HelperText {
-  color: var(--lumen-color-disabled-on-surface);
+.Field[data-invalid="true"] .Control {
+  border: var(--lumen-border-error);
 }
 
 .HelperText {
   color: var(--lumen-color-on-surface-variant);
   font: var(--lumen-font-weight-caption) var(--lumen-font-size-caption) /
     var(--lumen-line-height-caption) var(--lumen-font-family-caption);
+}
+
+.Field[data-disabled="true"] .Label,
+.Field[data-disabled="true"] .RequiredCue,
+.Field[data-disabled="true"] .HelperText {
+  color: var(--lumen-color-disabled-on-surface);
 }
 
 .ErrorText {

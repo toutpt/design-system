@@ -9,10 +9,7 @@ export interface ChipProps {
   /** Uncontrolled initial pressed state. Ignored when `pressed` is set. */
   defaultPressed?: boolean;
   /** Called with the new pressed state and the click event when the chip is toggled. */
-  onPressedChange?: (
-    pressed: boolean,
-    event: MouseEvent<HTMLButtonElement>,
-  ) => void;
+  onPressedChange?: (pressed: boolean, event: MouseEvent<HTMLButtonElement>) => void;
   /** Disabled state: cannot be toggled, uses disabled tokens. */
   disabled?: boolean;
   /** Native id attribute. */

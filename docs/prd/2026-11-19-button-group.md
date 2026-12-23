@@ -10,6 +10,7 @@ status: draft
 # PRD: ButtonGroup
 
 ## Intent
+
 Design-system consumers need a way to visually group related buttons (e.g.
 Left / Middle / Right, or pagination-style numbered groups) so that the
 buttons read as a single segmented control rather than a row of independent
@@ -20,6 +21,7 @@ pulled **inside** each button using `outline-offset: -2px`, so the focus
 outline is visible without clipping against the adjacent button.
 
 ## Target Users
+
 - Design-system consumers (developers building product UIs with `@toutpt/lumen-react`)
   who need segmented button groups (toolbars, pagination clusters, text-formatting
   controls, view switchers).
@@ -28,6 +30,7 @@ outline is visible without clipping against the adjacent button.
   each other.
 
 ## Scope
+
 - In scope:
   - A `ButtonGroup` container component that wraps a series of `Button`s,
     rendering a `role="group"` element with a required `aria-label`.
@@ -52,6 +55,7 @@ outline is visible without clipping against the adjacent button.
     root AGENTS.md).
 
 ## User Stories / Use Cases
+
 - As a developer, I want to wrap related buttons in a ButtonGroup so that they
   render as a single segmented control with merged borders and no gaps.
 - As a developer, I want each button in the group to show a clearly visible
@@ -64,6 +68,7 @@ outline is visible without clipping against the adjacent button.
   adjacent button.
 
 ## Functional & Non-Functional Requirements
+
 - ButtonGroup must render a container with `role="group"` and a required
   `aria-label` (accessible name for the group).
 - ButtonToolbar must render a container with `role="toolbar"` and a required
@@ -80,27 +85,29 @@ outline is visible without clipping against the adjacent button.
   and corner rounding must mirror correctly).
 
 ## Acceptance Criteria
+
 - [ ] Given a ButtonGroup with an `aria-label` wrapping multiple Buttons, when
-  rendered, then the container has `role="group"` and the accessible name
-  matches the label.
+      rendered, then the container has `role="group"` and the accessible name
+      matches the label.
 - [ ] Given a ButtonGroup with multiple Buttons, when rendered, then adjacent
-  buttons have no gap and a single (non-double) border between them.
+      buttons have no gap and a single (non-double) border between them.
 - [ ] Given a ButtonGroup, when rendered, then only the first button has
-  rounded leading corners and only the last button has rounded trailing
-  corners; inner buttons have square corners.
+      rounded leading corners and only the last button has rounded trailing
+      corners; inner buttons have square corners.
 - [ ] Given any Button inside a ButtonGroup, when it receives keyboard focus,
-  then its focus ring is fully visible inside the button's own box (negative
-  outline offset) and is not clipped by adjacent buttons — no padding exists
-  between grouped buttons.
+      then its focus ring is fully visible inside the button's own box (negative
+      outline offset) and is not clipped by adjacent buttons — no padding exists
+      between grouped buttons.
 - [ ] Given a ButtonToolbar with an `aria-label` wrapping multiple
-  ButtonGroups, when rendered, then the container has `role="toolbar"` and
-  groups are separated by spacing.
+      ButtonGroups, when rendered, then the container has `role="toolbar"` and
+      groups are separated by spacing.
 - [ ] Given a ButtonGroup or ButtonToolbar in any theme, when rendered, then
-  all colors, borders, radii, and spacing resolve from semantic tokens.
+      all colors, borders, radii, and spacing resolve from semantic tokens.
 - [ ] Given a ButtonGroup in RTL direction, when rendered, then border merging
-  and corner rounding mirror correctly.
+      and corner rounding mirror correctly.
 
 ## Success Metrics
+
 - ButtonGroup and ButtonToolbar are exported from `@toutpt/lumen-react`.
 - Visual evidence captured for all four theme kits (reference, dark,
   high-contrast, oem-warm) showing default and focus states of a grouped
@@ -108,6 +115,7 @@ outline is visible without clipping against the adjacent button.
 - No consumer needs to pass className or style to achieve the segmented look.
 
 ## Constraints
+
 - Components in `lumen-react` are non-customizable: no `className` or `style`
   props (enforced at the TypeScript level).
 - All visual values must come from semantic tokens; no hex colors, font sizes,
@@ -117,6 +125,7 @@ outline is visible without clipping against the adjacent button.
   outside of a group context.
 
 ## Dependencies & Conflicts
+
 - Depends on: [Button](../../specs/components/button.md) — ButtonGroup wraps
   existing Button components.
 - Depends on: theming contract (`specs/01-theming-contract.md`) and
@@ -125,6 +134,7 @@ outline is visible without clipping against the adjacent button.
 - No conflicts with existing components identified.
 
 ## Open Questions
+
 - Should ButtonGroup accept any interactive element as children, or only
   Button components? (Leaning toward Button-only for type safety, but open.)
 - Should the negative outline offset be a new token (e.g. `focus-offset-inside`)

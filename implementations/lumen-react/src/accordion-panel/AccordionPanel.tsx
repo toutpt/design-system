@@ -66,7 +66,9 @@ export function AccordionPanel({
         >
           <ChevronIcon direction={isOpen ? "down" : "right"} />
           <span className={styles.Title}>{title}</span>
-          {badge !== undefined ? <span className={clx(styles.Badge, "caption")}>{badge}</span> : null}
+          {badge !== undefined ? (
+            <span className={clx(styles.Badge, "caption")}>{badge}</span>
+          ) : null}
           {actions !== undefined ? (
             <span className={styles.Actions} onClick={(event) => event.stopPropagation()}>
               {actions}

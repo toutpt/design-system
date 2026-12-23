@@ -17,12 +17,8 @@ export function EyeOffIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <path
-        d="M2 12Q6 5 12 5t10 7q-4 7-10 7T2 12Z"
-      />
-      <path
-        d="M3 3l18 18"
-      />
+      <path d="M2 12Q6 5 12 5t10 7q-4 7-10 7T2 12Z" />
+      <path d="M3 3l18 18" />
     </svg>
   );
 }

@@ -17,16 +17,8 @@ export function GitDiffIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <rect
-        x="3"
-        y="2"
-        width="18"
-        height="20"
-        rx="2"
-      />
-      <path
-        d="M8 8h8m-8 8h8m-4-4v8"
-      />
+      <rect x="3" y="2" width="18" height="20" rx="2" />
+      <path d="M8 8h8m-8 8h8m-4-4v8" />
     </svg>
   );
 }

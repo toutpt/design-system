@@ -7,10 +7,8 @@
   gap: var(--lumen-space-sm);
   inline-size: 100%;
   min-block-size: var(--lumen-space-target);
-  padding-inline-start: calc(
-    var(--lumen-space-sm) + var(--tree-item-depth, 0) * var(--lumen-space-md)
-  );
-  padding-inline-end: var(--lumen-space-sm);
+  padding-inline: calc(var(--lumen-space-sm) + var(--tree-item-depth, 0) * var(--lumen-space-md))
+    var(--lumen-space-sm);
   border: 0;
   border-inline-start: var(--lumen-outline-width) solid transparent;
   background: transparent;

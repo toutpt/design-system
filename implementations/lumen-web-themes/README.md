@@ -11,20 +11,23 @@ Each theme ships as its own CSS file under `themes/`, with font faces bundled vi
 Apply a theme by setting `data-lumen-theme` on the document (or any subtree):
 
 ```html
-<html data-lumen-theme="reference">        <!-- follows the system color scheme -->
-<html data-lumen-theme="reference-light">  <!-- forced light -->
-<html data-lumen-theme="reference-dark">   <!-- forced dark -->
+<html data-lumen-theme="reference">
+  <!-- follows the system color scheme -->
+  <html data-lumen-theme="reference-light">
+    <!-- forced light -->
+    <html data-lumen-theme="reference-dark">
+      <!-- forced dark -->
 ```
 
 Only themes with a dark companion support automatic switching and the `-dark` suffix.
 
-| Export | Theme file | Fonts bundled |
-| --- | --- | --- |
-| `./themes.css` | all of the below | all |
-| `./themes/reference.css` | `themes/reference.css` | Sora, Inter, JetBrains Mono |
-| `./themes/dark.css` | `themes/dark.css` | Sora, Inter, JetBrains Mono |
-| `./themes/high-contrast.css` | `themes/high-contrast.css` | Sora, Inter, JetBrains Mono |
-| `./themes/oem-warm.css` | `themes/oem-warm.css` | Source Serif 4, Source Sans 3, Source Code Pro |
+| Export                       | Theme file                 | Fonts bundled                                  |
+| ---------------------------- | -------------------------- | ---------------------------------------------- |
+| `./themes.css`               | all of the below           | all                                            |
+| `./themes/reference.css`     | `themes/reference.css`     | Sora, Inter, JetBrains Mono                    |
+| `./themes/dark.css`          | `themes/dark.css`          | Sora, Inter, JetBrains Mono                    |
+| `./themes/high-contrast.css` | `themes/high-contrast.css` | Sora, Inter, JetBrains Mono                    |
+| `./themes/oem-warm.css`      | `themes/oem-warm.css`      | Source Serif 4, Source Sans 3, Source Code Pro |
 
 Each theme imports its own fonts and `themes/_base.css` (shared elevation tokens). This base file is private; don't import it directly.
 
@@ -34,12 +37,12 @@ Font packages (`@fontsource/*`) are regular `dependencies` of this package, so `
 
 Each OEM or mode is a complete DTCG token table in [tokens](../../tokens/).
 
-| Token file | Kit name | What it proves |
-| --- | --- | --- |
-| `reference.json` | Lumen Reference | Baseline light OEM shell |
-| `dark.json` | Lumen Dark | No hardcoded light surfaces or dark text |
+| Token file           | Kit name            | What it proves                                 |
+| -------------------- | ------------------- | ---------------------------------------------- |
+| `reference.json`     | Lumen Reference     | Baseline light OEM shell                       |
+| `dark.json`          | Lumen Dark          | No hardcoded light surfaces or dark text       |
 | `high-contrast.json` | Lumen High Contrast | Contrast, focus, shape tokens, non-color state |
-| `oem-warm.json` | Lumen OEM Warm | Brand hue, typeface, and radius are data |
+| `oem-warm.json`      | Lumen OEM Warm      | Brand hue, typeface, and radius are data       |
 
 ## Adding a theme
 

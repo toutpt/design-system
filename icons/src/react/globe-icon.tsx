@@ -17,14 +17,8 @@ export function GlobeIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <circle
-        cx="12"
-        cy="12"
-        r="9"
-      />
-      <path
-        d="M12 3C6.5 7 6.5 17 12 21c5.5-4 5.5-14 0-18ZM3 12h18"
-      />
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 3C6.5 7 6.5 17 12 21c5.5-4 5.5-14 0-18ZM3 12h18" />
     </svg>
   );
 }

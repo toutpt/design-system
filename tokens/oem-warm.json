@@ -676,6 +676,14 @@
       "$value": "800px",
       "$type": "dimension"
     },
+    "modal-xl": {
+      "$value": "1024px",
+      "$type": "dimension"
+    },
+    "modal-xxl": {
+      "$value": "1280px",
+      "$type": "dimension"
+    },
     "panel-sm": {
       "$value": "320px",
       "$type": "dimension"
@@ -781,30 +789,15 @@
       "$type": "duration"
     },
     "ease-standard": {
-      "$value": [
-        0.4,
-        0,
-        0.2,
-        1
-      ],
+      "$value": [0.4, 0, 0.2, 1],
       "$type": "cubicBezier"
     },
     "ease-enter": {
-      "$value": [
-        0,
-        0,
-        0.2,
-        1
-      ],
+      "$value": [0, 0, 0.2, 1],
       "$type": "cubicBezier"
     },
     "ease-exit": {
-      "$value": [
-        0.4,
-        0,
-        1,
-        1
-      ],
+      "$value": [0.4, 0, 1, 1],
       "$type": "cubicBezier"
     }
   }

@@ -35,11 +35,7 @@ export const WithDescription: Story = {
         description="Manage how you receive alerts"
         onClick={() => {}}
       />
-      <ListItem
-        title="Privacy"
-        description="Control your data and visibility"
-        onClick={() => {}}
-      />
+      <ListItem title="Privacy" description="Control your data and visibility" onClick={() => {}} />
     </ul>
   ),
 };

@@ -17,14 +17,8 @@ export function EyeIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <path
-        d="M2 12Q6 5 12 5t10 7q-4 7-10 7T2 12Z"
-      />
-      <circle
-        cx="12"
-        cy="12"
-        r="3"
-      />
+      <path d="M2 12Q6 5 12 5t10 7q-4 7-10 7T2 12Z" />
+      <circle cx="12" cy="12" r="3" />
     </svg>
   );
 }

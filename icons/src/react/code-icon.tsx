@@ -17,9 +17,7 @@ export function CodeIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <path
-        d="M9 6l-6 6 6 6M15 6l6 6-6 6"
-      />
+      <path d="M9 6l-6 6 6 6M15 6l6 6-6 6" />
     </svg>
   );
 }

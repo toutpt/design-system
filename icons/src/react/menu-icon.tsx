@@ -17,9 +17,7 @@ export function MenuIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <path
-        d="M3 12h18M3 6h18M3 18h18"
-      />
+      <path d="M3 12h18M3 6h18M3 18h18" />
     </svg>
   );
 }

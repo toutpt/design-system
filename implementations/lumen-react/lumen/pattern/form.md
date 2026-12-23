@@ -52,12 +52,7 @@ import { Form } from "@base-ui/react/form";
 import { Field } from "@base-ui/react/field";
 import { Input } from "@base-ui/react/input";
 import { Button } from "@base-ui/react/button";
-import {
-  ButtonStyle,
-  FieldStyle,
-  FormStyle,
-  InputStyle,
-} from "@toutpt/lumen-baseui-css";
+import { ButtonStyle, FieldStyle, FormStyle, InputStyle } from "@toutpt/lumen-baseui-css";
 import { Flex } from "@toutpt/lumen-css-modules";
 
 type ProfileForm = { name: string; email: string };
@@ -70,10 +65,7 @@ export function ProfileForm() {
   } = useForm<ProfileForm>();
 
   return (
-    <Form
-      className={FormStyle.Form}
-      onSubmit={handleSubmit((values) => console.log(values))}
-    >
+    <Form className={FormStyle.Form} onSubmit={handleSubmit((values) => console.log(values))}>
       <Field.Root className={FieldStyle.Field} invalid={!!errors.name}>
         <Field.Label className={FieldStyle.Label}>Name (required)</Field.Label>
         <Input
@@ -149,7 +141,7 @@ const { control, handleSubmit } = useForm<TermsForm>();
       )}
     </Field.Root>
   )}
-/>
+/>;
 ```
 
 Related knowledge: `lumen component form` and `lumen component field` in `@toutpt/lumen-baseui-css` for the style maps; `lumen util flex` / `lumen util grid` in `@toutpt/lumen-css-modules` for layout utilities; `specs/03-layout.md` for the spacing scale and action-footer rules; `src/text-input/spec.md` for field-level accessibility rules.

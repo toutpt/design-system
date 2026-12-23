@@ -17,21 +17,9 @@ export function GitTagIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <path
-        d="M5 8V2h6l6 6-6 6zM3 19h6.5m5 0H21"
-      />
-      <circle
-        cx="9"
-        cy="6"
-        r="1"
-        fill="currentColor"
-        stroke="none"
-      />
-      <circle
-        cx="12"
-        cy="19"
-        r="2.5"
-      />
+      <path d="M5 8V2h6l6 6-6 6zM3 19h6.5m5 0H21" />
+      <circle cx="9" cy="6" r="1" fill="currentColor" stroke="none" />
+      <circle cx="12" cy="19" r="2.5" />
     </svg>
   );
 }

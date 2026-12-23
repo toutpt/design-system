@@ -17,9 +17,7 @@ export function ClearTerminalIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <path
-        d="M3 5h14M3 10h10M3 15h5m5-2 7 7m0-7-7 7"
-      />
+      <path d="M3 5h14M3 10h10M3 15h5m5-2 7 7m0-7-7 7" />
     </svg>
   );
 }

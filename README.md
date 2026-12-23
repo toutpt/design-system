@@ -6,13 +6,13 @@ Accessibility is a release requirement, not a theme option.
 
 ## What this repository is
 
-| Layer | Role |
-| --- | --- |
-| [`specs/`](specs/) | Contracts: theming, accessibility, layout, component behavior, platform mapping. Per-component specs live next to each component in the React package. |
-| [`tokens/`](tokens/) | DTCG JSON theme tokens (e.g. `tokens/reference.json`, `tokens/dark.json`) — the source of truth for all themes. Theme CSS is generated from these files at build time. |
+| Layer                                  | Role                                                                                                                                                                                                                                    |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`specs/`](specs/)                     | Contracts: theming, accessibility, layout, component behavior, platform mapping. Per-component specs live next to each component in the React package.                                                                                  |
+| [`tokens/`](tokens/)                   | DTCG JSON theme tokens (e.g. `tokens/reference.json`, `tokens/dark.json`) — the source of truth for all themes. Theme CSS is generated from these files at build time.                                                                  |
 | [`implementations/`](implementations/) | Platform packages that consume the specs and tokens — `lumen-react`, `lumen-css-modules`, `lumen-layout`, `lumen-table`, `lumen-web-themes` — plus `android/`, `windows/`, `macos-swiftui/` stubs. Folder names match package subnames. |
-| [`icons/`](icons/) | `@toutpt/lumen-icons` — shared monoline SVG icon set, one `currentColor` file per semantic name. |
-| [`tools/lumen-cli/`](tools/lumen-cli/) | `@toutpt/lumen-cli` — AI-native `lumen` command serving each package's knowledge base. |
+| [`icons/`](icons/)                     | `@toutpt/lumen-icons` — shared monoline SVG icon set, one `currentColor` file per semantic name.                                                                                                                                        |
+| [`tools/lumen-cli/`](tools/lumen-cli/) | `@toutpt/lumen-cli` — AI-native `lumen` command serving each package's knowledge base.                                                                                                                                                  |
 
 ## How to use it
 
@@ -39,15 +39,15 @@ pnpm build
 
 ## Packages
 
-| Package | Location | Description |
-| --- | --- | --- |
-| [`@toutpt/lumen-react`](implementations/lumen-react) | `implementations/lumen-react` | React components for the design system (`Banner`, `AccordionPanel`, `TreeItem`, `ChevronIcon`, `Checkbox`, `TextInput`, `Select`, `Pagination`) plus styled native elements under the `./defaults` subpath export. |
-| [`@toutpt/lumen-css-modules`](implementations/lumen-css-modules) | `implementations/lumen-css-modules` | Core utility CSS modules for the design system, exposed as a JavaScript package. |
-| [`@toutpt/lumen-layout`](implementations/lumen-layout) | `implementations/lumen-layout` | Full-page app layout components for the design system. |
-| [`@toutpt/lumen-table`](implementations/lumen-table) | `implementations/lumen-table` | TanStack Table based data-table components for the design system. |
-| [`@toutpt/lumen-web-themes`](implementations/lumen-web-themes) | `implementations/lumen-web-themes` | Web themes with bundled font faces. Theme CSS is generated from [`tokens/*.json`](tokens/) at build time; generated CSS is no longer committed. |
-| [`@toutpt/lumen-icons`](icons/) | `icons/` | Shared monoline SVG icon set, one `currentColor` file per semantic name. |
-| [`@toutpt/lumen-cli`](tools/lumen-cli) | `tools/lumen-cli` | AI-native `lumen` command serving each package's knowledge base. |
+| Package                                                          | Location                            | Description                                                                                                                                                                                                        |
+| ---------------------------------------------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [`@toutpt/lumen-react`](implementations/lumen-react)             | `implementations/lumen-react`       | React components for the design system (`Banner`, `AccordionPanel`, `TreeItem`, `ChevronIcon`, `Checkbox`, `TextInput`, `Select`, `Pagination`) plus styled native elements under the `./defaults` subpath export. |
+| [`@toutpt/lumen-css-modules`](implementations/lumen-css-modules) | `implementations/lumen-css-modules` | Core utility CSS modules for the design system, exposed as a JavaScript package.                                                                                                                                   |
+| [`@toutpt/lumen-layout`](implementations/lumen-layout)           | `implementations/lumen-layout`      | Full-page app layout components for the design system.                                                                                                                                                             |
+| [`@toutpt/lumen-table`](implementations/lumen-table)             | `implementations/lumen-table`       | TanStack Table based data-table components for the design system.                                                                                                                                                  |
+| [`@toutpt/lumen-web-themes`](implementations/lumen-web-themes)   | `implementations/lumen-web-themes`  | Web themes with bundled font faces. Theme CSS is generated from [`tokens/*.json`](tokens/) at build time; generated CSS is no longer committed.                                                                    |
+| [`@toutpt/lumen-icons`](icons/)                                  | `icons/`                            | Shared monoline SVG icon set, one `currentColor` file per semantic name.                                                                                                                                           |
+| [`@toutpt/lumen-cli`](tools/lumen-cli)                           | `tools/lumen-cli`                   | AI-native `lumen` command serving each package's knowledge base.                                                                                                                                                   |
 
 ## Package releases
 

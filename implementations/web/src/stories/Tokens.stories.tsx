@@ -94,15 +94,7 @@ const labelStyle: CSSProperties = {
   letterSpacing: "var(--lumen-letter-spacing-label-md)",
 };
 
-function Section({
-  title,
-  note,
-  children,
-}: {
-  title: string;
-  note?: string;
-  children: ReactNode;
-}) {
+function Section({ title, note, children }: { title: string; note?: string; children: ReactNode }) {
   return (
     <section style={sectionStyle}>
       <h2 style={sectionTitleStyle}>{title}</h2>
@@ -180,7 +172,10 @@ const colorGroups: { title: string; tokens: string[] }[] = [
       "inverse-on-surface",
     ],
   },
-  { title: "Outlines & dividers", tokens: ["outline", "outline-strong", "outline-control", "divider"] },
+  {
+    title: "Outlines & dividers",
+    tokens: ["outline", "outline-strong", "outline-control", "divider"],
+  },
   {
     title: "Feedback",
     tokens: [
@@ -343,8 +338,9 @@ const typeRoles = [
 ];
 
 function TypeRow({ role }: { role: string }) {
-  const sample =
-    role.startsWith("code") ? '<Button variant="primary">Save</Button>' : "The quick brown fox jumps over the lazy dog";
+  const sample = role.startsWith("code")
+    ? '<Button variant="primary">Save</Button>'
+    : "The quick brown fox jumps over the lazy dog";
   return (
     <div
       style={{
@@ -409,7 +405,19 @@ export const Typography: Story = {
 
 /* --------------------------------- spacing --------------------------------- */
 
-const spaceTokens = ["none", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "gutter", "margin", "focus-offset"];
+const spaceTokens = [
+  "none",
+  "xs",
+  "sm",
+  "md",
+  "lg",
+  "xl",
+  "2xl",
+  "3xl",
+  "gutter",
+  "margin",
+  "focus-offset",
+];
 
 function SpaceRow({ token }: { token: string }) {
   return (
@@ -477,7 +485,7 @@ export const Spacing: Story = {
         story: [
           "Spacing tokens are `var(--lumen-space-<name>)` on a base-unit rhythm (`xs`…`3xl`), plus semantic keys: `gutter` (grid gutters), `margin` (page margins), `focus-offset` (gap between an element and its focus ring), `target` (minimum touch target, 44px on coarse pointers), `grid-columns` (unitless `12`) and `content-max` (`1200px` max content width).",
           "",
-          "**Density:** Set `data-lumen-density=\"comfortable\"` on the theme element to use touch spacing. `compact` or no attribute follows the pointer: compact on fine pointers, touch on coarse pointers. Coarse targets always stay 44px.",
+          '**Density:** Set `data-lumen-density="comfortable"` on the theme element to use touch spacing. `compact` or no attribute follows the pointer: compact on fine pointers, touch on coarse pointers. Coarse targets always stay 44px.',
         ].join("\n"),
       },
     },
@@ -492,8 +500,17 @@ export const Spacing: Story = {
           <SpaceRow key={token} token={token} />
         ))}
       </Section>
-      <Section title="Content spacing" note="These widths stay fixed across pointer types and densities.">
-        {["content-field", "content-card", "content-workspace", "content-section", "content-turn"].map((token) => (
+      <Section
+        title="Content spacing"
+        note="These widths stay fixed across pointer types and densities."
+      >
+        {[
+          "content-field",
+          "content-card",
+          "content-workspace",
+          "content-section",
+          "content-turn",
+        ].map((token) => (
           <SpaceRow key={token} token={token} />
         ))}
       </Section>
@@ -556,7 +573,11 @@ function MotionDemo() {
         title="Durations & easing"
         note="Fast, normal and slow take 100, 160 and 240ms. Reduced motion sets all durations to 0ms without changing the cubic Bézier curves."
       >
-        <button type="button" onClick={() => setExpanded(!expanded)} style={{ minHeight: "var(--lumen-space-target)" }}>
+        <button
+          type="button"
+          onClick={() => setExpanded(!expanded)}
+          style={{ minHeight: "var(--lumen-space-target)" }}
+        >
           {expanded ? "Shrink bars" : "Expand bars"}
         </button>
         {[
@@ -722,7 +743,15 @@ export const Radius: Story = {
 
 /* --------------------------------- borders --------------------------------- */
 
-const borderTokens = ["outline", "outline-strong", "control", "divider", "error", "focus-ring", "none"];
+const borderTokens = [
+  "outline",
+  "outline-strong",
+  "control",
+  "divider",
+  "error",
+  "focus-ring",
+  "none",
+];
 
 export const Borders: Story = {
   parameters: {
@@ -738,7 +767,10 @@ export const Borders: Story = {
   },
   render: () => (
     <div style={pageStyle}>
-      <Section title="Border tokens" note="Each box uses one `var(--lumen-border-*)` token for its full border.">
+      <Section
+        title="Border tokens"
+        note="Each box uses one `var(--lumen-border-*)` token for its full border."
+      >
         <div style={{ display: "flex", flexDirection: "column", gap: "var(--lumen-space-lg)" }}>
           {borderTokens.map((token) => (
             <div
@@ -803,7 +835,13 @@ export const Borders: Story = {
                 background: "var(--lumen-color-outline-strong)",
               }}
             />
-            <div style={{ display: "flex", gap: "var(--lumen-space-sm)", marginTop: "var(--lumen-space-xs)" }}>
+            <div
+              style={{
+                display: "flex",
+                gap: "var(--lumen-space-sm)",
+                marginTop: "var(--lumen-space-xs)",
+              }}
+            >
               <span style={labelStyle}>outline-width</span>
               <TokenValue token="--lumen-outline-width" />
             </div>
@@ -815,7 +853,13 @@ export const Borders: Story = {
                 background: "var(--lumen-color-focus-ring)",
               }}
             />
-            <div style={{ display: "flex", gap: "var(--lumen-space-sm)", marginTop: "var(--lumen-space-xs)" }}>
+            <div
+              style={{
+                display: "flex",
+                gap: "var(--lumen-space-sm)",
+                marginTop: "var(--lumen-space-xs)",
+              }}
+            >
               <span style={labelStyle}>focus-ring-width</span>
               <TokenValue token="--lumen-focus-ring-width" />
             </div>
@@ -1067,8 +1111,8 @@ export const Combination: Story = {
             color: "var(--lumen-color-on-surface)",
           }}
         >
-          This card combines color, typography, spacing, radius, border, shadow and elevation tokens. Nothing
-          here is a hardcoded value.
+          This card combines color, typography, spacing, radius, border, shadow and elevation
+          tokens. Nothing here is a hardcoded value.
         </p>
 
         <div style={{ display: "flex", gap: "var(--lumen-space-md)" }}>

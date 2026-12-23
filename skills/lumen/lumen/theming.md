@@ -51,7 +51,7 @@ Use `--lumen-motion-<key>` on web. Reduced motion sets durations to `0ms`.
 Required container keys (dimension tokens, identical in every theme — on web
 they generate `--lumen-container-<key>` CSS variables): `page-sm` (840px),
 `page-lg` (1200px), `modal-sm` (400px), `modal-md` (560px), `modal-lg`
-(800px), `panel-sm` (320px), `panel-md` (480px), `panel-lg` (640px),
+(800px), `modal-xl` (1024px), `modal-xxl` (1280px), `panel-sm` (320px), `panel-md` (480px), `panel-lg` (640px),
 `card-sm` (320px), `card-md` (480px), `card-lg` (720px). Use them as the
 max-width/width of page, dialog, panel and card containers; never hardcode
 container pixel widths.

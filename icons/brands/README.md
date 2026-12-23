@@ -14,16 +14,16 @@ Add one object per identity to the appropriate JSON array. Start with `pending`.
 Use strings for all fields except `aliases` and `permissions`. Keep every key:
 write `"unknown"` for an unresolved fact, not an empty string or an inferred grant.
 
-| Fields | What the reviewer records |
-| --- | --- |
-| `name`, `relationship` | Official display name and whether this identifies the provider, product, model, project or protocol. Identify the owner separately from the product. |
-| `aliases` | Array of verified alternative names for that identity, or `[]`. Do not repeat names, including case variants, or add related products for search traffic. |
-| `slug`, `exportName` | Lowercase, hyphen-separated SVG basename without `.svg` and exact React identifier ending in `Icon`. Preserve acronym casing. |
-| `source`, `reviewed` | Official asset URL and retrieval/review date (`YYYY-MM-DD`). For a deferred identity, cite the official identity page if no asset is available. Record the version in `rationale` when relevant. |
-| `guidelines`, `license` | Public URLs for trademark/brand rules and the license covering the **artwork** respectively. Cite the relevant clauses and any additional public evidence in `rationale`. Do not publish private correspondence. |
-| `status`, `rationale` | Decision below and why it follows from the evidence. Specify the approved variant and any limits, or what prevents approval. |
-| `permissions` | Object with `redistribution` (public npm package, including SVG and React), `gallery` (public display), `copy` (copy SVG action), `modification`, `monochrome` and `officialColors`. Each is `"yes"`, `"no"` or `"unknown"`. |
-| `notices`, `minimumSize`, `spacing`, `background` | Required attribution, copyright and license notices; minimum dimensions and units; clear space; permitted backgrounds. If review establishes no requirement, state that explicitly. Silence is not permission. |
+| Fields                                            | What the reviewer records                                                                                                                                                                                                    |
+| ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`, `relationship`                            | Official display name and whether this identifies the provider, product, model, project or protocol. Identify the owner separately from the product.                                                                         |
+| `aliases`                                         | Array of verified alternative names for that identity, or `[]`. Do not repeat names, including case variants, or add related products for search traffic.                                                                    |
+| `slug`, `exportName`                              | Lowercase, hyphen-separated SVG basename without `.svg` and exact React identifier ending in `Icon`. Preserve acronym casing.                                                                                                |
+| `source`, `reviewed`                              | Official asset URL and retrieval/review date (`YYYY-MM-DD`). For a deferred identity, cite the official identity page if no asset is available. Record the version in `rationale` when relevant.                             |
+| `guidelines`, `license`                           | Public URLs for trademark/brand rules and the license covering the **artwork** respectively. Cite the relevant clauses and any additional public evidence in `rationale`. Do not publish private correspondence.             |
+| `status`, `rationale`                             | Decision below and why it follows from the evidence. Specify the approved variant and any limits, or what prevents approval.                                                                                                 |
+| `permissions`                                     | Object with `redistribution` (public npm package, including SVG and React), `gallery` (public display), `copy` (copy SVG action), `modification`, `monochrome` and `officialColors`. Each is `"yes"`, `"no"` or `"unknown"`. |
+| `notices`, `minimumSize`, `spacing`, `background` | Required attribution, copyright and license notices; minimum dimensions and units; clear space; permitted backgrounds. If review establishes no requirement, state that explicitly. Silence is not permission.               |
 
 Check **both** the artwork license and the trademark conditions for each use.
 A downloadable press kit, a code repository's license or an existing third-party

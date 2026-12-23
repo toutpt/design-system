@@ -34,12 +34,7 @@ export function Popover({
         {trigger}
       </BasePopover.Trigger>
       <BasePopover.Portal>
-        <BasePopover.Positioner
-          side={side}
-          align={align}
-          sideOffset={8}
-          collisionPadding={8}
-        >
+        <BasePopover.Positioner side={side} align={align} sideOffset={8} collisionPadding={8}>
           <BasePopover.Popup className={styles.Popover}>{children}</BasePopover.Popup>
         </BasePopover.Positioner>
       </BasePopover.Portal>

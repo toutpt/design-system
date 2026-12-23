@@ -2,8 +2,8 @@
 
 Platform libraries that **consume** the spec.
 
-| Directory | Package | Target |
-| --- | --- | --- |
+| Directory                    | Package               | Target                                      |
+| ---------------------------- | --------------------- | ------------------------------------------- |
 | [lumen-react/](lumen-react/) | `@toutpt/lumen-react` | React components and styled native elements |
 
 Rules:

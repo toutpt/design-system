@@ -1,12 +1,7 @@
-import type {
-  ComponentPropsWithoutRef,
-  MouseEvent,
-  ReactNode,
-} from "react";
+import type { ComponentPropsWithoutRef, MouseEvent, ReactNode } from "react";
 import styles from "./link.module.css";
 
-export interface LinkProps
-  extends Omit<ComponentPropsWithoutRef<"a">, "className" | "style"> {
+export interface LinkProps extends Omit<ComponentPropsWithoutRef<"a">, "className" | "style"> {
   /**
    * Link text. Keep it concise and descriptive of the destination; avoid
    * empty or icon-only links without an accessible name.
@@ -35,13 +30,7 @@ export interface LinkProps
  * with an underline in every state so the link is never distinguished by
  * color alone; focus shows a 2px `focus-ring` outline.
  */
-export function Link({
-  children,
-  disabled = false,
-  href,
-  onClick,
-  ...rest
-}: LinkProps) {
+export function Link({ children, disabled = false, href, onClick, ...rest }: LinkProps) {
   return (
     <a
       {...rest}

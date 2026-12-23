@@ -17,12 +17,8 @@ export function NotificationIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <path
-        d="M4 16c2-2 2-4 2-6V9a6 6 0 0 1 12 0v1c0 2 0 4 2 6z"
-      />
-      <path
-        d="M10 20q2 2 4 0"
-      />
+      <path d="M4 16c2-2 2-4 2-6V9a6 6 0 0 1 12 0v1c0 2 0 4 2 6z" />
+      <path d="M10 20q2 2 4 0" />
     </svg>
   );
 }

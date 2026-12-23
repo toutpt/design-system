@@ -17,12 +17,8 @@ export function GitCloneIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <path
-        d="M9 4H5a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h15v4H5a2 2 0 0 1-2-2"
-      />
-      <path
-        d="M15 3v10m-4-4 4 4 4-4"
-      />
+      <path d="M9 4H5a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h15v4H5a2 2 0 0 1-2-2" />
+      <path d="M15 3v10m-4-4 4 4 4-4" />
     </svg>
   );
 }

@@ -17,12 +17,8 @@ export function GitInitIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <path
-        d="M9 4H5a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h15v4H5a2 2 0 0 1-2-2"
-      />
-      <path
-        d="M16 3v10m-5-5h10"
-      />
+      <path d="M9 4H5a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h15v4H5a2 2 0 0 1-2-2" />
+      <path d="M16 3v10m-5-5h10" />
     </svg>
   );
 }

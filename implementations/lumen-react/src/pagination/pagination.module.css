@@ -34,14 +34,6 @@
   block-size: 20px;
 }
 
-.Control:hover:not(:disabled):not([aria-current="page"]) {
-  background-color: var(--lumen-color-surface);
-}
-
-.Control:active:not(:disabled):not([aria-current="page"]) {
-  background-color: var(--lumen-color-surface);
-}
-
 .Control:focus-visible {
   outline: var(--lumen-border-focus-ring);
   outline-offset: var(--lumen-space-focus-offset);
@@ -57,6 +49,10 @@
   background-color: var(--lumen-color-disabled-surface);
   color: var(--lumen-color-disabled-on-surface);
   cursor: default;
+}
+
+.Control:not([aria-current="page"]):is(:hover, :active):not(:disabled) {
+  background-color: var(--lumen-color-surface);
 }
 
 .Ellipsis {

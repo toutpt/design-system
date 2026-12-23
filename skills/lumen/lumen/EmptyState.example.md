@@ -3,5 +3,7 @@ Example usage of `EmptyState` (`@toutpt/lumen-react`). Self-contained file; main
 import { EmptyState } from "@toutpt/lumen-react";
 
 ```tsx
-<EmptyState title="No messages yet">When you receive a new message, it will appear here.</EmptyState>
+<EmptyState title="No messages yet">
+  When you receive a new message, it will appear here.
+</EmptyState>
 ```

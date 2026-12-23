@@ -17,21 +17,9 @@ export function InfoIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <circle
-        cx="12"
-        cy="12"
-        r="8"
-      />
-      <path
-        d="M12 10v6"
-      />
-      <circle
-        cx="12"
-        cy="7.5"
-        r="1"
-        fill="currentColor"
-        stroke="none"
-      />
+      <circle cx="12" cy="12" r="8" />
+      <path d="M12 10v6" />
+      <circle cx="12" cy="7.5" r="1" fill="currentColor" stroke="none" />
     </svg>
   );
 }

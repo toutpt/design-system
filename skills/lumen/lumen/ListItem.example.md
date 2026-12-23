@@ -4,7 +4,7 @@ import { ListItem } from "@toutpt/lumen-react";
 
 ```tsx
 <ul style={{ listStyle: "none", padding: 0, margin: 0, width: "320px" }}>
-      <ListItem title="Home" onClick={() => {}} />
-      <ListItem title="Settings" onClick={() => {}} />
-    </ul>
+  <ListItem title="Home" onClick={() => {}} />
+  <ListItem title="Settings" onClick={() => {}} />
+</ul>
 ```

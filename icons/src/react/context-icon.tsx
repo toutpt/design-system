@@ -17,20 +17,8 @@ export function ContextIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <rect
-        x="3"
-        y="4"
-        width="18"
-        height="16"
-        rx="3"
-      />
-      <rect
-        x="7.5"
-        y="8.5"
-        width="9"
-        height="7"
-        rx="1.5"
-      />
+      <rect x="3" y="4" width="18" height="16" rx="3" />
+      <rect x="7.5" y="8.5" width="9" height="7" rx="1.5" />
     </svg>
   );
 }

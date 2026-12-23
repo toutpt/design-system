@@ -8,13 +8,7 @@ const meta: Meta<typeof Button> = {
   argTypes: {
     variant: {
       control: "select",
-      options: [
-        "primary",
-        "secondary",
-        "quiet",
-        "primary-destructive",
-        "secondary-destructive",
-      ],
+      options: ["primary", "secondary", "quiet", "primary-destructive", "secondary-destructive"],
       description: "Visual variant (default: secondary)",
     },
     loading: { control: "boolean", description: "Loading state with spinner" },
@@ -63,8 +57,12 @@ export const AllVariants: Story = {
       <Button variant="quiet">Quiet</Button>
       <Button variant="primary-destructive">Delete account</Button>
       <Button variant="secondary-destructive">Delete</Button>
-      <Button variant="primary" loading>Loading</Button>
-      <Button variant="primary" disabled>Disabled</Button>
+      <Button variant="primary" loading>
+        Loading
+      </Button>
+      <Button variant="primary" disabled>
+        Disabled
+      </Button>
     </div>
   ),
 };

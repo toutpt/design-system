@@ -17,18 +17,10 @@ export function LoadingIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <path
-        d="M6 4h12"
-      />
-      <path
-        d="M6 20h12"
-      />
-      <path
-        d="M6 4c0 4.5 4 6.5 6 8s6 3.5 6 8"
-      />
-      <path
-        d="M18 4c0 4.5-4 6.5-6 8s-6 3.5-6 8"
-      />
+      <path d="M6 4h12" />
+      <path d="M6 20h12" />
+      <path d="M6 4c0 4.5 4 6.5 6 8s6 3.5 6 8" />
+      <path d="M18 4c0 4.5-4 6.5-6 8s-6 3.5-6 8" />
     </svg>
   );
 }

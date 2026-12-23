@@ -17,14 +17,8 @@ export function SpamIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <circle
-        cx="12"
-        cy="12"
-        r="10"
-      />
-      <path
-        d="M4.9 4.9l14.2 14.2"
-      />
+      <circle cx="12" cy="12" r="10" />
+      <path d="M4.9 4.9l14.2 14.2" />
     </svg>
   );
 }

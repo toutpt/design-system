@@ -7,8 +7,14 @@ const meta: Meta<typeof Switch> = {
   component: Switch,
   tags: ["autodocs"],
   argTypes: {
-    label: { control: "text", description: "Visible label (optional; use aria-label for an aria-label-only control)" },
-    "aria-label": { control: "text", description: "Accessible name when no visible label is rendered" },
+    label: {
+      control: "text",
+      description: "Visible label (optional; use aria-label for an aria-label-only control)",
+    },
+    "aria-label": {
+      control: "text",
+      description: "Accessible name when no visible label is rendered",
+    },
     checked: { control: "boolean", description: "Controlled checked state" },
     defaultChecked: { control: "boolean", description: "Uncontrolled initial state" },
     disabled: { control: "boolean", description: "Disabled state" },

@@ -16,14 +16,6 @@
   cursor: pointer;
 }
 
-.Chip:hover:not(:disabled):not([aria-pressed="true"]) {
-  background-color: var(--lumen-color-surface);
-}
-
-.Chip:active:not(:disabled):not([aria-pressed="true"]) {
-  background-color: var(--lumen-color-surface);
-}
-
 .Chip:focus-visible {
   outline: var(--lumen-outline-width) solid var(--lumen-color-focus-ring);
   outline-offset: var(--lumen-space-focus-offset);
@@ -37,19 +29,23 @@
   color: var(--lumen-color-on-primary);
 }
 
+.Chip:disabled {
+  border-color: var(--lumen-color-disabled-on-surface);
+  background-color: var(--lumen-color-disabled-surface);
+  color: var(--lumen-color-disabled-on-surface);
+  cursor: default;
+}
+
+.Chip:not([aria-pressed="true"]):is(:hover, :active):not(:disabled) {
+  background-color: var(--lumen-color-surface);
+}
+
 .Chip[aria-pressed="true"]:hover:not(:disabled) {
   background-color: var(--lumen-color-primary-hover);
 }
 
 .Chip[aria-pressed="true"]:active:not(:disabled) {
   background-color: var(--lumen-color-primary-pressed);
-}
-
-.Chip:disabled {
-  border-color: var(--lumen-color-disabled-on-surface);
-  background-color: var(--lumen-color-disabled-surface);
-  color: var(--lumen-color-disabled-on-surface);
-  cursor: default;
 }
 
 .Check {

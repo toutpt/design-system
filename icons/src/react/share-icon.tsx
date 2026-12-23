@@ -17,24 +17,10 @@ export function ShareIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <circle
-        cx="6"
-        cy="12"
-        r="3"
-      />
-      <circle
-        cx="18"
-        cy="6"
-        r="3"
-      />
-      <circle
-        cx="18"
-        cy="18"
-        r="3"
-      />
-      <path
-        d="M8.7 10.65l6.6-3.3M8.7 13.35l6.6 3.3"
-      />
+      <circle cx="6" cy="12" r="3" />
+      <circle cx="18" cy="6" r="3" />
+      <circle cx="18" cy="18" r="3" />
+      <path d="M8.7 10.65l6.6-3.3M8.7 13.35l6.6 3.3" />
     </svg>
   );
 }

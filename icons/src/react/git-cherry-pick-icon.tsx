@@ -17,19 +17,9 @@ export function GitCherryPickIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <circle
-        cx="6"
-        cy="17"
-        r="4"
-      />
-      <circle
-        cx="18"
-        cy="17"
-        r="4"
-      />
-      <path
-        d="M6 13c0-6 8-4 8-11 0 5 4 6 4 11M14 3H8L5 6"
-      />
+      <circle cx="6" cy="17" r="4" />
+      <circle cx="18" cy="17" r="4" />
+      <path d="M6 13c0-6 8-4 8-11 0 5 4 6 4 11M14 3H8L5 6" />
     </svg>
   );
 }

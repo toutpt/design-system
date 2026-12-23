@@ -17,14 +17,8 @@ export function SearchIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <circle
-        cx="10.5"
-        cy="10.5"
-        r="5.5"
-      />
-      <path
-        d="M15 15l5 5"
-      />
+      <circle cx="10.5" cy="10.5" r="5.5" />
+      <path d="M15 15l5 5" />
     </svg>
   );
 }

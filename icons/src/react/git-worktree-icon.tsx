@@ -17,28 +17,10 @@ export function GitWorktreeIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <circle
-        cx="12"
-        cy="5"
-        r="2.5"
-      />
-      <path
-        d="M12 7.5V11M5.5 15v-4h13v4"
-      />
-      <rect
-        x="2"
-        y="15"
-        width="7"
-        height="6"
-        rx="1"
-      />
-      <rect
-        x="15"
-        y="15"
-        width="7"
-        height="6"
-        rx="1"
-      />
+      <circle cx="12" cy="5" r="2.5" />
+      <path d="M12 7.5V11M5.5 15v-4h13v4" />
+      <rect x="2" y="15" width="7" height="6" rx="1" />
+      <rect x="15" y="15" width="7" height="6" rx="1" />
     </svg>
   );
 }

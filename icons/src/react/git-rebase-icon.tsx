@@ -17,24 +17,10 @@ export function GitRebaseIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <circle
-        cx="6"
-        cy="5"
-        r="2.5"
-      />
-      <circle
-        cx="6"
-        cy="19"
-        r="2.5"
-      />
-      <circle
-        cx="18"
-        cy="19"
-        r="2.5"
-      />
-      <path
-        d="M6 7.5v9M6 12h8a4 4 0 0 1 4 4v.5M18 8V2m-3 3 3-3 3 3"
-      />
+      <circle cx="6" cy="5" r="2.5" />
+      <circle cx="6" cy="19" r="2.5" />
+      <circle cx="18" cy="19" r="2.5" />
+      <path d="M6 7.5v9M6 12h8a4 4 0 0 1 4 4v.5M18 8V2m-3 3 3-3 3 3" />
     </svg>
   );
 }

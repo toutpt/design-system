@@ -72,7 +72,20 @@ export const Spacing: Story = {
             m-xl p-lg outer, mt-md p-md inner
           </div>
           <p className={clx("body-sm", "mt-md", "mb-0")}>
-            mx-auto centers: <span className={clx("mx-auto", "w-fit", "bg-secondary", "text-on-secondary", "px-md", "py-xs", "rounded-full")}>auto</span>
+            mx-auto centers:{" "}
+            <span
+              className={clx(
+                "mx-auto",
+                "w-fit",
+                "bg-secondary",
+                "text-on-secondary",
+                "px-md",
+                "py-xs",
+                "rounded-full",
+              )}
+            >
+              auto
+            </span>
           </p>
         </div>
       </Section>
@@ -92,10 +105,23 @@ export const SizingAndPosition: Story = {
     <div className={clx("container", "p-xl")}>
       <Section title="sizing">
         <div className={clx("flex", "flex-col", "gap-md")}>
-          <div className={clx("w-full", "bg-surface-container", "p-sm", "rounded-sm", "border")}>w-full</div>
-          <div className={clx("w-fit", "bg-surface-container", "p-sm", "rounded-sm", "border")}>w-fit</div>
+          <div className={clx("w-full", "bg-surface-container", "p-sm", "rounded-sm", "border")}>
+            w-full
+          </div>
+          <div className={clx("w-fit", "bg-surface-container", "p-sm", "rounded-sm", "border")}>
+            w-fit
+          </div>
           <div className={clx("flex", "gap-sm")}>
-            <button className={clx("min-h-target", "min-w-target", "bg-primary", "text-on-primary", "rounded-md", "px-lg")}>
+            <button
+              className={clx(
+                "min-h-target",
+                "min-w-target",
+                "bg-primary",
+                "text-on-primary",
+                "rounded-md",
+                "px-lg",
+              )}
+            >
               min-target (a11y)
             </button>
           </div>
@@ -103,7 +129,17 @@ export const SizingAndPosition: Story = {
       </Section>
       <Section title="position">
         <div className={clx("relative", "h-3xl", "bg-surface-container", "rounded-md", "border")}>
-          <div className={clx("absolute", "top-0", "right-0", "bg-error", "text-on-error", "p-xs", "rounded-sm")}>
+          <div
+            className={clx(
+              "absolute",
+              "top-0",
+              "right-0",
+              "bg-error",
+              "text-on-error",
+              "p-xs",
+              "rounded-sm",
+            )}
+          >
             absolute top-0 right-0
           </div>
           <span className={clx("body-sm", "p-md", "block")}>relative parent, h-3xl</span>
@@ -118,7 +154,9 @@ export const SizingAndPosition: Story = {
               style={{ inlineSize: "8rem", blockSize: "8rem" }}
             >
               <div className={clx("absolute", inset, "bg-primary", "rounded-sm")} />
-              <code className={clx("caption", "absolute", "bottom-0", "left-0", "p-xs")}>{inset}</code>
+              <code className={clx("caption", "absolute", "bottom-0", "left-0", "p-xs")}>
+                {inset}
+              </code>
             </div>
           ))}
         </div>
@@ -173,18 +211,46 @@ export const TypographyAndColor: Story = {
           text-on-surface-variant — <span className={clx("text-error")}>text-error</span> ·{" "}
           <span className={clx("text-success")}>text-success</span> ·{" "}
           <span className={clx("text-warning")}>text-warning</span> ·{" "}
-          <span className={clx("underline")}>underline</span> · <span className={clx("line-through")}>line-through</span>
+          <span className={clx("underline")}>underline</span> ·{" "}
+          <span className={clx("line-through")}>line-through</span>
         </p>
         <p className={clx("body-sm", "truncate", "w-full")}>
-          truncate: this very long line is clipped with an ellipsis because it cannot wrap and overflows its container …
+          truncate: this very long line is clipped with an ellipsis because it cannot wrap and
+          overflows its container …
         </p>
       </Section>
       <Section title="backgrounds, border & radius">
         <div className={clx("flex", "flex-wrap", "gap-md")}>
-          <span className={clx("bg-primary", "text-on-primary", "p-md", "rounded-full")}>bg-primary rounded-full</span>
-          <span className={clx("bg-secondary", "text-on-secondary", "p-md", "rounded-lg", "border-strong")}>bg-secondary rounded-lg border-strong</span>
-          <span className={clx("bg-surface-container", "text-on-surface", "p-md", "rounded-xl", "border")}>bg-surface-container rounded-xl border</span>
-          <span className={clx("bg-error-container", "text-on-error-container", "p-md", "rounded-sm")}>bg-error-container</span>
+          <span className={clx("bg-primary", "text-on-primary", "p-md", "rounded-full")}>
+            bg-primary rounded-full
+          </span>
+          <span
+            className={clx(
+              "bg-secondary",
+              "text-on-secondary",
+              "p-md",
+              "rounded-lg",
+              "border-strong",
+            )}
+          >
+            bg-secondary rounded-lg border-strong
+          </span>
+          <span
+            className={clx(
+              "bg-surface-container",
+              "text-on-surface",
+              "p-md",
+              "rounded-xl",
+              "border",
+            )}
+          >
+            bg-surface-container rounded-xl border
+          </span>
+          <span
+            className={clx("bg-error-container", "text-on-error-container", "p-md", "rounded-sm")}
+          >
+            bg-error-container
+          </span>
         </div>
       </Section>
     </div>
@@ -195,7 +261,17 @@ export const OverflowAndLayer: Story = {
   render: () => (
     <div className={clx("container", "p-xl")}>
       <Section title="overflow">
-        <div className={clx("overflow-auto", "h-3xl", "w-full", "bg-surface-container", "p-md", "rounded-md", "border")}>
+        <div
+          className={clx(
+            "overflow-auto",
+            "h-3xl",
+            "w-full",
+            "bg-surface-container",
+            "p-md",
+            "rounded-md",
+            "border",
+          )}
+        >
           <div className={clx("w-3xl", "h-3xl", "bg-secondary", "rounded-sm")}>
             overflow-auto — this box is larger than its scrollable parent
           </div>
@@ -203,10 +279,32 @@ export const OverflowAndLayer: Story = {
       </Section>
       <Section title="layer (z-index from —lumen-elevation-*)">
         <div className={clx("relative", "h-3xl")}>
-          <div className={clx("absolute", "inset-0", "bg-surface-container", "rounded-md", "border", "z-base", "p-md")}>
+          <div
+            className={clx(
+              "absolute",
+              "inset-0",
+              "bg-surface-container",
+              "rounded-md",
+              "border",
+              "z-base",
+              "p-md",
+            )}
+          >
             z-base
           </div>
-          <div className={clx("absolute", "inset-0", "bg-primary", "text-on-primary", "rounded-md", "z-modal", "p-md", "w-fit", "h-fit")}>
+          <div
+            className={clx(
+              "absolute",
+              "inset-0",
+              "bg-primary",
+              "text-on-primary",
+              "rounded-md",
+              "z-modal",
+              "p-md",
+              "w-fit",
+              "h-fit",
+            )}
+          >
             z-modal
           </div>
         </div>

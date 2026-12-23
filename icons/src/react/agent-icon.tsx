@@ -17,16 +17,8 @@ export function AgentIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <rect
-        x="3"
-        y="7"
-        width="18"
-        height="13"
-        rx="5"
-      />
-      <path
-        d="M12 7V3M9 12v3M15 12v3"
-      />
+      <rect x="3" y="7" width="18" height="13" rx="5" />
+      <path d="M12 7V3M9 12v3M15 12v3" />
     </svg>
   );
 }

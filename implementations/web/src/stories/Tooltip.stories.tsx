@@ -9,7 +9,16 @@ const meta: Meta<typeof Tooltip> = {
     content: { control: "text", description: "Tooltip content" },
     placement: {
       control: "select",
-      options: ["top", "bottom", "left", "right", "top-start", "top-end", "bottom-start", "bottom-end"],
+      options: [
+        "top",
+        "bottom",
+        "left",
+        "right",
+        "top-start",
+        "top-end",
+        "bottom-start",
+        "bottom-end",
+      ],
       description: "Preferred placement (default: top)",
     },
   },
@@ -43,7 +52,8 @@ export const Bottom: Story = {
 
 export const LongContent: Story = {
   args: {
-    content: "This longer tooltip wraps onto multiple lines when it exceeds the max width of the popup.",
+    content:
+      "This longer tooltip wraps onto multiple lines when it exceeds the max width of the popup.",
     placement: "right",
   },
   render: (args) => (

@@ -17,12 +17,8 @@ export function RedoIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <path
-        d="M16 5l5 5-5 5"
-      />
-      <path
-        d="M21 10H10a6 6 0 0 0-6 6"
-      />
+      <path d="M16 5l5 5-5 5" />
+      <path d="M21 10H10a6 6 0 0 0-6 6" />
     </svg>
   );
 }

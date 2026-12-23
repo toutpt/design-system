@@ -4,6 +4,7 @@ type Css = {
   Content: string;
   Actions: string;
   Close: string;
+  Controls: string;
 };
 
 declare const classes: Css;

@@ -26,8 +26,13 @@ Excluded (typed `never`): `className`, `style`.
 
 # size
 
-- Type: `"sm" | "md" | "lg"` (optional)
-- Width preset applied from the `container.modal-*` tokens: `"sm"` (`container.modal-sm`, confirmations and small forms), `"md"` (`container.modal-md`, default), `"lg"` (`container.modal-lg`, wide content). The dialog is never wider than its token and shrinks to the viewport minus the page margin on narrow screens. Defaults to `"md"`.
+- Type: `"sm" | "md" | "lg" | "xl" | "xxl" | "full-inline" | "full-screen"` (optional)
+- Initial size on each open, from the `container.modal-*` tokens: `"sm"` 400px, `"md"` 560px (default), `"lg"` 800px, `"xl"` 1024px, `"xxl"` 1280px. Fixed sizes never exceed their token and shrink to the viewport minus the page margin on narrow screens. `"full-inline"` fills the viewport width, `"full-screen"` fills width and height; both keep a small inset except below 600px, where they are edge to edge. Defaults to `"md"`.
+
+# sizeUserControlled
+
+- Type: `boolean` (optional)
+- Shows decrease/increase icon buttons in the header that step through the presets in order (`sm, md, lg, xl, xxl, full-inline, full-screen`), one at a time. The button at an endpoint is disabled. The size resets to `size` whenever the dialog is reopened. Defaults to false.
 
 # children
 

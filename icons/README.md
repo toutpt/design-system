@@ -47,16 +47,16 @@ The core icons are provider-neutral. Pair `AiIcon` with the visible model
 name when the provider is unknown. Use `AgentIcon` for one agent and
 `AgentsIcon` for a team, not for human accounts (`UserIcon`, `UsersIcon`).
 
-| Intent | Icon |
-| --- | --- |
-| Generate a different answer / repeat a failed run / reload current data | `RegenerateIcon` / `RetryIcon` / `RefreshIcon` |
-| Enter a prompt / open a command shell | `PromptIcon` / `TerminalIcon` |
-| Connect workflow steps / fork code / share an item | `WorkflowIcon` / `BranchIcon` / `ShareIcon` |
-| Choose a model / store data / host a service | `ModelIcon` / `DatabaseIcon` / `ServerIcon` |
-| Remember context / allocate compute | `MemoryIcon` / `CpuIcon` |
-| Manage a credential / set policy / lock access | `KeyIcon` / `ShieldIcon` / `LockIcon` |
-| Connect an integration / insert a link / attach a file | `PlugIcon` / `LinkIcon` / `AttachmentIcon` |
-| Remove from a list / cancel an action / dismiss / delete | `RemoveIcon` / `CancelIcon` / `CloseIcon` / `DeleteIcon` |
+| Intent                                                                  | Icon                                                     |
+| ----------------------------------------------------------------------- | -------------------------------------------------------- |
+| Generate a different answer / repeat a failed run / reload current data | `RegenerateIcon` / `RetryIcon` / `RefreshIcon`           |
+| Enter a prompt / open a command shell                                   | `PromptIcon` / `TerminalIcon`                            |
+| Connect workflow steps / fork code / share an item                      | `WorkflowIcon` / `BranchIcon` / `ShareIcon`              |
+| Choose a model / store data / host a service                            | `ModelIcon` / `DatabaseIcon` / `ServerIcon`              |
+| Remember context / allocate compute                                     | `MemoryIcon` / `CpuIcon`                                 |
+| Manage a credential / set policy / lock access                          | `KeyIcon` / `ShieldIcon` / `LockIcon`                    |
+| Connect an integration / insert a link / attach a file                  | `PlugIcon` / `LinkIcon` / `AttachmentIcon`               |
+| Remove from a list / cancel an action / dismiss / delete                | `RemoveIcon` / `CancelIcon` / `CloseIcon` / `DeleteIcon` |
 
 `RemoveIcon` now uses a minus, `ShareIcon` uses connected nodes and
 `SettingsIcon` uses a gear. The check, copy, draft, image, open mail,

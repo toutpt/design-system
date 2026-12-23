@@ -6,14 +6,17 @@ When to use: displaying tabular data with sorting, filtering, row selection and 
 import { LumenTable } from "@toutpt/lumen-table";
 import { createColumnHelper } from "@tanstack/react-table";
 
-interface Person { name: string; age: number }
+interface Person {
+  name: string;
+  age: number;
+}
 const columnHelper = createColumnHelper<Person>();
 const columns = [
   columnHelper.accessor("name", { header: "Name" }),
   columnHelper.accessor("age", { header: "Age" }),
 ];
 
-<LumenTable columns={columns} data={people} />
+<LumenTable columns={columns} data={people} />;
 ```
 
 For advanced control, create the instance yourself with `useLumenTable` (same options as `LumenTable` minus the render props) and pass `table` state/handlers through props. Controlled state works via `state` / `onSortingChange` / `onRowSelectionChange` / `onPaginationChange` / `onGlobalFilterChange`.

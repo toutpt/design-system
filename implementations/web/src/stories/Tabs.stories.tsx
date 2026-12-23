@@ -42,11 +42,19 @@ export const WithDisabledTab: Story = {
       <TabList label="Filter items">
         <Tab value="all">All</Tab>
         <Tab value="active">Active</Tab>
-        <Tab value="archived" disabled>Archived</Tab>
+        <Tab value="archived" disabled>
+          Archived
+        </Tab>
       </TabList>
-      <TabPanel value="all"><p style={{ margin: "0.5rem 0" }}>All items.</p></TabPanel>
-      <TabPanel value="active"><p style={{ margin: "0.5rem 0" }}>Active items only.</p></TabPanel>
-      <TabPanel value="archived"><p style={{ margin: "0.5rem 0" }}>Archived items.</p></TabPanel>
+      <TabPanel value="all">
+        <p style={{ margin: "0.5rem 0" }}>All items.</p>
+      </TabPanel>
+      <TabPanel value="active">
+        <p style={{ margin: "0.5rem 0" }}>Active items only.</p>
+      </TabPanel>
+      <TabPanel value="archived">
+        <p style={{ margin: "0.5rem 0" }}>Archived items.</p>
+      </TabPanel>
     </Tabs>
   ),
 };

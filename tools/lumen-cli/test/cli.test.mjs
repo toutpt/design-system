@@ -22,16 +22,10 @@ function run(args, options = {}) {
 
 function makeWorkspace() {
   const root = mkdtempSync(join(tmpdir(), "lumen-cli-test-"));
-  writeFileSync(
-    join(root, "pnpm-workspace.yaml"),
-    'packages:\n  - "pkgs/*"\n',
-  );
+  writeFileSync(join(root, "pnpm-workspace.yaml"), 'packages:\n  - "pkgs/*"\n');
   const pkgA = join(root, "pkgs", "a");
   mkdirSync(join(pkgA, "lumen", "component", "button"), { recursive: true });
-  writeFileSync(
-    join(pkgA, "package.json"),
-    JSON.stringify({ name: "@test/a" }),
-  );
+  writeFileSync(join(pkgA, "package.json"), JSON.stringify({ name: "@test/a" }));
   writeFileSync(
     join(pkgA, "lumen.knowledge.json"),
     JSON.stringify({
@@ -43,13 +37,22 @@ function makeWorkspace() {
       ],
     }),
   );
-  writeFileSync(join(pkgA, "lumen", "component", "button.md"), "# Button\n\nUse for actions, not links.\n");
+  writeFileSync(
+    join(pkgA, "lumen", "component", "button.md"),
+    "# Button\n\nUse for actions, not links.\n",
+  );
   writeFileSync(
     join(pkgA, "lumen", "component", "button", "Button.api.json"),
     JSON.stringify({
       name: "Button",
       props: [
-        { name: "variant", type: "string", required: false, default: "primary", description: "Visual variant." },
+        {
+          name: "variant",
+          type: "string",
+          required: false,
+          default: "primary",
+          description: "Visual variant.",
+        },
         { name: "disabled", type: "boolean", required: true, description: "Disables the button." },
       ],
     }),

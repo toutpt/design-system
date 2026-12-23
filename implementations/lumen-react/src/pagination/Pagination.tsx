@@ -18,11 +18,7 @@ export interface PaginationProps {
 
 type PageItem = number | "ellipsis";
 
-function getPageItems(
-  current: number,
-  total: number,
-  siblingCount: number,
-): PageItem[] {
+function getPageItems(current: number, total: number, siblingCount: number): PageItem[] {
   const siblings = Math.max(0, Math.floor(siblingCount));
   const pages = new Set<number>([1, total]);
   for (let page = current - siblings; page <= current + siblings; page++) {

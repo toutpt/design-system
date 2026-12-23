@@ -17,9 +17,7 @@ export function PlayIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <path
-        d="M7 4l14 8-14 8z"
-      />
+      <path d="M7 4l14 8-14 8z" />
     </svg>
   );
 }

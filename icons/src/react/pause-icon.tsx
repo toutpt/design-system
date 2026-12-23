@@ -17,20 +17,8 @@ export function PauseIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <rect
-        x="5"
-        y="5"
-        width="4"
-        height="14"
-        rx="1"
-      />
-      <rect
-        x="15"
-        y="5"
-        width="4"
-        height="14"
-        rx="1"
-      />
+      <rect x="5" y="5" width="4" height="14" rx="1" />
+      <rect x="15" y="5" width="4" height="14" rx="1" />
     </svg>
   );
 }

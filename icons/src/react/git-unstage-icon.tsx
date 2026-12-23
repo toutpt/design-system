@@ -17,9 +17,7 @@ export function GitUnstageIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <path
-        d="M12 21H4V3h10l5 5v2M13 17h9"
-      />
+      <path d="M12 21H4V3h10l5 5v2M13 17h9" />
     </svg>
   );
 }

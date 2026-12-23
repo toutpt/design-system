@@ -23,7 +23,9 @@ try {
     "\n",
   );
   const pkg = JSON.parse(readFileSync(join(packageRoot, "package.json"), "utf8"));
-  const required = Object.values(pkg.exports).map((target) => `package/${target.replace(/^\.\//, "")}`);
+  const required = Object.values(pkg.exports).map(
+    (target) => `package/${target.replace(/^\.\//, "")}`,
+  );
   const missing = required.filter((entry) => !entries.includes(entry));
   if (missing.length > 0) {
     console.error(`Missing files in tarball: ${missing.join(", ")}`);

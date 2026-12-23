@@ -11,6 +11,7 @@
   border-radius: var(--lumen-radius-full);
   background-color: var(--lumen-color-secondary);
   color: var(--lumen-color-on-secondary);
+
   /* Size defaults to md (space.xl = 32px); sm/lg override below. */
   inline-size: var(--lumen-space-xl);
   block-size: var(--lumen-space-xl);

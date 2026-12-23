@@ -17,14 +17,8 @@ export function ClockIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <circle
-        cx="12"
-        cy="12"
-        r="8"
-      />
-      <path
-        d="M12 7v5l3 2"
-      />
+      <circle cx="12" cy="12" r="8" />
+      <path d="M12 7v5l3 2" />
     </svg>
   );
 }

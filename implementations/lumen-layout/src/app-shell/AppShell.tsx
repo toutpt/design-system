@@ -113,10 +113,7 @@ export function AppShell({
           {sidePanel}
         </aside>
       ) : null}
-      <main
-        id={mainId}
-        className={clx(styles.Main, "min-w-0", "min-h-0", "overflow-auto", "p-lg")}
-      >
+      <main id={mainId} className={clx(styles.Main, "min-w-0", "min-h-0", "overflow-auto", "p-lg")}>
         {children}
       </main>
       {propertyPanel !== undefined ? (

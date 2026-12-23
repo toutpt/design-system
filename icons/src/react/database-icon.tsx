@@ -17,18 +17,9 @@ export function DatabaseIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <ellipse
-        cx="12"
-        cy="6"
-        rx="7.5"
-        ry="3"
-      />
-      <path
-        d="M4.5 6v12a7.5 3 0 0 0 15 0V6"
-      />
-      <path
-        d="M4.5 12a7.5 3 0 0 0 15 0"
-      />
+      <ellipse cx="12" cy="6" rx="7.5" ry="3" />
+      <path d="M4.5 6v12a7.5 3 0 0 0 15 0V6" />
+      <path d="M4.5 12a7.5 3 0 0 0 15 0" />
     </svg>
   );
 }

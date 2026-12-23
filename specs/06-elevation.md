@@ -10,22 +10,22 @@ Use `rounded.none` for flush edges, `sm` for small details, `md` for controls, `
 
 ## Shadow token keys
 
-| Key | Used at level | Web CSS variable |
-| --- | --- | --- |
-| `shadow.raised` | 1 Resting container (when a shadow is preferred over the 1px outline) | `--lumen-shadow-raised` |
-| `shadow.overlay` | 2 Overlay (menu, popover) | `--lumen-shadow-overlay` |
-| `shadow.modal` | 3 Modal container | `--lumen-shadow-modal` |
+| Key              | Used at level                                                         | Web CSS variable         |
+| ---------------- | --------------------------------------------------------------------- | ------------------------ |
+| `shadow.raised`  | 1 Resting container (when a shadow is preferred over the 1px outline) | `--lumen-shadow-raised`  |
+| `shadow.overlay` | 2 Overlay (menu, popover)                                             | `--lumen-shadow-overlay` |
+| `shadow.modal`   | 3 Modal container                                                     | `--lumen-shadow-modal`   |
 
 Shadow color is a hex8 literal: tinted from the theme's `on-surface` at low opacity in light themes (same pattern as `colors.scrim`), and pure black matching `colors.scrim` in the dark theme, so each theme controls tint and strength. `tokens/high-contrast.json` zeroes all offsets/blur and uses a transparent color.
 
 ## Reference and OEM warm
 
-| Level | Treatment |
-| --- | --- |
-| 0 Canvas | `surface` |
-| 1 Resting container | `surface-container` + 1px `outline` |
-| 2 Overlay (menu, popover) | `surface-raised` with `borders.outline-strong` or `shadow.overlay` |
-| 3 Modal | `scrim` behind `surface-raised` with `borders.outline-strong` or `shadow.modal` |
+| Level                     | Treatment                                                                       |
+| ------------------------- | ------------------------------------------------------------------------------- |
+| 0 Canvas                  | `surface`                                                                       |
+| 1 Resting container       | `surface-container` + 1px `outline`                                             |
+| 2 Overlay (menu, popover) | `surface-raised` with `borders.outline-strong` or `shadow.overlay`              |
+| 3 Modal                   | `scrim` behind `surface-raised` with `borders.outline-strong` or `shadow.modal` |
 
 Do not combine heavy shadow, thick border, and large fill change for the same layer.
 

@@ -17,15 +17,8 @@ export function GitConflictIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <path
-        d="M2 7l5 5-5 5M22 7l-5 5 5 5M12 4v9"
-      />
-      <circle
-        cx="12"
-        cy="19"
-        r="1"
-        fill="currentColor"
-      />
+      <path d="M2 7l5 5-5 5M22 7l-5 5 5 5M12 4v9" />
+      <circle cx="12" cy="19" r="1" fill="currentColor" />
     </svg>
   );
 }

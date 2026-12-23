@@ -9,6 +9,8 @@ import {
   Button,
 } from "@toutpt/lumen-react";
 
+const sizes = ["sm", "md", "lg", "xl", "xxl", "full-inline", "full-screen"] as const;
+
 const meta: Meta<typeof Dialog> = {
   title: "React Components/Dialog",
   component: Dialog,
@@ -21,9 +23,10 @@ const meta: Meta<typeof Dialog> = {
     defaultOpen: { control: "boolean", description: "Initial open state (uncontrolled)" },
     size: {
       control: "radio",
-      options: ["sm", "md", "lg"],
-      description: "Width preset from the container.modal-* tokens (default md)",
+      options: sizes,
+      description: "Initial dialog size (default md)",
     },
+    sizeUserControlled: { control: "boolean" },
   },
 };
 
@@ -34,11 +37,13 @@ type Story = StoryObj<typeof Dialog>;
 function DialogDemo({
   dismissible = true,
   size = "md",
+  sizeUserControlled = false,
   triggerLabel = "Open dialog",
   children,
 }: {
   dismissible?: boolean;
-  size?: "sm" | "md" | "lg";
+  size?: React.ComponentProps<typeof Dialog>["size"];
+  sizeUserControlled?: boolean;
   triggerLabel?: string;
   children: React.ReactNode;
 }) {
@@ -51,6 +56,7 @@ function DialogDemo({
         onOpenChange={setOpen}
         dismissible={dismissible}
         size={size}
+        sizeUserControlled={sizeUserControlled}
       >
         {children}
       </Dialog>
@@ -59,8 +65,8 @@ function DialogDemo({
 }
 
 export const Default: Story = {
-  render: () => (
-    <DialogDemo>
+  render: ({ size, sizeUserControlled, dismissible }) => (
+    <DialogDemo size={size} sizeUserControlled={sizeUserControlled} dismissible={dismissible}>
       <DialogTitle>Confirm action</DialogTitle>
       <DialogDescription>
         This dialog interrupts the current task to request a decision.
@@ -95,27 +101,19 @@ export const NotDismissible: Story = {
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-      <DialogDemo size="sm" triggerLabel="Open sm dialog">
-        <DialogTitle>Small dialog</DialogTitle>
-        <DialogDescription>Width: container.modal-sm (400px).</DialogDescription>
-        <DialogActions>
-          <Button variant="primary">OK</Button>
-        </DialogActions>
-      </DialogDemo>
-      <DialogDemo size="md" triggerLabel="Open md dialog">
-        <DialogTitle>Default dialog</DialogTitle>
-        <DialogDescription>Width: container.modal-md (560px).</DialogDescription>
-        <DialogActions>
-          <Button variant="primary">OK</Button>
-        </DialogActions>
-      </DialogDemo>
-      <DialogDemo size="lg" triggerLabel="Open lg dialog">
-        <DialogTitle>Wide dialog</DialogTitle>
-        <DialogDescription>Width: container.modal-lg (800px).</DialogDescription>
-        <DialogActions>
-          <Button variant="primary">OK</Button>
-        </DialogActions>
-      </DialogDemo>
+      {sizes.map((size) => (
+        <DialogDemo key={size} size={size} sizeUserControlled triggerLabel={`Open ${size} dialog`}>
+          <DialogTitle>Project activity</DialogTitle>
+          <DialogContent>
+            <p>Use the header buttons to change the size of this dialog.</p>
+          </DialogContent>
+          <DialogActions>
+            <form method="dialog">
+              <Button type="submit">Done</Button>
+            </form>
+          </DialogActions>
+        </DialogDemo>
+      ))}
     </div>
   ),
 };
@@ -126,9 +124,9 @@ export const WithLongContent: Story = {
       <DialogTitle>Terms of service</DialogTitle>
       <DialogContent>
         <p style={{ marginTop: 0 }}>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
-          incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
-          exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt
+          ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation
+          ullamco laboris nisi ut aliquip ex ea commodo consequat.
         </p>
         <p>
           Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat

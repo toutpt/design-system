@@ -17,9 +17,7 @@ export function RemoveIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <path
-        d="M5 12h14"
-      />
+      <path d="M5 12h14" />
     </svg>
   );
 }

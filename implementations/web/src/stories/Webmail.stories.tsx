@@ -85,7 +85,8 @@ const MAILS: Mail[] = [
     from: "Ada Lovelace",
     email: "ada@analytical.engine",
     subject: "Q3 design review — Vesper launch checklist",
-    snippet: "The launch checklist is ready for review. Can we walk through it together tomorrow morning?",
+    snippet:
+      "The launch checklist is ready for review. Can we walk through it together tomorrow morning?",
     time: "09:41",
     unread: true,
     starred: true,
@@ -305,7 +306,10 @@ function SidePanel({
 
 function MailPreview({ mail, onToggleStar }: { mail: Mail; onToggleStar: () => void }) {
   return (
-    <div className={clx("flex", "flex-col", "gap-lg", "mx-auto", "w-full")} style={{ maxInlineSize: "46rem" }}>
+    <div
+      className={clx("flex", "flex-col", "gap-lg", "mx-auto", "w-full")}
+      style={{ maxInlineSize: "46rem" }}
+    >
       <div className={clx("flex", "items-center", "gap-sm")}>
         <Tooltip content="Back to inbox">
           <IconButton variant="quiet" aria-label="Back to inbox">
@@ -441,17 +445,13 @@ function WebmailDemo({ initialSelected }: { initialSelected: string | null }) {
 
   const select = (id: string) => {
     setSelectedId(id);
-    setMails((prev) =>
-      prev.map((mail) => (mail.id === id ? { ...mail, unread: false } : mail)),
-    );
+    setMails((prev) => prev.map((mail) => (mail.id === id ? { ...mail, unread: false } : mail)));
   };
 
   const toggleStar = () => {
     if (!selected) return;
     setMails((prev) =>
-      prev.map((mail) =>
-        mail.id === selected.id ? { ...mail, starred: !mail.starred } : mail,
-      ),
+      prev.map((mail) => (mail.id === selected.id ? { ...mail, starred: !mail.starred } : mail)),
     );
   };
 

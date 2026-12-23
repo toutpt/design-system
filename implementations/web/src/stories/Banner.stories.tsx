@@ -23,8 +23,7 @@ const meta: Meta<typeof Banner> = {
     role: {
       control: "select",
       options: ["status", "alert"],
-      description:
-        "ARIA live-region role; defaults to alert for error, status for others",
+      description: "ARIA live-region role; defaults to alert for error, status for others",
     },
   },
   tags: ["autodocs"],
@@ -68,7 +67,10 @@ export const Error: Story = {
 };
 
 /* Using a functional component for dismissible so we can manage state */
-const DismissibleBanner = ({ initiallyVisible = true, ...props }: Partial<React.ComponentProps<typeof Banner>> & { initiallyVisible?: boolean }) => {
+const DismissibleBanner = ({
+  initiallyVisible = true,
+  ...props
+}: React.ComponentProps<typeof Banner> & { initiallyVisible?: boolean }) => {
   const [visible, setVisible] = useState(initiallyVisible);
   if (!visible) return null;
   return <Banner {...props} onDismiss={() => setVisible(false)} />;
@@ -83,9 +85,7 @@ const DismissibleInfo = () => (
 
 // Dismissible with error (urgent) -> uses role=alert
 const DismissibleError = () => (
-  <DismissibleBanner variant="error">
-    Critical error. Please resolve and dismiss.
-  </DismissibleBanner>
+  <DismissibleBanner variant="error">Critical error. Please resolve and dismiss.</DismissibleBanner>
 );
 
 export const Dismissible: Story = {

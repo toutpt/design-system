@@ -42,7 +42,6 @@ rotating chevron indicator, arrow/Home/End header navigation, and the
 - With an unbounded (auto-height) parent, `block-size: 100%` resolves to auto
   and the contained variant degrades gracefully to the content-sized layout.
 
-
 ## YAML keys
 
 - `accordion-header` (+ `hover`, `focus`, `disabled`)

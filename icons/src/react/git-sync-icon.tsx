@@ -17,9 +17,7 @@ export function GitSyncIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <path
-        d="M7 19V4L3 8m4-4 4 4M17 5v15l4-4m-4 4-4-4"
-      />
+      <path d="M7 19V4L3 8m4-4 4 4M17 5v15l4-4m-4 4-4-4" />
     </svg>
   );
 }

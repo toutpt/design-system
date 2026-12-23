@@ -5,5 +5,5 @@ When to use: moving through pages within one result set. `<nav aria-label="Pagin
 ```tsx
 import { Pagination } from "@toutpt/lumen-react";
 
-<Pagination currentPage={page} totalPages={42} onPageChange={setPage} />
+<Pagination currentPage={page} totalPages={42} onPageChange={setPage} />;
 ```

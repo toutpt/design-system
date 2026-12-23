@@ -1,8 +1,7 @@
 import type { ComponentPropsWithoutRef } from "react";
 import styles from "./li.module.css";
 
-export interface LiProps
-  extends Omit<ComponentPropsWithoutRef<"li">, "className" | "style"> {}
+export interface LiProps extends Omit<ComponentPropsWithoutRef<"li">, "className" | "style"> {}
 
 export function Li({ children, ...props }: LiProps) {
   return (

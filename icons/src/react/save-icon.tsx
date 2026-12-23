@@ -17,15 +17,9 @@ export function SaveIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <path
-        d="M5 4h10l4 4v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"
-      />
-      <path
-        d="M8 4v6h8V4"
-      />
-      <path
-        d="M9 18h6"
-      />
+      <path d="M5 4h10l4 4v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" />
+      <path d="M8 4v6h8V4" />
+      <path d="M9 18h6" />
     </svg>
   );
 }

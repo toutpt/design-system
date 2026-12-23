@@ -16,35 +16,16 @@
   color: var(--lumen-color-on-primary);
 }
 
-.IconButton[data-variant="primary"] > button:hover:not(:disabled) {
-  background-color: var(--lumen-color-primary-hover);
-}
-
-.IconButton[data-variant="primary"] > button:active:not(:disabled) {
-  background-color: var(--lumen-color-primary-pressed);
-}
-
 .IconButton[data-variant="secondary"] > button {
   border: var(--lumen-outline-width) solid var(--lumen-color-outline-strong);
   background-color: var(--lumen-color-surface-container);
   color: var(--lumen-color-on-surface);
 }
 
-.IconButton[data-variant="secondary"] > button:hover:not(:disabled) {
-  border-color: var(--lumen-color-outline-strong);
-  background-color: var(--lumen-color-secondary);
-  color: var(--lumen-color-on-secondary);
-}
-
 .IconButton[data-variant="quiet"] > button {
   border: none;
   background-color: var(--lumen-color-surface);
   color: var(--lumen-color-on-surface);
-}
-
-.IconButton[data-variant="quiet"] > button:hover:not(:disabled),
-.IconButton[data-variant="quiet"] > button:active:not(:disabled) {
-  background-color: var(--lumen-color-surface-container);
 }
 
 .IconButton > button:focus-visible {
@@ -57,6 +38,25 @@
   background-color: var(--lumen-color-disabled-surface);
   color: var(--lumen-color-disabled-on-surface);
   cursor: not-allowed;
+}
+
+.IconButton[data-variant="primary"] > button:hover:not(:disabled) {
+  background-color: var(--lumen-color-primary-hover);
+}
+
+.IconButton[data-variant="primary"] > button:active:not(:disabled) {
+  background-color: var(--lumen-color-primary-pressed);
+}
+
+.IconButton[data-variant="secondary"] > button:hover:not(:disabled) {
+  border-color: var(--lumen-color-outline-strong);
+  background-color: var(--lumen-color-secondary);
+  color: var(--lumen-color-on-secondary);
+}
+
+.IconButton[data-variant="quiet"] > button:hover:not(:disabled),
+.IconButton[data-variant="quiet"] > button:active:not(:disabled) {
+  background-color: var(--lumen-color-surface-container);
 }
 
 .Icon {

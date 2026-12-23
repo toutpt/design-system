@@ -3,28 +3,28 @@
   "version": "0.1.0",
   "description": "AI-native `lumen` CLI that exposes the Lumen design system knowledge base: list entities, read when-to-use docs, and fetch props tables.",
   "keywords": [
-    "design-system",
-    "lumen",
-    "cli",
     "ai",
-    "knowledge-base"
+    "cli",
+    "design-system",
+    "knowledge-base",
+    "lumen"
   ],
   "license": "MIT",
   "author": "",
-  "type": "module",
   "bin": {
     "lumen": "lib/cli.js"
   },
+  "files": [
+    "lib",
+    "knowledge.schema.json"
+  ],
+  "type": "module",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
   "exports": {
     ".": "./lib/index.js",
     "./knowledge.schema.json": "./knowledge.schema.json"
   },
-  "files": [
-    "lib",
-    "knowledge.schema.json"
-  ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "build:watch": "tsc -p tsconfig.json --watch",

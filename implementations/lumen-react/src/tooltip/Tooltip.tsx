@@ -42,12 +42,7 @@ export function Tooltip({ content, children, placement = "top" }: TooltipProps) 
         {children}
       </BaseTooltip.Trigger>
       <BaseTooltip.Portal>
-        <BaseTooltip.Positioner
-          side={side}
-          align={align}
-          sideOffset={6}
-          collisionPadding={8}
-        >
+        <BaseTooltip.Positioner side={side} align={align} sideOffset={6} collisionPadding={8}>
           <BaseTooltip.Popup className={styles.Tooltip}>{content}</BaseTooltip.Popup>
         </BaseTooltip.Positioner>
       </BaseTooltip.Portal>

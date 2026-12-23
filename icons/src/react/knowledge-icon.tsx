@@ -17,9 +17,7 @@ export function KnowledgeIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <path
-        d="M12 6.5Q8 3.5 3 5v13q5-1.5 9 1.5 4-3 9-1.5V5q-5-1.5-9 1.5Zm0 0v13"
-      />
+      <path d="M12 6.5Q8 3.5 3 5v13q5-1.5 9 1.5 4-3 9-1.5V5q-5-1.5-9 1.5Zm0 0v13" />
     </svg>
   );
 }

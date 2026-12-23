@@ -8,8 +8,6 @@ import { Pagination } from "@toutpt/lumen-react";
 
 export function Demo() {
   const [page, setPage] = useState(1);
-  return (
-    <Pagination currentPage={page} totalPages={10} onPageChange={setPage} />
-  );
+  return <Pagination currentPage={page} totalPages={10} onPageChange={setPage} />;
 }
 ```

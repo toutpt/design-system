@@ -17,9 +17,7 @@ export function ActivityIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <path
-        d="M2 12h5l3-9 4 18 3-9h5"
-      />
+      <path d="M2 12h5l3-9 4 18 3-9h5" />
     </svg>
   );
 }

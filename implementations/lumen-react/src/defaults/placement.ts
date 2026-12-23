@@ -8,9 +8,6 @@ export function toSideAlign(placement: Placement): {
   side: FloatingSide;
   align: FloatingAlign;
 } {
-  const [side, align = "center"] = placement.split("-") as [
-    FloatingSide,
-    FloatingAlign?,
-  ];
+  const [side, align = "center"] = placement.split("-") as [FloatingSide, FloatingAlign?];
   return { side, align };
 }

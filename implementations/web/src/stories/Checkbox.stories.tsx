@@ -7,8 +7,14 @@ const meta: Meta<typeof Checkbox> = {
   component: Checkbox,
   tags: ["autodocs"],
   argTypes: {
-    label: { control: "text", description: "Visible label (optional; use aria-label for an aria-label-only control)" },
-    "aria-label": { control: "text", description: "Accessible name when no visible label is rendered" },
+    label: {
+      control: "text",
+      description: "Visible label (optional; use aria-label for an aria-label-only control)",
+    },
+    "aria-label": {
+      control: "text",
+      description: "Accessible name when no visible label is rendered",
+    },
     checked: { control: "boolean", description: "Controlled checked state" },
     defaultChecked: { control: "boolean", description: "Uncontrolled initial state" },
     indeterminate: { control: "boolean", description: "Mixed/indeterminate state" },
@@ -52,7 +58,10 @@ export const AllStates: Story = {
       const mark = glyph.getBoundingClientRect();
       await expect([box.width, box.height]).toEqual([20, 20]);
       await expect([mark.x, mark.y, mark.width, mark.height]).toEqual([
-        box.x, box.y, box.width, box.height,
+        box.x,
+        box.y,
+        box.width,
+        box.height,
       ]);
     }
   },

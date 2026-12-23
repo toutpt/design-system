@@ -17,9 +17,10 @@ export const Cost: Story = {
   args: {
     label: "Cost per task (USD)",
     defaultValue: "0.5",
-    options: [0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20].map(
-      cost => ({ value: String(cost), label: `$${cost}` }),
-    ),
+    options: [0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20].map((cost) => ({
+      value: String(cost),
+      label: `$${cost}`,
+    })),
   },
 };
 

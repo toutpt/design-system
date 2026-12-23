@@ -4,11 +4,11 @@ The token files have no icon token group. Until they do, this file is normative.
 
 ## Size
 
-| Context | Pixel size |
-| --- | --- |
-| Inside 44px button / list | 20px |
-| Dense chip | 16px |
-| Empty state | 48px |
+| Context                   | Pixel size |
+| ------------------------- | ---------- |
+| Inside 44px button / list | 20px       |
+| Dense chip                | 16px       |
+| Empty state               | 48px       |
 
 Optical padding sits inside `spacing.xs`–`sm`. Hit target remains 44px for icon-only buttons.
 

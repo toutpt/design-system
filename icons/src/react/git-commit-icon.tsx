@@ -17,14 +17,8 @@ export function GitCommitIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <circle
-        cx="12"
-        cy="12"
-        r="5"
-      />
-      <path
-        d="M2 12h5m10 0h5"
-      />
+      <circle cx="12" cy="12" r="5" />
+      <path d="M2 12h5m10 0h5" />
     </svg>
   );
 }

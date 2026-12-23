@@ -7,7 +7,11 @@ const meta: Meta<typeof Accordion> = {
   tags: ["autodocs"],
   argTypes: {
     defaultValue: { control: "text", description: "Initial open section value" },
-    type: { control: "radio", options: ["single", "multiple"], description: "Expansion mode (default: single)" },
+    type: {
+      control: "radio",
+      options: ["single", "multiple"],
+      description: "Expansion mode (default: single)",
+    },
     variant: {
       control: "radio",
       options: ["default", "contained"],

@@ -17,19 +17,9 @@ export function ServerIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <rect
-        x="3"
-        y="4"
-        width="18"
-        height="8"
-        rx="2"
-      />
-      <path
-        d="M5 12a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2"
-      />
-      <path
-        d="M7 8h2M7 16h2"
-      />
+      <rect x="3" y="4" width="18" height="8" rx="2" />
+      <path d="M5 12a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2" />
+      <path d="M7 8h2M7 16h2" />
     </svg>
   );
 }

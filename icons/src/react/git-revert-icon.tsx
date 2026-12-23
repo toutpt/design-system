@@ -17,14 +17,8 @@ export function GitRevertIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <circle
-        cx="9"
-        cy="17"
-        r="3.5"
-      />
-      <path
-        d="M2 17h3.5m7 0H15a6 6 0 0 0 0-12H4m3-3L4 5l3 3"
-      />
+      <circle cx="9" cy="17" r="3.5" />
+      <path d="M2 17h3.5m7 0H15a6 6 0 0 0 0-12H4m3-3L4 5l3 3" />
     </svg>
   );
 }

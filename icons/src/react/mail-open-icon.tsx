@@ -17,12 +17,8 @@ export function MailOpenIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <path
-        d="M4 9l7-5a2 2 0 0 1 2 0l7 5v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"
-      />
-      <path
-        d="M4 9l8 5 8-5"
-      />
+      <path d="M4 9l7-5a2 2 0 0 1 2 0l7 5v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" />
+      <path d="M4 9l8 5 8-5" />
     </svg>
   );
 }

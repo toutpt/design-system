@@ -17,15 +17,9 @@ export function DownloadIcon(props: IconProps) {
       {...rest}
       aria-hidden={ariaHidden}
     >
-      <path
-        d="M12 4v12"
-      />
-      <path
-        d="M8 12l4 4 4-4"
-      />
-      <path
-        d="M4 20h16"
-      />
+      <path d="M12 4v12" />
+      <path d="M8 12l4 4 4-4" />
+      <path d="M4 20h16" />
     </svg>
   );
 }
