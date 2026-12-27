@@ -39,6 +39,12 @@ Follow `specs/02-accessibility.md`. Do not use color as the only state cue. Visi
 
 Place evidence under `screenshots/` using the naming in `screenshots/README.md`. Cite relative paths from specs.
 
+## Binary artifacts
+
+Do not commit binaries. Keep screenshots, visual diffs and editable design files local. Commit the source, generation scripts and review notes. Before staging, check the diff for binary files.
+
+For Lumen, download the previous release asset to `implementations/openpencil/Lumen.fig` before incremental edits. Validate the updated library, identify the latest release with `gh release view`, then run `gh release upload <tag> implementations/openpencil/Lumen.fig`. Verify the asset checksum and record the download link in the pilot README. Confirm replacement before overwriting an existing asset.
+
 ## Implementations
 
 Implementations live under [`implementations/`](implementations/), one folder per package, with folder names matching the package subname:

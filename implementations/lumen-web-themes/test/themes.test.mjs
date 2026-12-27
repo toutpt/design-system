@@ -18,6 +18,15 @@ for (const theme of ["reference", "dark", "high-contrast", "oem-warm"]) {
   const css = readFileSync(new URL(`../themes/${theme}.css`, import.meta.url), "utf8");
   const base = css.split("}")[0];
 
+  test(`${theme}: input roles have complete font stacks and metrics`, () => {
+    for (const role of ["input-lg", "input-md"]) {
+      for (const property of ["font-family", "font-size", "font-weight", "line-height"]) {
+        assert.ok(base.includes(`--lumen-${property}-${role}:`));
+      }
+    }
+    assert.doesNotMatch(base, /: Source (Sans 3|Serif 4),/);
+  });
+
   test(`${theme}: accessible field, focus and text contrast`, () => {
     const colors = Object.fromEntries(
       base

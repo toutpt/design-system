@@ -200,7 +200,7 @@
   "typography": {
     "display": {
       "fontFamily": {
-        "$value": "Source Serif 4, Georgia, serif",
+        "$value": "'Source Serif 4', Georgia, serif",
         "$type": "fontFamily"
       },
       "fontSize": {
@@ -222,7 +222,7 @@
     },
     "headline-lg": {
       "fontFamily": {
-        "$value": "Source Serif 4, Georgia, serif",
+        "$value": "'Source Serif 4', Georgia, serif",
         "$type": "fontFamily"
       },
       "fontSize": {
@@ -244,7 +244,7 @@
     },
     "headline-md": {
       "fontFamily": {
-        "$value": "Source Serif 4, Georgia, serif",
+        "$value": "'Source Serif 4', Georgia, serif",
         "$type": "fontFamily"
       },
       "fontSize": {
@@ -266,7 +266,7 @@
     },
     "headline-sm": {
       "fontFamily": {
-        "$value": "Source Serif 4, Georgia, serif",
+        "$value": "'Source Serif 4', Georgia, serif",
         "$type": "fontFamily"
       },
       "fontSize": {
@@ -284,7 +284,7 @@
     },
     "title-md": {
       "fontFamily": {
-        "$value": "Source Sans 3, 'Segoe UI', sans-serif",
+        "$value": "'Source Sans 3', 'Segoe UI', sans-serif",
         "$type": "fontFamily"
       },
       "fontSize": {
@@ -302,7 +302,7 @@
     },
     "body-lg": {
       "fontFamily": {
-        "$value": "Source Sans 3, 'Segoe UI', sans-serif",
+        "$value": "'Source Sans 3', 'Segoe UI', sans-serif",
         "$type": "fontFamily"
       },
       "fontSize": {
@@ -320,7 +320,7 @@
     },
     "body-md": {
       "fontFamily": {
-        "$value": "Source Sans 3, 'Segoe UI', sans-serif",
+        "$value": "'Source Sans 3', 'Segoe UI', sans-serif",
         "$type": "fontFamily"
       },
       "fontSize": {
@@ -338,7 +338,7 @@
     },
     "body-sm": {
       "fontFamily": {
-        "$value": "Source Sans 3, 'Segoe UI', sans-serif",
+        "$value": "'Source Sans 3', 'Segoe UI', sans-serif",
         "$type": "fontFamily"
       },
       "fontSize": {
@@ -356,7 +356,7 @@
     },
     "label-lg": {
       "fontFamily": {
-        "$value": "Source Sans 3, 'Segoe UI', sans-serif",
+        "$value": "'Source Sans 3', 'Segoe UI', sans-serif",
         "$type": "fontFamily"
       },
       "fontSize": {
@@ -374,7 +374,7 @@
     },
     "label-md": {
       "fontFamily": {
-        "$value": "Source Sans 3, 'Segoe UI', sans-serif",
+        "$value": "'Source Sans 3', 'Segoe UI', sans-serif",
         "$type": "fontFamily"
       },
       "fontSize": {
@@ -394,9 +394,45 @@
         "$type": "dimension"
       }
     },
+    "input-lg": {
+      "fontFamily": {
+        "$value": "'Source Sans 3', 'Segoe UI', sans-serif",
+        "$type": "fontFamily"
+      },
+      "fontSize": {
+        "$value": "14px",
+        "$type": "dimension"
+      },
+      "fontWeight": {
+        "$value": 400,
+        "$type": "fontWeight"
+      },
+      "lineHeight": {
+        "$value": 1.5,
+        "$type": "number"
+      }
+    },
+    "input-md": {
+      "fontFamily": {
+        "$value": "'Source Sans 3', 'Segoe UI', sans-serif",
+        "$type": "fontFamily"
+      },
+      "fontSize": {
+        "$value": "12px",
+        "$type": "dimension"
+      },
+      "fontWeight": {
+        "$value": 400,
+        "$type": "fontWeight"
+      },
+      "lineHeight": {
+        "$value": 1.45,
+        "$type": "number"
+      }
+    },
     "caption": {
       "fontFamily": {
-        "$value": "Source Sans 3, 'Segoe UI', sans-serif",
+        "$value": "'Source Sans 3', 'Segoe UI', sans-serif",
         "$type": "fontFamily"
       },
       "fontSize": {
@@ -436,7 +472,7 @@
     },
     "body-prose": {
       "fontFamily": {
-        "$value": "Source Sans 3, 'Segoe UI', sans-serif",
+        "$value": "'Source Sans 3', 'Segoe UI', sans-serif",
         "$type": "fontFamily"
       },
       "fontSize": {
@@ -454,7 +490,7 @@
     },
     "label-navigation": {
       "fontFamily": {
-        "$value": "Source Sans 3, 'Segoe UI', sans-serif",
+        "$value": "'Source Sans 3', 'Segoe UI', sans-serif",
         "$type": "fontFamily"
       },
       "fontSize": {

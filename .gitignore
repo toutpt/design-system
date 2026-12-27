@@ -13,3 +13,7 @@ coverage/
 screenshots/
 lib
 storybook-static/
+# Local design libraries and temporary desktop exports
+*.fig
+*.fig.tmp
+/lumen-check-*/

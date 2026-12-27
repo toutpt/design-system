@@ -1,0 +1,277 @@
+{
+  "button-primary-default-800": [
+    { "tag": "button", "x": 16, "y": 16, "width": 114, "height": 32, "text": "Save changes" },
+    {
+      "tag": "span",
+      "x": 25,
+      "y": 22.90625,
+      "width": 96,
+      "height": 18.1875,
+      "text": "Save changes"
+    }
+  ],
+  "button-secondary-default-800": [
+    { "tag": "button", "x": 16, "y": 16, "width": 65, "height": 32, "text": "Cancel" },
+    { "tag": "span", "x": 25, "y": 22.90625, "width": 47, "height": 18.1875, "text": "Cancel" }
+  ],
+  "button-quiet-default-800": [
+    { "tag": "button", "x": 16, "y": 16, "width": 97, "height": 32, "text": "Learn more" },
+    { "tag": "span", "x": 25, "y": 22.90625, "width": 79, "height": 18.1875, "text": "Learn more" }
+  ],
+  "button-primary-destructive-default-800": [
+    { "tag": "button", "x": 16, "y": 16, "width": 121, "height": 32, "text": "Delete account" },
+    {
+      "tag": "span",
+      "x": 25,
+      "y": 22.90625,
+      "width": 103,
+      "height": 18.1875,
+      "text": "Delete account"
+    }
+  ],
+  "button-secondary-destructive-default-800": [
+    { "tag": "button", "x": 16, "y": 16, "width": 61, "height": 32, "text": "Delete" },
+    { "tag": "span", "x": 25, "y": 22.90625, "width": 43, "height": 18.1875, "text": "Delete" }
+  ],
+  "button-disabled-default-800": [
+    { "tag": "button", "x": 16, "y": 16, "width": 98, "height": 32, "text": "Unavailable" },
+    { "tag": "span", "x": 25, "y": 22.90625, "width": 80, "height": 18.1875, "text": "Unavailable" }
+  ],
+  "button-loading-default-800": [
+    { "tag": "button", "x": 16, "y": 16, "width": 38, "height": 32, "text": "Saving..." },
+    { "tag": "span", "x": 25, "y": 22, "width": 20, "height": 20, "text": "" },
+    { "tag": "svg", "x": 25, "y": 22, "width": 20, "height": 20 },
+    { "tag": "span", "x": 34.5, "y": 31.5, "width": 1, "height": 1, "text": "Saving..." }
+  ],
+  "button-primary-hover-800": [
+    { "tag": "button", "x": 16, "y": 16, "width": 114, "height": 32, "text": "Save changes" },
+    {
+      "tag": "span",
+      "x": 25,
+      "y": 22.90625,
+      "width": 96,
+      "height": 18.1875,
+      "text": "Save changes"
+    }
+  ],
+  "button-primary-pressed-800": [
+    { "tag": "button", "x": 16, "y": 16, "width": 114, "height": 32, "text": "Save changes" },
+    {
+      "tag": "span",
+      "x": 25,
+      "y": 22.90625,
+      "width": 96,
+      "height": 18.1875,
+      "text": "Save changes"
+    }
+  ],
+  "button-primary-focus-800": [
+    { "tag": "button", "x": 16, "y": 16, "width": 114, "height": 32, "text": "Save changes" },
+    {
+      "tag": "span",
+      "x": 25,
+      "y": 22.90625,
+      "width": 96,
+      "height": 18.1875,
+      "text": "Save changes"
+    }
+  ],
+  "button-primary-long-800": [
+    {
+      "tag": "button",
+      "x": 16,
+      "y": 16,
+      "width": 240,
+      "height": 32,
+      "text": "Save changes to all workspaces"
+    },
+    {
+      "tag": "span",
+      "x": 25,
+      "y": 22.90625,
+      "width": 222,
+      "height": 18.1875,
+      "text": "Save changes to all workspaces"
+    }
+  ],
+  "textinput-default-default-800": [
+    { "tag": "div", "x": 16, "y": 16, "width": 320, "height": 49.59375, "text": "Full name" },
+    { "tag": "label", "x": 16, "y": 16, "width": 320, "height": 15.59375, "text": "Full name" },
+    {
+      "tag": "input",
+      "x": 16,
+      "y": 33.59375,
+      "width": 320,
+      "height": 32,
+      "text": "Enter your name"
+    }
+  ],
+  "textinput-with-helper-text-default-800": [
+    {
+      "tag": "div",
+      "x": 16,
+      "y": 16,
+      "width": 320,
+      "height": 68.390625,
+      "text": "Username\n3-20 characters, letters and numbers only"
+    },
+    { "tag": "label", "x": 16, "y": 16, "width": 320, "height": 15.59375, "text": "Username" },
+    {
+      "tag": "input",
+      "x": 16,
+      "y": 33.59375,
+      "width": 320,
+      "height": 32,
+      "text": "e.g. ada_lovelace"
+    },
+    {
+      "tag": "span",
+      "x": 16,
+      "y": 67.59375,
+      "width": 320,
+      "height": 16.796875,
+      "text": "3-20 characters, letters and numbers only"
+    }
+  ],
+  "textinput-with-error-default-800": [
+    {
+      "tag": "div",
+      "x": 16,
+      "y": 16,
+      "width": 320,
+      "height": 72.796875,
+      "text": "Email (required)\nEnter a valid email address"
+    },
+    {
+      "tag": "label",
+      "x": 16,
+      "y": 16,
+      "width": 320,
+      "height": 16.796875,
+      "text": "Email (required)"
+    },
+    { "tag": "span", "x": 47, "y": 16, "width": 59, "height": 15, "text": " (required)" },
+    { "tag": "input", "x": 16, "y": 34.796875, "width": 320, "height": 32, "text": "not-an-email" },
+    {
+      "tag": "span",
+      "x": 16,
+      "y": 68.796875,
+      "width": 320,
+      "height": 20,
+      "text": "Enter a valid email address"
+    },
+    { "tag": "span", "x": 16, "y": 68.796875, "width": 20, "height": 20, "text": "" },
+    { "tag": "svg", "x": 16, "y": 68.796875, "width": 20, "height": 20 }
+  ],
+  "textinput-disabled-default-800": [
+    { "tag": "div", "x": 16, "y": 16, "width": 320, "height": 49.59375, "text": "API key" },
+    { "tag": "label", "x": 16, "y": 16, "width": 320, "height": 15.59375, "text": "API key" },
+    { "tag": "input", "x": 16, "y": 33.59375, "width": 320, "height": 32, "text": "sk-****-****" }
+  ],
+  "textinput-default-focus-800": [
+    { "tag": "div", "x": 16, "y": 16, "width": 320, "height": 49.59375, "text": "Full name" },
+    { "tag": "label", "x": 16, "y": 16, "width": 320, "height": 15.59375, "text": "Full name" },
+    {
+      "tag": "input",
+      "x": 16,
+      "y": 33.59375,
+      "width": 320,
+      "height": 32,
+      "text": "Enter your name"
+    }
+  ],
+  "dialog-default-default-390": [
+    {
+      "tag": "dialog",
+      "x": 8,
+      "y": 246.796875,
+      "width": 374,
+      "height": 206.390625,
+      "text": "Confirm action\n\nThis dialog interrupts the current task to request a decision.\n\nThe dialog is modal: focus is trapped inside and Escape closes it.\n\nGot it"
+    },
+    { "tag": "button", "x": 346, "y": 250.796875, "width": 32, "height": 32, "text": "" },
+    { "tag": "svg", "x": 352, "y": 256.796875, "width": 20, "height": 20 },
+    {
+      "tag": "h2",
+      "x": 24,
+      "y": 262.796875,
+      "width": 342,
+      "height": 22.390625,
+      "text": "Confirm action"
+    },
+    {
+      "tag": "p",
+      "x": 24,
+      "y": 293.1875,
+      "width": 342,
+      "height": 48,
+      "text": "This dialog interrupts the current task to request a decision."
+    },
+    {
+      "tag": "div",
+      "x": 24,
+      "y": 349.1875,
+      "width": 342,
+      "height": 48,
+      "text": "The dialog is modal: focus is trapped inside and Escape closes it."
+    },
+    {
+      "tag": "p",
+      "x": 24,
+      "y": 349.1875,
+      "width": 342,
+      "height": 48,
+      "text": "The dialog is modal: focus is trapped inside and Escape closes it."
+    },
+    { "tag": "div", "x": 24, "y": 405.1875, "width": 342, "height": 32, "text": "Got it" },
+    { "tag": "button", "x": 311, "y": 405.1875, "width": 55, "height": 32, "text": "Got it" },
+    { "tag": "span", "x": 320, "y": 412.09375, "width": 37, "height": 18.1875, "text": "Got it" }
+  ],
+  "dialog-default-default-800": [
+    {
+      "tag": "dialog",
+      "x": 120,
+      "y": 270.796875,
+      "width": 560,
+      "height": 158.390625,
+      "text": "Confirm action\n\nThis dialog interrupts the current task to request a decision.\n\nThe dialog is modal: focus is trapped inside and Escape closes it.\n\nGot it"
+    },
+    { "tag": "button", "x": 644, "y": 274.796875, "width": 32, "height": 32, "text": "" },
+    { "tag": "svg", "x": 650, "y": 280.796875, "width": 20, "height": 20 },
+    {
+      "tag": "h2",
+      "x": 136,
+      "y": 286.796875,
+      "width": 528,
+      "height": 22.390625,
+      "text": "Confirm action"
+    },
+    {
+      "tag": "p",
+      "x": 136,
+      "y": 317.1875,
+      "width": 528,
+      "height": 24,
+      "text": "This dialog interrupts the current task to request a decision."
+    },
+    {
+      "tag": "div",
+      "x": 136,
+      "y": 349.1875,
+      "width": 528,
+      "height": 24,
+      "text": "The dialog is modal: focus is trapped inside and Escape closes it."
+    },
+    {
+      "tag": "p",
+      "x": 136,
+      "y": 349.1875,
+      "width": 528,
+      "height": 24,
+      "text": "The dialog is modal: focus is trapped inside and Escape closes it."
+    },
+    { "tag": "div", "x": 136, "y": 381.1875, "width": 528, "height": 32, "text": "Got it" },
+    { "tag": "button", "x": 609, "y": 381.1875, "width": 55, "height": 32, "text": "Got it" },
+    { "tag": "span", "x": 618, "y": 388.09375, "width": 37, "height": 18.1875, "text": "Got it" }
+  ]
+}

@@ -31,6 +31,8 @@ Required type roles: `display`, `headline-lg`, `headline-md`, `headline-sm`,
 `label-navigation` (14px/500/1.5), `code-inline` (14px/400/1.5).
 `input-lg` / `input-md` are
 field-text roles whose `fontSize` matches `label-lg` / `label-md`.
+All four themes supply both roles. Use the family, weight and line height of `body-md` for `input-lg` and `body-sm` for `input-md`.
+Quote family names containing standalone numbers, such as `'Source Sans 3'` and `'Source Serif 4'`, in CSS font stacks.
 Use `code` for blocks and `code-inline` in prose. Both require a `monospace` fallback.
 
 Required radius keys: `none`, `sm`, `md`, `lg`, `xl`, `full`.
