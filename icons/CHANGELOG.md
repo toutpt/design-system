@@ -1,5 +1,11 @@
 # @toutpt/lumen-icons
 
+## 0.6.1
+
+### Patch Changes
+
+- e126876: Keep generated React icons formatted and resolve layout and table CSS lint errors without changing styling.
+
 ## 0.6.0
 
 ### Minor Changes

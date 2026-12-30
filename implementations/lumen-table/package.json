@@ -1,6 +1,6 @@
 {
   "name": "@toutpt/lumen-table",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "TanStack Table based data table components for the lumen design system",
   "keywords": [
     "design-system",
