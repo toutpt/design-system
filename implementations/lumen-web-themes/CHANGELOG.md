@@ -1,5 +1,15 @@
 # @toutpt/lumen-web-themes
 
+## 0.10.0
+
+### Minor Changes
+
+- e126876: Dialog gains `xl`, `xxl`, `full-inline` and `full-screen` sizes and a `sizeUserControlled` prop that adds header buttons to step through the sizes. Adds the `container.modal-xl` (1024px) and `container.modal-xxl` (1280px) tokens.
+
+### Patch Changes
+
+- 3202917: Restore input typography in Dark, High Contrast and OEM Warm so fields use the themed font and metrics. Quote numeric OEM font names so browsers load Source Sans 3 and Source Serif 4.
+
 ## 0.9.0
 
 ### Minor Changes

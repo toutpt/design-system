@@ -1,5 +1,16 @@
 # @toutpt/lumen-react
 
+## 2.10.0
+
+### Minor Changes
+
+- e126876: Dialog gains `xl`, `xxl`, `full-inline` and `full-screen` sizes and a `sizeUserControlled` prop that adds header buttons to step through the sizes. Adds the `container.modal-xl` (1024px) and `container.modal-xxl` (1280px) tokens.
+
+### Patch Changes
+
+- Updated dependencies [e126876]
+  - @toutpt/lumen-icons@0.6.1
+
 ## 2.9.0
 
 ### Minor Changes

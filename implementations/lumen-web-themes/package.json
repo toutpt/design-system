@@ -1,6 +1,6 @@
 {
   "name": "@toutpt/lumen-web-themes",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "Web themes for the lumen design system, with bundled font faces",
   "files": [
     "CHANGELOG.md",
